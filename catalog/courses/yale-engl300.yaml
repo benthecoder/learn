@@ -1,0 +1,14 @@
+schema_version: 1
+id: yale-engl300
+title: Yale ENGL 300 Introduction to Theory of Literature
+short_title: ENGL 300
+institution: Yale
+area: literature
+phase: humanities
+kind: humanities
+url: https://oyc.yale.edu/english/engl-300
+solutions_policy: none
+blurb: Introduction to Theory of Literature, Paul Fry.
+rm_folder: /✍️ Notebooks/School/ENGL 300
+instructor: Paul H. Fry
+units: []

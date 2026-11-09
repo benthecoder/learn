@@ -1,0 +1,13 @@
+schema_version: 1
+id: mit-6002
+title: MIT 6.002 Circuits and Electronics
+short_title: '6.002'
+institution: MIT
+area: engineering
+phase: elective
+kind: problem-set
+url: https://ocw.mit.edu/courses/6-002-circuits-and-electronics-spring-2007/
+solutions_policy: required
+blurb: Circuits and electronics.
+rm_folder: /✍️ Notebooks/School/6.002
+units: []

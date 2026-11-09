@@ -1,0 +1,24 @@
+schema_version: 1
+id: mit-801sc
+title: MIT 8.01SC Classical Mechanics
+short_title: 8.01SC
+institution: MIT
+area: physics
+phase: science
+kind: problem-set
+url: https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/
+solutions_policy: required
+blurb: Classical mechanics.
+rm_folder: /✍️ Notebooks/School/8.01SC
+instructor: Deepto Chakrabarty, Peter Dourmashkin, and others
+units:
+- id: week1
+  title: Kinematics
+  lectures:
+  - https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/pages/week-1-kinematics/
+  problem_sets:
+  - id: pset1
+    title: Problem Set 1
+    problems_url: https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/pages/week-1-kinematics/problem-set-1/
+    solutions_url: https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/resources/mit8_01f16_pset1_new/
+    pdf: https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/96231b21bccffc0c17c7d98629a52eb2_MIT8_01F16_pset1_new.pdf

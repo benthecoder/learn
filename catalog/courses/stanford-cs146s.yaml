@@ -1,0 +1,15 @@
+schema_version: 1
+id: stanford-cs146s
+title: Stanford CS146S The Modern Software Developer
+short_title: CS146S
+institution: Stanford
+area: computer-science
+phase: elective
+kind: artifact
+url: https://themodernsoftware.dev/
+solutions_policy: optional
+blurb: Software with coding agents. Evidence is a merged PR.
+rm_folder: /✍️ Notebooks/School/CS146S
+instructor: Mihail Eric
+assignments: https://github.com/mihail911/modern-software-dev-assignments
+units: []

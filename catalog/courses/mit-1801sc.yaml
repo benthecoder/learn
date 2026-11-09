@@ -1,0 +1,24 @@
+schema_version: 1
+id: mit-1801sc
+title: MIT 18.01SC Single Variable Calculus
+short_title: 18.01SC
+institution: MIT
+area: mathematics
+phase: foundation
+kind: problem-set
+url: https://ocw.mit.edu/courses/18-01sc-single-variable-calculus-fall-2010/
+solutions_policy: required
+blurb: Single-variable calculus, with full solutions.
+rm_folder: /✍️ Notebooks/School/18.01SC
+instructor: David Jerison
+units:
+- id: part-a
+  title: Differentiation
+  lectures:
+  - https://ocw.mit.edu/courses/18-01sc-single-variable-calculus-fall-2010/
+  problem_sets:
+  - id: ex02
+    title: 'Session 2: The Derivative of |x|'
+    problems_url: https://ocw.mit.edu/courses/18-01sc-single-variable-calculus-fall-2010/resources/mit18_01scf10_ex02prb/
+    solutions_url: https://ocw.mit.edu/courses/18-01sc-single-variable-calculus-fall-2010/resources/mit18_01scf10_ex02sol/
+    pdf: https://ocw.mit.edu/courses/18-01sc-single-variable-calculus-fall-2010/8f1965641704eb5b4e78246c67564a60_MIT18_01SCF10_ex02prb.pdf

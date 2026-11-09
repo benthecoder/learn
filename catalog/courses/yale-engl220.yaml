@@ -1,0 +1,14 @@
+schema_version: 1
+id: yale-engl220
+title: Yale ENGL 220 Milton
+short_title: ENGL 220
+institution: Yale
+area: literature
+phase: humanities
+kind: humanities
+url: https://oyc.yale.edu/english/engl-220
+solutions_policy: none
+blurb: Milton. Paradise Lost, read slowly.
+rm_folder: /✍️ Notebooks/School/ENGL 220
+instructor: John Rogers
+units: []

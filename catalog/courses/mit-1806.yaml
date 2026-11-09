@@ -1,0 +1,14 @@
+schema_version: 1
+id: mit-1806
+title: MIT 18.06 Linear Algebra
+short_title: '18.06'
+institution: MIT
+area: mathematics
+phase: foundation
+kind: problem-set
+url: https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/
+solutions_policy: required
+blurb: Linear algebra, Gilbert Strang.
+rm_folder: /✍️ Notebooks/School/18.06
+instructor: Gilbert Strang
+units: []

@@ -1,0 +1,13 @@
+schema_version: 1
+id: mit-5111sc
+title: MIT 5.111SC Principles of Chemical Science
+short_title: 5.111SC
+institution: MIT
+area: chemistry
+phase: science
+kind: problem-set
+url: https://ocw.mit.edu/courses/5-111sc-principles-of-chemical-science-fall-2014/
+solutions_policy: required
+blurb: Principles of chemical science.
+rm_folder: /✍️ Notebooks/School/5.111SC
+units: []

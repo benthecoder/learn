@@ -1,0 +1,13 @@
+schema_version: 1
+id: mit-802sc
+title: MIT 8.02SC Electricity and Magnetism
+short_title: 8.02SC
+institution: MIT
+area: physics
+phase: science
+kind: problem-set
+url: https://ocw.mit.edu/courses/8-02sc-physics-ii-electricity-and-magnetism-fall-2010/
+solutions_policy: required
+blurb: Electricity and magnetism, after 8.01.
+rm_folder: /✍️ Notebooks/School/8.02SC
+units: []

@@ -1,0 +1,13 @@
+schema_version: 1
+id: stanford-cs231n
+title: Stanford CS231n Deep Learning for Computer Vision
+short_title: CS231n
+institution: Stanford
+area: machine-learning
+phase: elective
+kind: problem-set
+url: https://cs231n.stanford.edu/
+solutions_policy: required
+blurb: Computer vision. An elective beside 224N.
+rm_folder: /✍️ Notebooks/School/CS231n
+units: []

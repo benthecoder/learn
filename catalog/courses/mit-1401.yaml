@@ -1,0 +1,13 @@
+schema_version: 1
+id: mit-1401
+title: MIT 14.01 Principles of Microeconomics
+short_title: '14.01'
+institution: MIT
+area: economics
+phase: elective
+kind: problem-set
+url: https://ocw.mit.edu/courses/14-01-principles-of-microeconomics-fall-2018/
+solutions_policy: required
+blurb: Principles of microeconomics.
+rm_folder: /✍️ Notebooks/School/14.01
+units: []

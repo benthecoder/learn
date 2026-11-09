@@ -1,0 +1,25 @@
+schema_version: 1
+id: yale-rlst145
+title: Yale RLST 145 Introduction to the Old Testament (Hebrew Bible)
+short_title: RLST 145
+institution: Yale
+area: theology
+phase: humanities
+kind: humanities
+url: https://oyc.yale.edu/religious-studies/rlst-145
+solutions_policy: none
+blurb: Hebrew Bible, Christine Hayes.
+rm_folder: /✍️ Notebooks/School/RLST 145
+instructor: Christine Hayes
+units:
+- id: lectures-1-6
+  title: The parts of the whole, and Genesis in context
+  lectures:
+  - https://oyc.yale.edu/religious-studies/rlst-145/lecture-1
+  problem_sets:
+  - id: lec1
+    title: Lecture 1 — The Parts of the Whole
+    problems_url: https://oyc.yale.edu/religious-studies/rlst-145/lecture-1
+    solutions_url: null
+    note: 'Official assignment on the lecture page: Jewish Study Bible, Introduction
+      to Genesis, pp. 8-11; Genesis 1-4. Notes, not a problem set.'

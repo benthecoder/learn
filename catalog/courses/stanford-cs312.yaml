@@ -1,0 +1,14 @@
+schema_version: 1
+id: stanford-cs312
+title: Stanford CS 312 Deep Learning Alchemy
+short_title: CS 312
+institution: Stanford
+area: machine-learning
+phase: ml
+kind: experiment
+url: https://deep-learning-alchemy.github.io/
+solutions_policy: optional
+blurb: Deep Learning Alchemy. Predict the run first.
+rm_folder: /✍️ Notebooks/School/CS 312
+instructor: Tatsunori Hashimoto and Suhas Kotha
+units: []

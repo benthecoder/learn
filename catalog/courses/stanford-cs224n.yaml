@@ -1,0 +1,13 @@
+schema_version: 1
+id: stanford-cs224n
+title: Stanford CS224N NLP with Deep Learning
+short_title: CS224N
+institution: Stanford
+area: machine-learning
+phase: ml
+kind: problem-set
+url: https://web.stanford.edu/class/cs224n/
+solutions_policy: required
+blurb: Natural language processing with deep learning.
+rm_folder: /✍️ Notebooks/School/CS224N
+units: []

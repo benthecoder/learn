@@ -1,0 +1,14 @@
+schema_version: 1
+id: letters
+title: Letters — Augustine, Lewis, and the ESV
+short_title: Letters
+institution: Personal
+area: theology
+phase: humanities
+kind: reading-list
+url: https://www.esv.org/
+solutions_policy: none
+blurb: Augustine, Lewis, and the ESV. A reading list, not a course percent.
+rm_folder: /✍️ Notebooks/School/Letters
+no_percent: true
+units: []

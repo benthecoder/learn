@@ -1,0 +1,15 @@
+schema_version: 1
+id: harvard-justice
+title: Harvard Justice
+short_title: Justice
+institution: Harvard
+area: philosophy
+phase: humanities
+kind: humanities
+url: https://www.edx.org/learn/justice/harvard-university-justice
+solutions_policy: none
+blurb: Justice, Michael Sandel.
+rm_folder: /✍️ Notebooks/School/Justice
+also: https://justiceharvard.org/
+instructor: Michael Sandel
+units: []

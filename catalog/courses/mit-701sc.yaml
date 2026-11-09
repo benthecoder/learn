@@ -1,0 +1,13 @@
+schema_version: 1
+id: mit-701sc
+title: MIT 7.01SC Fundamentals of Biology
+short_title: 7.01SC
+institution: MIT
+area: biology
+phase: science
+kind: problem-set
+url: https://ocw.mit.edu/courses/7-01sc-fundamentals-of-biology-fall-2011/
+solutions_policy: required
+blurb: Fundamentals of biology.
+rm_folder: /✍️ Notebooks/School/7.01SC
+units: []

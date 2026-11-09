@@ -1,0 +1,14 @@
+schema_version: 1
+id: yale-econ159
+title: Yale ECON 159 Game Theory
+short_title: ECON 159
+institution: Yale
+area: economics
+phase: elective
+kind: problem-set
+url: https://oyc.yale.edu/economics/econ-159
+solutions_policy: optional
+blurb: Game theory, Ben Polak.
+rm_folder: /✍️ Notebooks/School/ECON 159
+instructor: Ben Polak
+units: []

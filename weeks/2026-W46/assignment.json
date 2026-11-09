@@ -1,0 +1,210 @@
+{
+  "schema_version": 1,
+  "week": "2026-W46",
+  "issued_on": "2026-11-08",
+  "timezone": "America/New_York",
+  "status": "issued",
+  "courses": [
+    {
+      "course_id": "stat110",
+      "assignment_id": "stat110:2026-W46",
+      "title": "Stat 110 \u00b7 2026-W46",
+      "visible_name": "Stat 110 \u00b7 2026-W46",
+      "rm_folder": "/\u270d\ufe0f Notebooks/School/Stat 110",
+      "source": {
+        "pset": "hw1",
+        "title": "Homework 1",
+        "problems_url": "https://stat110.hsites.harvard.edu/strategic-practice-problems",
+        "solutions_url": "https://stat110.hsites.harvard.edu/strategic-practice-problems"
+      },
+      "problems": [
+        {
+          "problem_id": "hw1-p1",
+          "item_id": "stat110:2026-W46:hw1-p1",
+          "source": {
+            "pset": "hw1",
+            "ref": "Homework 1, Problem 1"
+          },
+          "pages": [
+            1
+          ],
+          "max_score": 1,
+          "kind": "written",
+          "concepts": [
+            {
+              "id": "stat110:naive-definition",
+              "title": "Naive definition of probability"
+            },
+            {
+              "id": "stat110:equally-likely",
+              "title": "Equally likely outcomes"
+            }
+          ]
+        },
+        {
+          "problem_id": "hw1-p2",
+          "item_id": "stat110:2026-W46:hw1-p2",
+          "source": {
+            "pset": "hw1",
+            "ref": "Homework 1, Problem 2"
+          },
+          "pages": [
+            2
+          ],
+          "max_score": 1,
+          "kind": "written",
+          "concepts": [
+            {
+              "id": "stat110:counting-partitions",
+              "title": "Counting partitions into labeled team sizes"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "course_id": "mit-1801sc",
+      "assignment_id": "mit-1801sc:2026-W46",
+      "title": "18.01SC \u00b7 2026-W46",
+      "visible_name": "18.01SC \u00b7 2026-W46",
+      "rm_folder": "/\u270d\ufe0f Notebooks/School/18.01SC",
+      "source": {
+        "pset": "ex02",
+        "title": "Session 2: The Derivative of |x|",
+        "problems_url": "https://ocw.mit.edu/courses/18-01sc-single-variable-calculus-fall-2010/resources/mit18_01scf10_ex02prb/",
+        "solutions_url": "https://ocw.mit.edu/courses/18-01sc-single-variable-calculus-fall-2010/resources/mit18_01scf10_ex02sol/"
+      },
+      "problems": [
+        {
+          "problem_id": "ex02-p1",
+          "item_id": "mit-1801sc:2026-W46:ex02-p1",
+          "source": {
+            "pset": "ex02",
+            "ref": "Session 2, The Derivative of |x|"
+          },
+          "pages": [
+            1
+          ],
+          "max_score": 1,
+          "kind": "written",
+          "concepts": [
+            {
+              "id": "mit-1801sc:abs-derivative",
+              "title": "Differentiability of |x| at zero"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "course_id": "mit-801sc",
+      "assignment_id": "mit-801sc:2026-W46",
+      "title": "8.01SC \u00b7 2026-W46",
+      "visible_name": "8.01SC \u00b7 2026-W46",
+      "rm_folder": "/\u270d\ufe0f Notebooks/School/8.01SC",
+      "source": {
+        "pset": "pset1",
+        "title": "Problem Set 1, Problem 2",
+        "problems_url": "https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/pages/week-1-kinematics/problem-set-1/",
+        "solutions_url": "https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/resources/mit8_01f16_pset1_new/"
+      },
+      "problems": [
+        {
+          "problem_id": "pset1-p2",
+          "item_id": "mit-801sc:2026-W46:pset1-p2",
+          "source": {
+            "pset": "pset1",
+            "ref": "Problem Set 1, Problem 2: Elevator Trip"
+          },
+          "pages": [
+            1
+          ],
+          "max_score": 1,
+          "kind": "written",
+          "concepts": [
+            {
+              "id": "mit-801sc:const-accel",
+              "title": "Motion with piecewise constant acceleration"
+            },
+            {
+              "id": "mit-801sc:v-t-graph",
+              "title": "Velocity as a function of time"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "course_id": "yale-rlst145",
+      "assignment_id": "yale-rlst145:2026-W46",
+      "title": "RLST 145 \u00b7 2026-W46",
+      "visible_name": "RLST 145 \u00b7 2026-W46",
+      "rm_folder": "/\u270d\ufe0f Notebooks/School/RLST 145",
+      "source": {
+        "pset": "lec1",
+        "title": "Lecture 1 notes",
+        "problems_url": "https://oyc.yale.edu/religious-studies/rlst-145/lecture-1",
+        "solutions_url": null
+      },
+      "problems": [
+        {
+          "problem_id": "lec1-notes",
+          "item_id": "yale-rlst145:2026-W46:lec1-notes",
+          "source": {
+            "pset": "lec1",
+            "ref": "Lecture 1 \u2014 The Parts of the Whole, plus JSB Introduction to Genesis pp. 8\u201311 and Genesis 1\u20134"
+          },
+          "pages": [
+            1
+          ],
+          "max_score": 1,
+          "kind": "notes",
+          "concepts": [
+            {
+              "id": "yale-rlst145:bible-as-library",
+              "title": "The Hebrew Bible as a library of books"
+            },
+            {
+              "id": "yale-rlst145:genesis-1-4",
+              "title": "Genesis 1 through 4, first reading"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "course_id": "mit-6006",
+      "assignment_id": "mit-6006:2026-W46",
+      "title": "6.006 \u00b7 2026-W46",
+      "visible_name": "6.006 \u00b7 2026-W46",
+      "rm_folder": "/\u270d\ufe0f Notebooks/School/6.006",
+      "source": {
+        "pset": "ps1",
+        "title": "Problem Set 1, Problem 1-1(a)",
+        "problems_url": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/pages/assignments/",
+        "solutions_url": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/resources/mit6_006s20_ps1-solutions/"
+      },
+      "problems": [
+        {
+          "problem_id": "ps1-1a",
+          "item_id": "mit-6006:2026-W46:ps1-1a",
+          "source": {
+            "pset": "ps1",
+            "ref": "Problem Set 1, Problem 1-1(a)"
+          },
+          "pages": [
+            1
+          ],
+          "max_score": 1,
+          "kind": "written",
+          "concepts": [
+            {
+              "id": "mit-6006:big-o-order",
+              "title": "Ordering functions by asymptotic growth"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+schema_version: 1
+id: stanford-cs229
+title: Stanford CS229 Machine Learning
+short_title: CS229
+institution: Stanford
+area: machine-learning
+phase: ml
+kind: problem-set
+url: https://cs229.stanford.edu/
+solutions_policy: required
+blurb: Machine learning. Public notes and past-year sets. Refuse login-walled psets.
+rm_folder: /✍️ Notebooks/School/CS229
+units: []

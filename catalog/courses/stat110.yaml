@@ -1,0 +1,27 @@
+schema_version: 1
+id: stat110
+title: Harvard Stat 110 — Probability
+short_title: Stat 110
+institution: Harvard
+area: statistics
+phase: core
+kind: problem-set
+url: https://stat110.hsites.harvard.edu/
+solutions_policy: required
+blurb: Probability. The same course Harvard students take.
+rm_folder: /✍️ Notebooks/School/Stat 110
+also: https://projects.iq.harvard.edu/stat110
+instructor: Joe Blitzstein
+units:
+- id: u1
+  title: Counting, story proofs, and the naive definition of probability
+  lectures:
+  - https://stat110.hsites.harvard.edu/
+  problem_sets:
+  - id: hw1
+    title: Strategic Practice and Homework 1
+    problems_url: https://stat110.hsites.harvard.edu/strategic-practice-problems
+    solutions_url: https://stat110.hsites.harvard.edu/strategic-practice-problems
+    pdf: https://projects.iq.harvard.edu/files/stat110/files/strategic_practice_and_homework_1.pdf
+    note: Official PDFs bundle practice, homework, AND solutions. Tablet sheets must
+      never include the solutions section.

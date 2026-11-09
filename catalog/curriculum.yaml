@@ -1,0 +1,225 @@
+schema_version: 1
+title: Open-course degree
+math_academy: false
+max_active_courses: null
+timezone: America/New_York
+notes: 'No cap on how many courses sit in Now. Weekly sheets mix several subjects
+  with a lighter load in each: two cores plus one rotating science, one humanities
+  or theology reading, and one engineering or CS item.'
+weekly_mix:
+  always:
+  - stat110
+  - mit-1801sc
+  rotate:
+    science:
+    - mit-801sc
+    - mit-701sc
+    - mit-5111sc
+    humanities:
+    - yale-rlst145
+    - yale-phil176
+    - yale-engl220
+    - letters
+    - yale-hist119
+    engineering_cs:
+    - mit-6006
+    - stanford-cs146s
+    - mit-6002
+    - yale-econ159
+schedule:
+- day: Sunday
+  kind: issue
+  title: New sheets
+  detail: This week's pages land on the tablet
+- day: Monday
+  course_id: stat110
+  title: Stat 110
+- day: Tuesday
+  course_id: mit-1801sc
+  title: 18.01SC
+  stream: true
+- day: Wednesday
+  kind: rotate
+  bucket: science
+- day: Thursday
+  kind: rotate
+  bucket: humanities
+  stream: true
+- day: Friday
+  kind: rotate
+  bucket: engineering_cs
+- day: Saturday
+  course_id: letters
+  title: Letters
+phases:
+- id: foundation
+  courses:
+  - mit-1801sc
+  - mit-1802sc
+  - mit-1806
+- id: core
+  courses:
+  - stat110
+  - mit-6006
+- id: ml
+  courses:
+  - stanford-cs229
+  - stanford-cs224n
+  - stanford-cs312
+- id: science
+  courses:
+  - mit-801sc
+  - mit-802sc
+  - mit-701sc
+  - mit-5111sc
+- id: engineering
+  courses:
+  - mit-6002
+  - mit-6004
+- id: humanities
+  courses:
+  - yale-rlst145
+  - yale-rlst152
+  - yale-phil176
+  - yale-engl220
+  - yale-engl300
+  - yale-hist119
+  - harvard-justice
+  - letters
+- id: electives
+  courses:
+  - stanford-cs231n
+  - stanford-cs146s
+  - yale-econ159
+  - mit-1401
+courses:
+- id: stat110
+  title: Harvard Stat 110 — Probability
+  url: https://stat110.hsites.harvard.edu/
+  area: statistics
+  lane: now
+- id: mit-1801sc
+  title: MIT 18.01SC Single Variable Calculus
+  url: https://ocw.mit.edu/courses/18-01sc-single-variable-calculus-fall-2010/
+  area: mathematics
+  lane: now
+- id: mit-801sc
+  title: MIT 8.01SC Classical Mechanics
+  url: https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/
+  area: physics
+  lane: now
+- id: mit-701sc
+  title: MIT 7.01SC Fundamentals of Biology
+  url: https://ocw.mit.edu/courses/7-01sc-fundamentals-of-biology-fall-2011/
+  area: biology
+  lane: now
+- id: mit-5111sc
+  title: MIT 5.111SC Principles of Chemical Science
+  url: https://ocw.mit.edu/courses/5-111sc-principles-of-chemical-science-fall-2014/
+  area: chemistry
+  lane: now
+- id: yale-rlst145
+  title: Yale RLST 145 Introduction to the Old Testament (Hebrew Bible)
+  url: https://oyc.yale.edu/religious-studies/rlst-145
+  area: theology
+  lane: now
+- id: yale-phil176
+  title: Yale PHIL 176 Death
+  url: https://oyc.yale.edu/philosophy/phil-176
+  area: philosophy
+  lane: now
+- id: yale-engl220
+  title: Yale ENGL 220 Milton
+  url: https://oyc.yale.edu/english/engl-220
+  area: literature
+  lane: now
+- id: letters
+  title: Letters — Augustine, Lewis, and the ESV
+  url: https://www.esv.org/
+  area: theology
+  lane: now
+- id: mit-6006
+  title: MIT 6.006 Introduction to Algorithms
+  url: https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/
+  area: computer-science
+  lane: now
+- id: stanford-cs146s
+  title: Stanford CS146S The Modern Software Developer
+  url: https://themodernsoftware.dev/
+  area: computer-science
+  lane: now
+- id: mit-6002
+  title: MIT 6.002 Circuits and Electronics
+  url: https://ocw.mit.edu/courses/6-002-circuits-and-electronics-spring-2007/
+  area: engineering
+  lane: now
+- id: yale-hist119
+  title: Yale HIST 119 The Civil War and Reconstruction Era, 1845–1877
+  url: https://oyc.yale.edu/history/hist-119
+  area: history
+  lane: now
+- id: yale-econ159
+  title: Yale ECON 159 Game Theory
+  url: https://oyc.yale.edu/economics/econ-159
+  area: economics
+  lane: now
+- id: mit-1802sc
+  title: MIT 18.02SC Multivariable Calculus
+  url: https://ocw.mit.edu/courses/18-02sc-multivariable-calculus-fall-2010/
+  area: mathematics
+  lane: next
+- id: mit-1806
+  title: MIT 18.06 Linear Algebra
+  url: https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/
+  area: mathematics
+  lane: next
+- id: mit-802sc
+  title: MIT 8.02SC Electricity and Magnetism
+  url: https://ocw.mit.edu/courses/8-02sc-physics-ii-electricity-and-magnetism-fall-2010/
+  area: physics
+  lane: next
+- id: mit-6004
+  title: MIT 6.004 Computation Structures
+  url: https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/
+  area: engineering
+  lane: next
+- id: stanford-cs229
+  title: Stanford CS229 Machine Learning
+  url: https://cs229.stanford.edu/
+  area: machine-learning
+  lane: next
+- id: stanford-cs224n
+  title: Stanford CS224N NLP with Deep Learning
+  url: https://web.stanford.edu/class/cs224n/
+  area: machine-learning
+  lane: next
+- id: stanford-cs231n
+  title: Stanford CS231n Deep Learning for Computer Vision
+  url: https://cs231n.stanford.edu/
+  area: machine-learning
+  lane: next
+- id: stanford-cs312
+  title: Stanford CS 312 Deep Learning Alchemy
+  url: https://deep-learning-alchemy.github.io/
+  area: machine-learning
+  lane: next
+- id: yale-rlst152
+  title: Yale RLST 152 Introduction to the New Testament History and Literature
+  url: https://oyc.yale.edu/religious-studies/rlst-152
+  area: theology
+  lane: next
+- id: yale-engl300
+  title: Yale ENGL 300 Introduction to Theory of Literature
+  url: https://oyc.yale.edu/english/engl-300
+  area: literature
+  lane: next
+- id: mit-1401
+  title: MIT 14.01 Principles of Microeconomics
+  url: https://ocw.mit.edu/courses/14-01-principles-of-microeconomics-fall-2018/
+  area: economics
+  lane: next
+- id: harvard-justice
+  title: Harvard Justice
+  url: https://www.edx.org/learn/justice/harvard-university-justice
+  area: philosophy
+  lane: next

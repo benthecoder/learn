@@ -1,0 +1,13 @@
+schema_version: 1
+id: mit-6004
+title: MIT 6.004 Computation Structures
+short_title: '6.004'
+institution: MIT
+area: engineering
+phase: elective
+kind: problem-set
+url: https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/
+solutions_policy: required
+blurb: Computation structures.
+rm_folder: /✍️ Notebooks/School/6.004
+units: []

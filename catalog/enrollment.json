@@ -1,0 +1,230 @@
+{
+  "schema_version": 1,
+  "as_of": "2026-11-08",
+  "timezone": "America/New_York",
+  "max_now": null,
+  "weekly_mix": {
+    "always": [
+      "stat110",
+      "mit-1801sc"
+    ],
+    "rotate": {
+      "science": [
+        "mit-801sc",
+        "mit-701sc",
+        "mit-5111sc"
+      ],
+      "humanities": [
+        "yale-rlst145",
+        "yale-phil176",
+        "yale-engl220",
+        "letters",
+        "yale-hist119"
+      ],
+      "engineering_cs": [
+        "mit-6006",
+        "stanford-cs146s",
+        "mit-6002",
+        "yale-econ159"
+      ]
+    }
+  },
+  "schedule": [
+    {
+      "day": "Sunday",
+      "kind": "issue",
+      "title": "New sheets",
+      "detail": "This week's pages land on the tablet"
+    },
+    {
+      "day": "Monday",
+      "course_id": "stat110",
+      "title": "Stat 110"
+    },
+    {
+      "day": "Tuesday",
+      "course_id": "mit-1801sc",
+      "title": "18.01SC",
+      "stream": true
+    },
+    {
+      "day": "Wednesday",
+      "kind": "rotate",
+      "bucket": "science"
+    },
+    {
+      "day": "Thursday",
+      "kind": "rotate",
+      "bucket": "humanities",
+      "stream": true
+    },
+    {
+      "day": "Friday",
+      "kind": "rotate",
+      "bucket": "engineering_cs"
+    },
+    {
+      "day": "Saturday",
+      "course_id": "letters",
+      "title": "Letters"
+    }
+  ],
+  "courses": [
+    {
+      "id": "stat110",
+      "lane": "now",
+      "role": "always",
+      "lane_changed_on": "2026-11-08"
+    },
+    {
+      "id": "mit-1801sc",
+      "lane": "now",
+      "role": "always",
+      "lane_changed_on": "2026-11-08"
+    },
+    {
+      "id": "mit-801sc",
+      "lane": "now",
+      "role": "science",
+      "lane_changed_on": "2026-11-08"
+    },
+    {
+      "id": "mit-701sc",
+      "lane": "now",
+      "role": "science",
+      "lane_changed_on": "2026-11-08"
+    },
+    {
+      "id": "mit-5111sc",
+      "lane": "now",
+      "role": "science",
+      "lane_changed_on": "2026-11-08"
+    },
+    {
+      "id": "yale-rlst145",
+      "lane": "now",
+      "role": "humanities",
+      "lane_changed_on": "2026-11-08"
+    },
+    {
+      "id": "yale-phil176",
+      "lane": "now",
+      "role": "humanities",
+      "lane_changed_on": "2026-11-08"
+    },
+    {
+      "id": "yale-engl220",
+      "lane": "now",
+      "role": "humanities",
+      "lane_changed_on": "2026-11-08"
+    },
+    {
+      "id": "letters",
+      "lane": "now",
+      "role": "humanities",
+      "lane_changed_on": "2026-11-08"
+    },
+    {
+      "id": "mit-6006",
+      "lane": "now",
+      "role": "engineering_cs",
+      "lane_changed_on": "2026-11-08"
+    },
+    {
+      "id": "stanford-cs146s",
+      "lane": "now",
+      "role": "engineering_cs",
+      "lane_changed_on": "2026-11-08"
+    },
+    {
+      "id": "mit-6002",
+      "lane": "now",
+      "role": "engineering_cs",
+      "lane_changed_on": "2026-11-08"
+    },
+    {
+      "id": "yale-hist119",
+      "lane": "now",
+      "role": "humanities",
+      "lane_changed_on": "2026-11-08"
+    },
+    {
+      "id": "yale-econ159",
+      "lane": "now",
+      "role": "engineering_cs",
+      "lane_changed_on": "2026-11-08"
+    },
+    {
+      "id": "mit-1802sc",
+      "lane": "next",
+      "role": null,
+      "lane_changed_on": "2026-11-08"
+    },
+    {
+      "id": "mit-1806",
+      "lane": "next",
+      "role": null,
+      "lane_changed_on": "2026-11-08"
+    },
+    {
+      "id": "mit-802sc",
+      "lane": "next",
+      "role": null,
+      "lane_changed_on": "2026-11-08"
+    },
+    {
+      "id": "mit-6004",
+      "lane": "next",
+      "role": null,
+      "lane_changed_on": "2026-11-08"
+    },
+    {
+      "id": "stanford-cs229",
+      "lane": "next",
+      "role": null,
+      "lane_changed_on": "2026-11-08"
+    },
+    {
+      "id": "stanford-cs224n",
+      "lane": "next",
+      "role": null,
+      "lane_changed_on": "2026-11-08"
+    },
+    {
+      "id": "stanford-cs231n",
+      "lane": "next",
+      "role": null,
+      "lane_changed_on": "2026-11-08"
+    },
+    {
+      "id": "stanford-cs312",
+      "lane": "next",
+      "role": null,
+      "lane_changed_on": "2026-11-08"
+    },
+    {
+      "id": "yale-rlst152",
+      "lane": "next",
+      "role": null,
+      "lane_changed_on": "2026-11-08"
+    },
+    {
+      "id": "yale-engl300",
+      "lane": "next",
+      "role": null,
+      "lane_changed_on": "2026-11-08"
+    },
+    {
+      "id": "mit-1401",
+      "lane": "next",
+      "role": null,
+      "lane_changed_on": "2026-11-08"
+    },
+    {
+      "id": "harvard-justice",
+      "lane": "next",
+      "role": null,
+      "lane_changed_on": "2026-11-08"
+    }
+  ]
+}

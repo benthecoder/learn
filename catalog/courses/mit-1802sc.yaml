@@ -1,0 +1,13 @@
+schema_version: 1
+id: mit-1802sc
+title: MIT 18.02SC Multivariable Calculus
+short_title: 18.02SC
+institution: MIT
+area: mathematics
+phase: foundation
+kind: problem-set
+url: https://ocw.mit.edu/courses/18-02sc-multivariable-calculus-fall-2010/
+solutions_policy: required
+blurb: Multivariable calculus, after 18.01.
+rm_folder: /✍️ Notebooks/School/18.02SC
+units: []

@@ -1,0 +1,24 @@
+schema_version: 1
+id: mit-6006
+title: MIT 6.006 Introduction to Algorithms
+short_title: '6.006'
+institution: MIT
+area: computer-science
+phase: core
+kind: problem-set
+url: https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/
+solutions_policy: required
+blurb: Introduction to algorithms.
+rm_folder: /✍️ Notebooks/School/6.006
+instructor: Erik Demaine, Jason Ku, Justin Solomon
+units:
+- id: intro
+  title: Asymptotics and data structures
+  lectures:
+  - https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/
+  problem_sets:
+  - id: ps1
+    title: Problem Set 1
+    problems_url: https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/pages/assignments/
+    solutions_url: https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/resources/mit6_006s20_ps1-solutions/
+    pdf: https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/dc56bd1995baf20cfcdd3fbabdd2dbc9_MIT6_006S20_ps1-questions.pdf
