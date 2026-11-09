@@ -154,7 +154,7 @@ class CalendarPlanTests(unittest.TestCase):
         self.assertIn("learn-session-id:", sessions[0]["description"])
         self.assertIn("Source:", sessions[0]["description"])
         self.assertEqual(sessions[0]["start"], "21:00")
-        self.assertEqual(sessions[6]["title"], "New sheets")
+        self.assertEqual(sessions[6]["title"], "Upload this week's sheets to the tablet")
         path = write_calendar_plan(store, sessions)
         self.assertTrue(path.exists())
         export = build_export([], store=store, now=dt.datetime(2026, 11, 8, 12, 0))

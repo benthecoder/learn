@@ -76,10 +76,9 @@ def _mastery_level(*, assigned: int, certified: int, weak: bool = False, explici
     """Map live work onto a 0-5 skill level. Level 5 is never inferred."""
     if explicit:
         level = min(max(0, min(5, int(value))) for value in explicit)
-    elif assigned <= 0 and certified <= 0:
-        level = 0
     elif certified <= 0:
-        level = 1
+        # Issued sheets are not progress. A grade is.
+        level = 0
     elif assigned > 0 and certified >= assigned:
         level = 4
     else:

@@ -17,8 +17,8 @@ weekly_mix:
 schedule:
 - day: Sunday
   kind: issue
-  title: New sheets
-  detail: This week's pages land on the tablet
+  title: Upload this week's sheets to the tablet
+  detail: Prep, not a class session
 - day: Monday
   course_id: stat110
   title: Stat 110
@@ -38,7 +38,7 @@ schedule:
   title: 6.006
 - day: Saturday
   course_id: letters
-  title: Letters
+  title: Augustine, Lewis, and the ESV
 phases:
 - id: foundation
   courses:

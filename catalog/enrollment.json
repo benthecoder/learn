@@ -17,8 +17,8 @@
     {
       "day": "Sunday",
       "kind": "issue",
-      "title": "New sheets",
-      "detail": "This week's pages land on the tablet"
+      "title": "Upload this week's sheets to the tablet",
+      "detail": "Prep: render and upload this week's course sheets. Not a class session."
     },
     {
       "day": "Monday",
@@ -50,7 +50,7 @@
     {
       "day": "Saturday",
       "course_id": "letters",
-      "title": "Letters"
+      "title": "Augustine, Lewis, and the ESV"
     }
   ],
   "courses": [
