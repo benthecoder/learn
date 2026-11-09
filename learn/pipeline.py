@@ -15,6 +15,7 @@ from learn.tablet import export_annotated, find_doc, put_pdf
 from learn.reviews import refresh_reviews, render_review_pdf
 from learn.timeutil import today_et
 from learn.weekplan import build_assignment, current_iso_week
+from learn.content import fetch_week_assets
 
 
 def _cache_dir(store: Store) -> Path:
@@ -31,6 +32,7 @@ def issue_week(store: Store, week: str | None = None, *, upload: bool = True) ->
     week_dir.mkdir(parents=True, exist_ok=True)
     assign_path = week_dir / "assignment.json"
     atomic_write_text(assign_path, json.dumps(assignment, indent=2, ensure_ascii=True) + "\n")
+    fetch_week_assets(store, week)
     cache = _cache_dir(store)
     uploaded = []
     pdfs = []

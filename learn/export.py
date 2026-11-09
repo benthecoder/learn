@@ -27,11 +27,14 @@ PUBLIC_ROOT_KEYS = (
     "streaks",
     "streams",
     "schedule",
+    "calendar",
+    "activity",
     "current_week",
     "curriculum",
     "feedback",
     "review",
     "counts",
+    "totals",
 )
 
 COUNT_KEYS = (
@@ -80,6 +83,43 @@ def _standing_assessments(events: list[dict[str, Any]]) -> list[dict[str, Any]]:
         latest = max(siblings, key=lambda e: ((e.get("body") or {}).get("source_seq") or "", e["event_id"]))
         standing.append(latest)
     return standing
+
+
+
+def _activity_days(today: dt.date, work_dates: set[str], weeks: int = 16) -> list[dict[str, Any]]:
+    start = today - dt.timedelta(days=weeks * 7 - 1)
+    start = start - dt.timedelta(days=(start.weekday() + 1) % 7)  # previous Sunday
+    days = []
+    cursor = start
+    while cursor <= today:
+        iso = cursor.isoformat()
+        days.append({"date": iso, "level": 1 if iso in work_dates else 0})
+        cursor += dt.timedelta(days=1)
+    return days
+
+
+def _load_calendar(store: Store | None) -> dict[str, Any]:
+    if store is None:
+        return {"events": []}
+    path = store.root / "derived" / "calendar.json"
+    if not path.exists():
+        return {"events": []}
+    try:
+        doc = json.loads(path.read_text(encoding="utf-8"))
+    except json.JSONDecodeError:
+        return {"events": []}
+    events = []
+    for ev in doc.get("events") or []:
+        events.append({
+            "id": ev.get("id"),
+            "date": ev.get("date"),
+            "start": ev.get("start"),
+            "end": ev.get("end"),
+            "title": ev.get("title"),
+            "course_id": ev.get("course_id"),
+            "source_url": ev.get("source_url"),
+        })
+    return {"timezone": doc.get("timezone") or "America/New_York", "events": events}
 
 
 def build_export(
@@ -277,15 +317,26 @@ def build_export(
         percent = None if no_percent or assigned == 0 and st["certified"] == 0 and meta.get("kind") == "reading-list" else (
             None if no_percent else round(100.0 * st["certified"] / assigned, 1) if assigned else 0.0
         )
+        lane = lane_of.get(cid, "next")
+        phase = meta.get("phase")
+        area = meta.get("area")
+        if phase in ("foundation", "core"):
+            track = "core"
+        elif phase == "ml" or area == "machine-learning" or (area == "computer-science" and phase != "core"):
+            track = "major"
+        else:
+            track = "minor"
         curriculum.append({
             "id": cid,
             "title": meta.get("title"),
             "short_title": meta.get("short_title"),
             "institution": meta.get("institution"),
-            "area": meta.get("area"),
-            "phase": meta.get("phase"),
+            "area": area,
+            "phase": phase,
+            "track": track,
             "kind": meta.get("kind"),
-            "lane": lane_of.get(cid, "next"),
+            "lane": lane,
+            "enrolled": lane == "now",
             "url": meta.get("url"),
             "assigned": assigned,
             "certified": st["certified"],
@@ -295,6 +346,11 @@ def build_export(
                     round(100.0 * (st["demonstrated"]) / assigned, 1) if assigned else 0.0
                 )
             ),
+            "units": [
+                {"id": u.get("id"), "title": u.get("title")}
+                for u in (meta.get("units") or [])
+                if isinstance(u, dict)
+            ],
         })
 
     public_schedule = []
@@ -333,6 +389,13 @@ def build_export(
             for row in feedback
         ],
         "counts": counts,
+        "activity": _activity_days(today, work_dates),
+        "calendar": _load_calendar(store),
+        "totals": {
+            "hours": 0,
+            "sessions": len(work_dates),
+            "courses": sum(1 for c in curriculum if c.get("enrolled")),
+        },
     }
     # fail closed: drop any unexpected keys
     return {k: doc[k] for k in PUBLIC_ROOT_KEYS if k in doc}

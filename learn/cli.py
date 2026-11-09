@@ -14,6 +14,9 @@ from learn.pipeline import collect_week, export_public, grade_week, ingest_strea
 from learn.schema import ValidationError
 from learn.store import Store, StoreError, atomic_write_text
 from learn.weekplan import current_iso_week
+from learn.content import audit_content, fetch_week_assets, prefetch_enrolled, prefetch_manifest
+from learn.calendar_sync import plan_sessions, write_calendar_plan
+import datetime as dt
 
 
 def _store(ns: argparse.Namespace) -> Store:
@@ -140,6 +143,64 @@ def cmd_ingest_streams(ns: argparse.Namespace) -> int:
     return 0
 
 
+
+def cmd_content(ns: argparse.Namespace) -> int:
+    store = _store(ns)
+    try:
+        with store.lock():
+            if ns.content_cmd == "prefetch":
+                if ns.enrolled:
+                    result = prefetch_enrolled(store)
+                elif ns.course:
+                    result = [prefetch_manifest(store, ns.course)]
+                else:
+                    print("content prefetch needs --course or --enrolled", file=sys.stderr)
+                    return 2
+            elif ns.content_cmd == "fetch":
+                result = fetch_week_assets(store, ns.week or current_iso_week())
+            else:
+                print("unknown content command", file=sys.stderr)
+                return 2
+    except Exception as exc:
+        print(f"content failed: {exc}", file=sys.stderr)
+        return 1
+    print(json.dumps({"ok": True, "result": result}, indent=2, default=str))
+    return 0
+
+
+def cmd_audit(ns: argparse.Namespace) -> int:
+    store = _store(ns)
+    try:
+        with store.lock():
+            report = audit_content(store)
+    except Exception as exc:
+        print(f"audit failed: {exc}", file=sys.stderr)
+        return 1
+    if ns.out:
+        Path(ns.out).write_text(json.dumps(report, indent=2, default=str) + "\n", encoding="utf-8")
+    print(json.dumps(report, indent=2, default=str))
+    return 0
+
+
+def cmd_calendar_sync(ns: argparse.Namespace) -> int:
+    store = _store(ns)
+    start = dt.date.fromisoformat(ns.start) if ns.start else dt.date(2026, 11, 9)
+    try:
+        with store.lock():
+            sessions = plan_sessions(store, start=start, days=ns.days, week=ns.week)
+            path = write_calendar_plan(store, sessions)
+    except Exception as exc:
+        print(f"calendar-sync failed: {exc}", file=sys.stderr)
+        return 1
+    print(json.dumps({
+        "ok": True,
+        "path": str(path),
+        "events": sessions,
+        "note": "Agents apply these to Google Calendar by learn-session-id (update if present, otherwise create). No attendees.",
+    }, indent=2, default=str))
+    return 0
+
+
 def build_parser() -> argparse.ArgumentParser:
     store_p = argparse.ArgumentParser(add_help=False)
     store_p.add_argument("--store", help=f"private store directory (default $LEARN_STORE or {DEFAULT_STORE})")
@@ -183,6 +244,25 @@ def build_parser() -> argparse.ArgumentParser:
 
     sm = sub.add_parser("ingest-streams", parents=[store_p], help="fold streams/*.json into events.jsonl")
     sm.set_defaults(func=cmd_ingest_streams)
+
+    content = sub.add_parser("content", parents=[store_p], help="prefetch course manifests or fetch session PDFs")
+    content_sub = content.add_subparsers(dest="content_cmd", required=True)
+    pref = content_sub.add_parser("prefetch", help="pin syllabus/lecture/pset URLs, hashes, licenses, retrieved dates")
+    pref.add_argument("--course", help="course id")
+    pref.add_argument("--enrolled", action="store_true", help="prefetch every course in the Now lane")
+    fet = content_sub.add_parser("fetch", help="download just the PDFs needed for a week, cache by hash")
+    fet.add_argument("--week", help="ISO week")
+    content.set_defaults(func=cmd_content)
+
+    au = sub.add_parser("audit", parents=[store_p], help="recheck pinned URLs; write a report; never auto-switch")
+    au.add_argument("--out", help="optional copy of the report")
+    au.set_defaults(func=cmd_audit)
+
+    cal = sub.add_parser("calendar-sync", parents=[store_p], help="plan nightly 9-10pm ET class events for Google Calendar")
+    cal.add_argument("--start", help="first night YYYY-MM-DD (default 2026-11-09)")
+    cal.add_argument("--days", type=int, default=7)
+    cal.add_argument("--week", help="ISO week whose assignment titles to use")
+    cal.set_defaults(func=cmd_calendar_sync)
     return p
 
 

@@ -41,3 +41,8 @@ Set `LEARN_STORE` or `LEARN_STORE_URI` to point at a store. `file:///workspace/l
 ## Public export
 
 `python3 -m learn export --out learn.json` builds a document from scratch. It includes course percents (certified only), the weekly schedule, current lessons, feedback summaries, streaks, and stream URLs. It never includes `item_id`, answers, official solution text, handwriting, or raw events.
+
+## Content sync
+
+Course pages stay pinned. `learn content prefetch` records syllabus, lecture, and pset URLs with licenses and hashes. `learn content fetch` (also run by `learn issue`) downloads only the PDFs needed for that week's sheet and caches them by hash. `learn audit` rechecks those URLs each month and writes a report; it never switches a pin on its own. See [docs/CONTENT_SYNC.md](docs/CONTENT_SYNC.md).
+
