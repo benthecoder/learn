@@ -16,6 +16,7 @@ from learn.schema import grade_conflict, latest_by_slot
 from learn.timeutil import is_future, parse_date, today_et
 from learn.store import Store
 from learn.reviews import refresh_reviews
+from learn.deadlines import course_accountability, list_sessions, overall_streak
 
 PUBLIC_ROOT_KEYS = (
     "schema_version",
@@ -338,6 +339,8 @@ def build_export(
         if cid and isinstance(body.get("level"), int):
             explicit_levels[cid].append(body["level"])
 
+    clock = now if now is not None else dt.datetime.now(dt.timezone.utc)
+    sessions = list_sessions(store) if store is not None else []
     curriculum = []
     for cid, meta in sorted(courses_meta.items(), key=lambda kv: (lane_of.get(kv[0]) != "now", kv[1].get("area") or "", kv[1].get("title") or "")):
         st = course_stats.get(cid, {"assigned": 0, "assessed": 0, "demonstrated": 0, "certified": 0, "self_reported": 0})
@@ -387,6 +390,14 @@ def build_export(
                 if isinstance(u, dict)
             ],
         })
+        acct = course_accountability(sessions, events, cid, clock)
+        curriculum[-1].update({
+            "on_time": acct["on_time"],
+            "late": acct["late"],
+            "missed": acct["missed"],
+            "streak": acct["streak"],
+            "next_due": acct["next_due"],
+        })
 
     public_schedule = []
     for row in schedule:
@@ -430,6 +441,9 @@ def build_export(
             "hours": 0,
             "sessions": len(work_dates),
             "courses": sum(1 for c in curriculum if c.get("enrolled")),
+            "late": sum(int(c.get("late") or 0) for c in curriculum),
+            "missed": sum(int(c.get("missed") or 0) for c in curriculum),
+            "streak": overall_streak(sessions, events, clock),
         },
     }
     # fail closed: drop any unexpected keys

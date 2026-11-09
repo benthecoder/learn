@@ -16,6 +16,7 @@ from learn.store import Store, StoreError, atomic_write_text
 from learn.weekplan import current_iso_week
 from learn.content import audit_content, fetch_week_assets, prefetch_enrolled, prefetch_manifest
 from learn.calendar_sync import plan_sessions, write_calendar_plan
+from learn.deadlines import mark_late
 import datetime as dt
 
 
@@ -201,6 +202,22 @@ def cmd_calendar_sync(ns: argparse.Namespace) -> int:
     return 0
 
 
+
+def cmd_mark_late(ns: argparse.Namespace) -> int:
+    store = _store(ns)
+    now = dt.datetime.fromisoformat(ns.now) if ns.now else None
+    if now is not None and now.tzinfo is None:
+        from learn.timeutil import ET
+        now = now.replace(tzinfo=ET)
+    try:
+        with store.lock():
+            result = mark_late(store, now=now)
+    except Exception as exc:
+        print(f"mark-late failed: {exc}", file=sys.stderr)
+        return 1
+    print(json.dumps({"ok": True, **result}, sort_keys=True))
+    return 0
+
 def build_parser() -> argparse.ArgumentParser:
     store_p = argparse.ArgumentParser(add_help=False)
     store_p.add_argument("--store", help=f"private store directory (default $LEARN_STORE or {DEFAULT_STORE})")
@@ -263,6 +280,10 @@ def build_parser() -> argparse.ArgumentParser:
     cal.add_argument("--days", type=int, default=7)
     cal.add_argument("--week", help="ISO week whose assignment titles to use")
     cal.set_defaults(func=cmd_calendar_sync)
+
+    late = sub.add_parser("mark-late", parents=[store_p], help="mark unfinished class nights late, then missed")
+    late.add_argument("--now", help="ISO datetime to evaluate, default now in America/New_York")
+    late.set_defaults(func=cmd_mark_late)
     return p
 
 

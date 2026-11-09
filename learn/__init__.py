@@ -30,6 +30,7 @@ V2_EVENT_TYPES = (
     "stream_linked",
     "guidance",
     "lane_changed",
+    "session_deadline",
 )
 EVENT_TYPES = V1_EVENT_TYPES + V2_EVENT_TYPES
 ACTIVITY_STATUSES = ("present", "none", "unknown")

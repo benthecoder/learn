@@ -84,3 +84,16 @@ Be strict.
 - Level 5 requires an edge case or adversarial question and an explanation clear enough that you would trust him to teach it.
 - A course is complete only when its core concepts are at 4/5 and he has written the reflection. Do not mark a course finished from issued sheets or from a single lucky problem.
 - Export derives a course `level` from certified work when a grade omits `level`. Issuing a sheet does not raise the level. It never infers 5.
+
+## Deadlines
+
+Each class night's sheet is due at 11:59pm ET that same night. If the work is not done by then, it is late. If it is still not done by 9:00pm ET at the start of the next class night for that course, it is missed. Missed work stays missed, and it still has to be done.
+
+The nightly check should run:
+
+```
+python3 -m learn mark-late
+```
+
+That command is safe to run more than once.
+

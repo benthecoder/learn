@@ -16,6 +16,9 @@ python3 -m learn issue --week 2026-W46
 python3 -m learn collect --week 2026-W46
 python3 -m learn grade --week 2026-W46 --grader claude
 python3 -m learn export --out derived/progress.json
+
+# After a class night: mark unfinished sheets late, then missed
+python3 -m learn mark-late
 ```
 
 `issue` writes `weeks/YYYY-Www/assignment.json` (problem references only), renders a private worksheet that quotes the official problems and never the solutions, and uploads it to `/✍️ Notebooks/School/<course>`. It never runs `rmapi rm` and never touches Life OS, Library files, or `/Today`.

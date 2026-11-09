@@ -68,19 +68,19 @@
     },
     {
       "id": "mit-801sc",
-      "lane": "now",
+      "lane": "later",
       "role": "science",
       "lane_changed_on": "2026-11-08"
     },
     {
       "id": "mit-701sc",
-      "lane": "now",
+      "lane": "later",
       "role": "science",
       "lane_changed_on": "2026-11-08"
     },
     {
       "id": "mit-5111sc",
-      "lane": "now",
+      "lane": "later",
       "role": "science",
       "lane_changed_on": "2026-11-08"
     },
@@ -92,19 +92,19 @@
     },
     {
       "id": "yale-phil176",
-      "lane": "now",
+      "lane": "later",
       "role": "humanities",
       "lane_changed_on": "2026-11-08"
     },
     {
       "id": "yale-engl220",
-      "lane": "now",
+      "lane": "later",
       "role": "humanities",
       "lane_changed_on": "2026-11-08"
     },
     {
       "id": "letters",
-      "lane": "now",
+      "lane": "later",
       "role": "humanities",
       "lane_changed_on": "2026-11-08"
     },
@@ -116,25 +116,25 @@
     },
     {
       "id": "stanford-cs146s",
-      "lane": "now",
+      "lane": "later",
       "role": "engineering_cs",
       "lane_changed_on": "2026-11-08"
     },
     {
       "id": "mit-6002",
-      "lane": "now",
+      "lane": "later",
       "role": "engineering_cs",
       "lane_changed_on": "2026-11-08"
     },
     {
       "id": "yale-hist119",
-      "lane": "now",
+      "lane": "later",
       "role": "humanities",
       "lane_changed_on": "2026-11-08"
     },
     {
       "id": "yale-econ159",
-      "lane": "now",
+      "lane": "later",
       "role": "engineering_cs",
       "lane_changed_on": "2026-11-08"
     },
