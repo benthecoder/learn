@@ -3,29 +3,17 @@ title: Open-course degree
 math_academy: false
 max_active_courses: null
 timezone: America/New_York
-notes: 'No cap on how many courses sit in Now. Weekly sheets mix several subjects
-  with a lighter load in each: two cores plus one rotating science, one humanities
-  or theology reading, and one engineering or CS item.'
+notes: 'No cap on how many courses sit in Now. Class nights are Stat 110,
+  18.01SC, Stanford CS234, RLST 145, and 6.006, Monday through Friday at 9-10pm ET.
+  Other subscribed courses stay on the shelf.'
 weekly_mix:
   always:
   - stat110
   - mit-1801sc
-  rotate:
-    science:
-    - mit-801sc
-    - mit-701sc
-    - mit-5111sc
-    humanities:
-    - yale-rlst145
-    - yale-phil176
-    - yale-engl220
-    - letters
-    - yale-hist119
-    engineering_cs:
-    - mit-6006
-    - stanford-cs146s
-    - mit-6002
-    - yale-econ159
+  - stanford-cs234
+  - yale-rlst145
+  - mit-6006
+  rotate: {}
 schedule:
 - day: Sunday
   kind: issue
@@ -39,15 +27,15 @@ schedule:
   title: 18.01SC
   stream: true
 - day: Wednesday
-  kind: rotate
-  bucket: science
+  course_id: stanford-cs234
+  title: CS234
 - day: Thursday
-  kind: rotate
-  bucket: humanities
+  course_id: yale-rlst145
+  title: RLST 145
   stream: true
 - day: Friday
-  kind: rotate
-  bucket: engineering_cs
+  course_id: mit-6006
+  title: 6.006
 - day: Saturday
   course_id: letters
   title: Letters
@@ -63,6 +51,7 @@ phases:
   - mit-6006
 - id: ml
   courses:
+  - stanford-cs234
   - stanford-cs229
   - stanford-cs224n
   - stanford-cs312
@@ -117,6 +106,11 @@ courses:
   title: MIT 5.111SC Principles of Chemical Science
   url: https://ocw.mit.edu/courses/5-111sc-principles-of-chemical-science-fall-2014/
   area: chemistry
+  lane: now
+- id: stanford-cs234
+  title: Stanford CS234 Reinforcement Learning
+  url: https://web.stanford.edu/class/cs234/
+  area: machine-learning
   lane: now
 - id: yale-rlst145
   title: Yale RLST 145 Introduction to the Old Testament (Hebrew Bible)

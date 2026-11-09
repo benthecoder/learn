@@ -1,0 +1,33 @@
+schema_version: 1
+id: stanford-cs234
+title: Stanford CS234 Reinforcement Learning
+short_title: CS234
+institution: Stanford
+area: machine-learning
+phase: ml
+kind: problem-set
+url: https://web.stanford.edu/class/cs234/
+solutions_policy: none
+blurb: Introduction to reinforcement learning, Winter 2026. Public lecture slides and assignments.
+rm_folder: /✍️ Notebooks/School/CS234
+instructor: Emma Brunskill
+track: major
+units:
+- id: lecture-1
+  title: Introduction to Reinforcement Learning
+  lectures:
+  - title: Lecture 1 slides
+    url: https://web.stanford.edu/class/cs234/slides/lecture1post.pdf
+  problem_sets:
+  - id: lec1
+    title: Lecture 1
+    problems_url: https://web.stanford.edu/class/cs234/slides/lecture1post.pdf
+    solutions_url: null
+    note: Winter 2026 Lecture 1, Introduction to Reinforcement Learning.
+  - id: a1
+    title: Assignment 1
+    problems_url: https://web.stanford.edu/class/cs234/assignments/a1/CS234_A1_Questions.pdf
+    pdf: https://web.stanford.edu/class/cs234/assignments/a1/CS234_A1_Questions.pdf
+    starter_url: https://web.stanford.edu/class/cs234/assignments/a1/code.zip
+    solutions_url: null
+    note: Start Assignment 1 from the public Winter 2026 handout and starter code.

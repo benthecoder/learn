@@ -97,38 +97,38 @@
       ]
     },
     {
-      "course_id": "mit-801sc",
-      "assignment_id": "mit-801sc:2026-W46",
-      "title": "8.01SC \u00b7 2026-W46",
-      "visible_name": "8.01SC \u00b7 2026-W46",
-      "rm_folder": "/\u270d\ufe0f Notebooks/School/8.01SC",
+      "course_id": "stanford-cs234",
+      "assignment_id": "stanford-cs234:2026-W46",
+      "title": "CS234 \u00b7 2026-W46",
+      "visible_name": "CS234 \u00b7 2026-W46",
+      "rm_folder": "/\u270d\ufe0f Notebooks/School/CS234",
       "source": {
-        "pset": "pset1",
-        "title": "Problem Set 1, Problem 2",
-        "problems_url": "https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/pages/week-1-kinematics/problem-set-1/",
-        "solutions_url": "https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/resources/mit8_01f16_pset1_new/"
+        "pset": "lec1",
+        "title": "Lecture 1 plus Assignment 1",
+        "problems_url": "https://web.stanford.edu/class/cs234/slides/lecture1post.pdf",
+        "solutions_url": null
       },
       "problems": [
         {
-          "problem_id": "pset1-p2",
-          "item_id": "mit-801sc:2026-W46:pset1-p2",
+          "problem_id": "lec1-a1",
+          "item_id": "stanford-cs234:2026-W46:lec1-a1",
           "source": {
-            "pset": "pset1",
-            "ref": "Problem Set 1, Problem 2: Elevator Trip"
+            "pset": "lec1",
+            "ref": "Lecture 1 plus Assignment 1"
           },
           "pages": [
             1
           ],
           "max_score": 1,
-          "kind": "written",
+          "kind": "notes",
           "concepts": [
             {
-              "id": "mit-801sc:const-accel",
-              "title": "Motion with piecewise constant acceleration"
+              "id": "stanford-cs234:rl-intro",
+              "title": "Introduction to reinforcement learning"
             },
             {
-              "id": "mit-801sc:v-t-graph",
-              "title": "Velocity as a function of time"
+              "id": "stanford-cs234:mdp-foundations",
+              "title": "MDPs and the assignment 1 setup"
             }
           ]
         }

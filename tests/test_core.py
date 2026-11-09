@@ -29,18 +29,17 @@ class WeekMixTests(unittest.TestCase):
         self.assertEqual(picked, [
             "stat110",
             "mit-1801sc",
-            "mit-801sc",
+            "stanford-cs234",
             "yale-rlst145",
             "mit-6006",
         ])
 
-    def test_rotation_moves(self):
+    def test_class_nights_stay_fixed(self):
         enrollment = load_enrollment(REPO)
         nxt = pick_weekly_courses(enrollment, "2026-W47")
-        self.assertIn("stat110", nxt)
-        self.assertIn("mit-1801sc", nxt)
-        self.assertIn("mit-701sc", nxt)
-        self.assertNotEqual(nxt, pick_weekly_courses(enrollment, "2026-W46"))
+        self.assertEqual(nxt, pick_weekly_courses(enrollment, "2026-W46"))
+        self.assertNotIn("mit-801sc", nxt)
+        self.assertNotIn("mit-701sc", nxt)
 
 
 class AssignmentTests(unittest.TestCase):
@@ -106,6 +105,7 @@ class StoreExportTests(unittest.TestCase):
         self.assertNotIn("solutions_url", text)
         stat = next(c for c in doc["curriculum"] if c["id"] == "stat110")
         self.assertEqual(stat["certified"], 1)
+        self.assertEqual(stat["level"], 3)
         self.assertGreater(stat["percent_certified"], 0)
         self.assertEqual(doc["current_week"]["week"], "2026-W46")
         self.assertEqual(len(doc["current_week"]["lessons"]), 5)

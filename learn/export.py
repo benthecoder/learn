@@ -71,6 +71,24 @@ def _iso_week(date: dt.date) -> str:
     return f"{iso.year}-W{iso.week:02d}"
 
 
+
+def _mastery_level(*, assigned: int, certified: int, weak: bool = False, explicit: list[int] | None = None) -> int:
+    """Map live work onto a 0-5 skill level. Level 5 is never inferred."""
+    if explicit:
+        level = min(max(0, min(5, int(value))) for value in explicit)
+    elif assigned <= 0 and certified <= 0:
+        level = 0
+    elif certified <= 0:
+        level = 1
+    elif assigned > 0 and certified >= assigned:
+        level = 4
+    else:
+        level = 3
+    if weak:
+        level = max(0, level - 1)
+    return level
+
+
 def _standing_assessments(events: list[dict[str, Any]]) -> list[dict[str, Any]]:
     by_slot: dict[str, list[dict[str, Any]]] = defaultdict(list)
     for ev in events:
@@ -207,13 +225,16 @@ def build_export(
             elif body.get("correct") is True:
                 status = "correct"
             note = provenance.get("note") if isinstance(provenance, dict) else None
-            feedback.append({
+            row = {
                 "course_id": cid,
                 "week": body.get("assignment_id", "").split(":")[-1] if body.get("assignment_id") else None,
                 "problem_ref": body.get("problem_id"),
                 "status": status,
                 "summary": note,
-            })
+            }
+            if isinstance(body.get("level"), int):
+                row["level"] = body["level"]
+            feedback.append(row)
 
     # work nights
     work_dates: set[str] = set()
@@ -309,6 +330,15 @@ def build_export(
                 "problems": items,
             })
 
+    review_doc = refresh_reviews(store, events, today_et(now)) if store is not None else {"as_of": as_of, "due": [], "weak": []}
+    weak_courses = {item.get("course_id") for item in (review_doc.get("weak") or []) if item.get("course_id")}
+    explicit_levels: dict[str, list[int]] = defaultdict(list)
+    for ev in standing:
+        body = ev["body"]
+        cid = body.get("course_id") or ev.get("sheet") or ""
+        if cid and isinstance(body.get("level"), int):
+            explicit_levels[cid].append(body["level"])
+
     curriculum = []
     for cid, meta in sorted(courses_meta.items(), key=lambda kv: (lane_of.get(kv[0]) != "now", kv[1].get("area") or "", kv[1].get("title") or "")):
         st = course_stats.get(cid, {"assigned": 0, "assessed": 0, "demonstrated": 0, "certified": 0, "self_reported": 0})
@@ -340,6 +370,12 @@ def build_export(
             "url": meta.get("url"),
             "assigned": assigned,
             "certified": st["certified"],
+            "level": _mastery_level(
+                assigned=assigned,
+                certified=st["certified"],
+                weak=cid in weak_courses,
+                explicit=explicit_levels.get(cid) or None,
+            ),
             "percent_certified": percent,
             "percent_self": (
                 None if no_percent else (
@@ -383,9 +419,9 @@ def build_export(
             "lessons": lessons,
         },
         "curriculum": curriculum,
-        "review": refresh_reviews(store, events, today_et(now)) if store is not None else {"as_of": as_of, "due": [], "weak": []},
+        "review": review_doc,
         "feedback": [
-            {k: v for k, v in row.items() if k in ("course_id", "week", "problem_ref", "status", "summary")}
+            {k: v for k, v in row.items() if k in ("course_id", "week", "problem_ref", "status", "summary", "level")}
             for row in feedback
         ],
         "counts": counts,

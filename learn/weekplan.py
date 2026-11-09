@@ -71,6 +71,22 @@ WEEK1_CUTS: dict[str, dict[str, Any]] = {
              ]},
         ],
     },
+    "stanford-cs234": {
+        "pset": "lec1",
+        "title": "Lecture 1 plus Assignment 1",
+        "problems": [
+            {
+                "problem_id": "lec1-a1",
+                "ref": "Lecture 1 plus Assignment 1",
+                "max_score": 1,
+                "kind": "notes",
+                "concepts": [
+                    {"id": "stanford-cs234:rl-intro", "title": "Introduction to reinforcement learning"},
+                    {"id": "stanford-cs234:mdp-foundations", "title": "MDPs and the assignment 1 setup"},
+                ],
+            },
+        ],
+    },
 }
 
 

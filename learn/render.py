@@ -91,6 +91,20 @@ def _extract_official(course_id: str, problem_id: str, cache: Path) -> str | Non
                 "is (and is not), and anything from the Genesis reading you want to sit with. "
                 "This is a notes sheet, not a problem set."
             )
+        if course_id == "stanford-cs234" and problem_id == "lec1-a1":
+            return (
+                "Official from Stanford CS234, Winter 2026, Lecture 1 "
+                "(\"Introduction to Reinforcement Learning\") and Assignment 1:\n\n"
+                "1. Work through Lecture 1.\n"
+                "   Slides: https://web.stanford.edu/class/cs234/slides/lecture1post.pdf\n"
+                "   Course page: https://web.stanford.edu/class/cs234/\n\n"
+                "2. Start Assignment 1 from the public handout and starter code.\n"
+                "   Questions: https://web.stanford.edu/class/cs234/assignments/a1/CS234_A1_Questions.pdf\n"
+                "   Starter code: https://web.stanford.edu/class/cs234/assignments/a1/code.zip\n\n"
+                "Write notes on the lecture by hand, then begin Assignment 1. "
+                "Work from the official slides and questions. Do not invent a substitute problem. "
+                "Solutions are not published."
+            )
     except (RuntimeError, FileNotFoundError, ValueError):
         return None
     return None

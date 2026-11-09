@@ -6,28 +6,12 @@
   "weekly_mix": {
     "always": [
       "stat110",
-      "mit-1801sc"
+      "mit-1801sc",
+      "stanford-cs234",
+      "yale-rlst145",
+      "mit-6006"
     ],
-    "rotate": {
-      "science": [
-        "mit-801sc",
-        "mit-701sc",
-        "mit-5111sc"
-      ],
-      "humanities": [
-        "yale-rlst145",
-        "yale-phil176",
-        "yale-engl220",
-        "letters",
-        "yale-hist119"
-      ],
-      "engineering_cs": [
-        "mit-6006",
-        "stanford-cs146s",
-        "mit-6002",
-        "yale-econ159"
-      ]
-    }
+    "rotate": {}
   },
   "schedule": [
     {
@@ -49,19 +33,19 @@
     },
     {
       "day": "Wednesday",
-      "kind": "rotate",
-      "bucket": "science"
+      "course_id": "stanford-cs234",
+      "title": "CS234"
     },
     {
       "day": "Thursday",
-      "kind": "rotate",
-      "bucket": "humanities",
+      "course_id": "yale-rlst145",
+      "title": "RLST 145",
       "stream": true
     },
     {
       "day": "Friday",
-      "kind": "rotate",
-      "bucket": "engineering_cs"
+      "course_id": "mit-6006",
+      "title": "6.006"
     },
     {
       "day": "Saturday",
@@ -225,6 +209,13 @@
       "lane": "next",
       "role": null,
       "lane_changed_on": "2026-11-08"
+    },
+    {
+      "id": "stanford-cs234",
+      "lane": "now",
+      "role": "always",
+      "lane_changed_on": "2026-11-09",
+      "track": "major"
     }
   ]
 }

@@ -276,7 +276,7 @@ def ingest_grades(path: Path, source: str = "grades") -> list[dict[str, Any]]:
                 )
                 if k in provenance
             }
-        for extra in ("score", "max_score", "course_id", "assignment_id", "problem_id", "supersedes"):
+        for extra in ("score", "max_score", "course_id", "assignment_id", "problem_id", "supersedes", "level"):
             if extra in row and row[extra] is not None:
                 body[extra] = row[extra]
         if isinstance(row.get("evidence"), dict):

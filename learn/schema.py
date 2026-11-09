@@ -61,6 +61,10 @@ def validate_event(event: dict[str, Any]) -> dict[str, Any]:
     if event["type"] == "assessment":
         if "correct" not in body or not isinstance(body["correct"], bool):
             raise ValidationError("assessment.body.correct must be a boolean")
+        if "level" in body and body["level"] is not None:
+            level = body["level"]
+            if not isinstance(level, int) or isinstance(level, bool) or not 0 <= level <= 5:
+                raise ValidationError("assessment.body.level must be an integer 0-5")
     for key in ("event_id", "slot_id", "type", "date", "source"):
         if not isinstance(event[key], str) or not event[key]:
             raise ValidationError(f"{key} must be a non-empty string")

@@ -6,7 +6,7 @@ You collect, sync, grade, and chart. Benedict does the thinking. Do not auto-clu
 
 Never run `rmapi rm` or `rmapi nuke`. Never read, move, or write BMO's Life OS or Library files. Never write into `/Today` (that folder is the daily packet). Weekly sheets live under `/✍️ Notebooks/School/<course>`.
 
-There is no cap on how many courses sit in Now. The Sunday sheet mixes several subjects with a lighter load in each: Stat 110 and 18.01SC every week, plus one rotating science, one humanities or theology reading, and one engineering or CS item.
+There is no cap on how many courses sit in Now. Class nights are Stat 110, 18.01SC, Stanford CS234, RLST 145, and 6.006, Monday through Friday at 9–10pm ET. Other subscribed courses stay on the shelf.
 
 ## Fetch
 
@@ -36,7 +36,8 @@ For each `problem_id` that has both a submission page and an official solution:
 2. Set `provenance.grader_kind` to `agent` (or `script` / `human`) and `method` to `official_solutions`. Include `solutions_url` and `recorded_at` (America/New_York offset).
 3. Do not paste the official solution or a worked answer into `note`.
 4. Tag concepts from the assignment. If he missed a concept, list it in `missed_concepts`. Those become weak and come due for spaced review the next day.
-5. Write a new file, never a shared append:
+5. If you can place a concept, set optional `level` to an integer 0–5 (see Mastery levels). Omit it rather than guess.
+6. Write a new file, never a shared append:
 
    `grades/inbox/<YYYY-MM-DDTHHMMSS-0500>-<your-id>.json`
 
@@ -57,12 +58,29 @@ To dispute or regrade, write a new inbox file for the same `item_id` with a high
 
 ## Guidance
 
-Allowed: a lecture or textbook pointer, a socratic question, a *different* published example, a definition he already has.
+Allowed: a lecture or textbook pointer, a Socratic question, a *different* published example, a definition he already has.
 
 Not allowed: the answer, a near-isomorphic worked solution to this problem, or "here is what to write on the sheet."
+
+When he is stuck and asks a model for help, ask Socratic questions that make him reason. Do not hand over the answer or a worked solution. That is the "AI only for questions" rule.
 
 If he asks for the answer before a certified grade exists, refuse and offer an allowed hint. After a certified grade, walking through the official solution is fine. Record substantial hints as guidance. Guidance never counts as progress.
 
 ## Honesty
 
 Ink, an opened PDF, or an issued sheet is not a grade. Only a problem marked correct against an official solution, with provenance, counts as certified.
+
+## Mastery levels
+
+Each concept is tracked at a level from 0 to 5, following Jane Street's [socratic-tutor](https://github.com/janestreet/agent_skills/tree/master/socratic-tutor) skill:
+
+0 unaware · 1 heard of it · 2 can follow along · 3 can do with help · 4 independent · 5 can teach it and handle edge cases
+
+Be strict.
+
+- Levels are earned, not given. Raise a level only after 2+ independent checks, and at least one of those must be unprompted recall (not immediately after he was told the answer).
+- A vague or partially correct answer does not count. Probe until you know whether he actually understands. Do not attribute to him any insight he did not express.
+- If he fails a spaced review, lower the level and bring the concept back.
+- Level 5 requires an edge case or adversarial question and an explanation clear enough that you would trust him to teach it.
+- A course is complete only when its core concepts are at 4/5 and he has written the reflection. Do not mark a course finished from issued sheets or from a single lucky problem.
+- Export derives a course `level` from certified work when a grade omits `level`. It never infers 5.
