@@ -65,8 +65,10 @@ class DeadlinesTest(unittest.TestCase):
             (ROOT / "weeks" / FIXTURE_WEEK / "assignment.json").read_text()
         )
         by_id = {row["course_id"]: row for row in assignment["courses"]}
-        self.assertEqual(session_work_title(by_id["stat110"]), "HW1 problems 1–2")
-        self.assertEqual(session_work_title(by_id["stanford-cs234"]), "Lecture 1 plus Assignment 1")
+        self.assertEqual(session_work_title(by_id["stat110"], "lectures"), "Lectures 1-3")
+        self.assertEqual(session_work_title(by_id["stat110"], "pset"), "Homework 1 due")
+        self.assertEqual(session_work_title(by_id["stanford-cs234"], "lectures"), "Lectures 1-2")
+        self.assertEqual(session_work_title(by_id["stanford-cs234"], "pset"), "Assignment 1 due")
 
     def test_list_sessions_uses_class_nights_only(self) -> None:
         sessions = list_sessions(self.store)
@@ -125,7 +127,8 @@ class DeadlinesTest(unittest.TestCase):
             for event in self.store.load_events()
             if event["type"] == "session_deadline" and event["sheet"] == "stat110"
         )
-        self.assertEqual(statuses, ["late", "missed"])
+        # Lectures from Nov 9 are missed; Homework 1 just became late.
+        self.assertEqual(statuses, ["late", "late", "missed"])
         second = mark_late(self.store, now=now)
         self.assertEqual(second["written"], 0)
         self.assertGreater(first["written"], 0)
@@ -201,7 +204,7 @@ class DeadlinesTest(unittest.TestCase):
         self.assertEqual(stat["streak"], 0)
         self.assertEqual(
             stat["next_due"],
-            {"date": "2026-11-09", "title": "HW1 problems 1–2"},
+            {"date": "2026-11-09", "title": "Lectures 1-3", "due_at": "2026-11-09T23:59:00-05:00"},
         )
         self.assertGreaterEqual(payload["totals"]["late"], 1)
         self.assertEqual(payload["totals"]["missed"], 0)
@@ -215,3 +218,65 @@ class DeadlinesTest(unittest.TestCase):
         self.assertEqual(acct["streak"], 1)
         self.assertIsNone(acct["next_due"])
         self.assertEqual(overall_streak([monday, tuesday], events, now), 1)
+
+
+class PsetDeadlineTest(unittest.TestCase):
+    def setUp(self) -> None:
+        self.tmp = Path(tempfile.mkdtemp())
+        self.addCleanup(shutil.rmtree, self.tmp)
+        shutil.copytree(ROOT / "catalog", self.tmp / "catalog")
+        dest = self.tmp / "weeks" / FIXTURE_WEEK
+        dest.mkdir(parents=True)
+        shutil.copy(ROOT / "weeks" / FIXTURE_WEEK / "assignment.json", dest / "assignment.json")
+        self.store = Store(self.tmp)
+        self.store.ensure()
+
+    def test_pset_due_next_class_night(self) -> None:
+        pset = Session("stat110", dt.date(2026, 11, 9), FIXTURE_WEEK, "Homework 1 due", "pset")
+        self.assertEqual(pset.due_at.isoformat(), "2026-11-16T21:00:00-05:00")
+        self.assertEqual(pset.missed_at.isoformat(), "2026-11-23T21:00:00-05:00")
+
+    def test_each_class_night_has_lectures_and_pset(self) -> None:
+        parts = {(s.course_id, s.part) for s in list_sessions(self.store)}
+        for course_id in ("stat110", "mit-1801sc", "stanford-cs234", "yale-rlst145", "mit-6006"):
+            self.assertIn((course_id, "lectures"), parts)
+            self.assertIn((course_id, "pset"), parts)
+
+    def test_superseded_session_is_never_late(self) -> None:
+        from learn.deadlines import supersede_session
+
+        late_night = dt.datetime(2026, 11, 10, 0, 20, tzinfo=ET)
+        supersede_session(self.store, "stat110", dt.date(2026, 11, 9), "class model changed")
+        mark_late(self.store, now=late_night)
+        stat = [
+            e["body"]["status"]
+            for e in self.store.load_events()
+            if e["type"] == "session_deadline" and e["sheet"] == "stat110"
+        ]
+        self.assertEqual(stat, ["superseded"])
+        self.assertIsNone(supersede_session(self.store, "stat110", dt.date(2026, 11, 9), "again"))
+
+    def test_superseded_retracts_an_existing_late_mark(self) -> None:
+        from learn.deadlines import supersede_session
+
+        mark_late(self.store, now=dt.datetime(2026, 11, 10, 8, 0, tzinfo=ET))
+        supersede_session(self.store, "stat110", dt.date(2026, 11, 9), "class model changed")
+        mark_late(self.store, now=dt.datetime(2026, 11, 10, 9, 0, tzinfo=ET))
+        payload = build_export(self.store.load_events(), store=self.store, week=FIXTURE_WEEK,
+                               now=dt.datetime(2026, 11, 10, 9, 0, tzinfo=ET))
+        stat = next(row for row in payload["curriculum"] if row["id"] == "stat110")
+        self.assertEqual(stat["late"], 0)
+        self.assertEqual(stat["next_due"]["title"], "Homework 1 due")
+        self.assertEqual(stat["next_due"]["due_at"], "2026-11-16T21:00:00-05:00")
+
+    def test_pset_done_by_submission(self) -> None:
+        pset = Session("stat110", dt.date(2026, 11, 9), FIXTURE_WEEK, "Homework 1 due", "pset")
+        events = [_event("submission_received", "2026-11-15", "stat110")]
+        self.assertEqual(
+            classify_session(pset, events, dt.datetime(2026, 11, 17, 8, 0, tzinfo=ET)),
+            "on_time",
+        )
+        self.assertEqual(
+            classify_session(pset, [], dt.datetime(2026, 11, 17, 8, 0, tzinfo=ET)),
+            "late",
+        )

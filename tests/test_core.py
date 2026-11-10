@@ -47,13 +47,73 @@ class AssignmentTests(unittest.TestCase):
         doc = build_assignment(REPO, "2026-W46", issued_on="2026-11-08")
         blob = json.dumps(doc)
         self.assertNotIn("item_id" in blob and "solution" in blob.lower() and False, [True])
-        self.assertNotIn("Homework 1 Solutions", blob)
+        # References only: no problem or solution text in the plan.
+        self.assertNotIn("6 children", blob)
         stat = next(c for c in doc["courses"] if c["course_id"] == "stat110")
-        self.assertEqual([p["source"]["ref"] for p in stat["problems"]], [
-            "Homework 1, Problem 1",
-            "Homework 1, Problem 2",
-        ])
+        lectures = [p for p in stat["problems"] if p["part"] == "lectures"]
+        pset = [p for p in stat["problems"] if p["part"] == "pset"]
+        self.assertEqual([p["problem_id"] for p in lectures], ["lec1", "lec2", "lec3"])
+        self.assertEqual([p["source"]["ref"] for p in pset],
+                         [f"Homework 1, Problem {k}" for k in range(1, 8)])
         self.assertTrue(all(p["item_id"].startswith("stat110:2026-W46:") for p in stat["problems"]))
+        self.assertEqual(stat["pset_due"], "2026-11-16T21:00:00-05:00")
+
+    def test_every_course_gets_lectures_and_full_set(self):
+        doc = build_assignment(REPO, "2026-W46", issued_on="2026-11-08")
+        sizes = {
+            c["course_id"]: (
+                len([p for p in c["problems"] if p["part"] == "lectures"]),
+                len([p for p in c["problems"] if p["part"] == "pset"]),
+            )
+            for c in doc["courses"]
+        }
+        self.assertEqual(sizes, {
+            "stat110": (3, 7),
+            "mit-1801sc": (4, 9),
+            "stanford-cs234": (2, 4),
+            "yale-rlst145": (2, 1),
+            "mit-6006": (2, 4),
+        })
+        cs234 = next(c for c in doc["courses"] if c["course_id"] == "stanford-cs234")
+        self.assertEqual(cs234["lectures_due"], "2026-11-11T23:59:00-05:00")
+        self.assertEqual(cs234["pset_due"], "2026-11-18T21:00:00-05:00")
+
+    def test_next_week_advances_the_course(self):
+        doc = build_assignment(REPO, "2026-W47")
+        stat = next(c for c in doc["courses"] if c["course_id"] == "stat110")
+        self.assertEqual(stat["lectures_title"], "Lectures 4-6")
+        self.assertEqual(stat["pset_title"], "Homework 2")
+        self.assertEqual(stat["lectures_due"], "2026-11-16T23:59:00-05:00")
+
+
+class ReissueTests(unittest.TestCase):
+    def test_withdrawn_items_leave_the_assigned_count(self):
+        tmp = Path(tempfile.mkdtemp())
+        self.addCleanup(lambda: shutil.rmtree(tmp, ignore_errors=True))
+        store = Store(tmp)
+        store.ensure()
+        shutil.copytree(REPO / "catalog", tmp / "catalog", dirs_exist_ok=True)
+        apath = tmp / "weeks" / "2026-W46" / "assignment.json"
+        apath.parent.mkdir(parents=True)
+        first = {"schema_version": 1, "week": "2026-W46", "issued_on": "2026-11-08", "courses": [{
+            "course_id": "mit-6006", "assignment_id": "mit-6006:2026-W46",
+            "problems": [{"problem_id": "ps1-1a", "item_id": "mit-6006:2026-W46:ps1-1a",
+                          "source": {"ref": "Problem 1-1(a)"}}],
+        }]}
+        apath.write_text(json.dumps(first), encoding="utf-8")
+        store.append_events(ingest_assignment(apath))
+        second = json.loads(json.dumps(first))
+        second["revision"] = 2
+        second["courses"][0]["problems"] = [
+            {"problem_id": f"ps1-{k}", "item_id": f"mit-6006:2026-W46:ps1-{k}", "part": "pset",
+             "source": {"ref": f"Problem 1-{k}"}} for k in range(1, 5)
+        ]
+        second["courses"][0]["withdrawn_items"] = ["mit-6006:2026-W46:ps1-1a"]
+        apath.write_text(json.dumps(second), encoding="utf-8")
+        store.append_events(ingest_assignment(apath))
+        payload = build_export(store.load_events(), store=store, week="2026-W46")
+        row = next(r for r in payload["curriculum"] if r["id"] == "mit-6006")
+        self.assertEqual(row["assigned"], 4)
 
 
 class StoreExportTests(unittest.TestCase):
@@ -138,6 +198,24 @@ class SchemaTests(unittest.TestCase):
         ev2["slot_id"] = sid2
         ev2["event_id"] = event_id(slot=sid2, body=ev2["body"])
         validate_event(ev2)
+
+
+class RenderTests(unittest.TestCase):
+    @unittest.skipUnless((CACHE / "stat110-hw1.pdf").exists(), "official PDF cache missing")
+    def test_stat110_sheet_has_homework_without_solutions(self):
+        from learn.render import render_assignment_pdf
+        import subprocess
+
+        doc = build_assignment(REPO, "2026-W46", issued_on="2026-11-08")
+        stat = next(c for c in doc["courses"] if c["course_id"] == "stat110")
+        tmp = Path(tempfile.mkdtemp())
+        self.addCleanup(lambda: shutil.rmtree(tmp, ignore_errors=True))
+        out = render_assignment_pdf(stat, week="2026-W46", cache=CACHE, dest=tmp / "s.pdf")
+        text = subprocess.run(["pdftotext", str(out), "-"], capture_output=True, text=True).stdout
+        self.assertIn("Stat 110 Homework 1, Fall 2011", text)
+        self.assertIn("Haribo", text)
+        self.assertNotIn("Homework 1 Solutions", text)
+        self.assertNotIn("Strategic Practice", text)
 
 
 class ExtractTests(unittest.TestCase):

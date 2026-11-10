@@ -11,56 +11,198 @@
       "title": "Stat 110 \u00b7 2026-W46",
       "visible_name": "Stat 110 \u00b7 2026-W46",
       "rm_folder": "/\u270d\ufe0f Notebooks/School/Stat 110",
+      "course_week": 1,
+      "course_weeks": 12,
+      "unit_id": "w1",
+      "class_night": "2026-11-09",
+      "lectures_title": "Lectures 1-3",
+      "lectures_due": "2026-11-16T21:00:00-05:00",
+      "pset_title": "Homework 1",
+      "pset_due": "2026-11-16T21:00:00-05:00",
+      "due_note": "The class model changed on Nov 9 after class night, so Lectures 1-3 and Homework 1 are both due at the start of next Monday's class.",
+      "unit_note": null,
+      "unit_page": null,
+      "unit_page_title": null,
       "source": {
         "pset": "hw1",
         "title": "Homework 1",
         "problems_url": "https://stat110.hsites.harvard.edu/strategic-practice-problems",
-        "solutions_url": "https://stat110.hsites.harvard.edu/strategic-practice-problems"
+        "solutions_url": "https://stat110.hsites.harvard.edu/strategic-practice-problems",
+        "pdf": "https://stat110.hsites.harvard.edu/sites/g/files/omnuum10111/files/stat110/files/strategic_practice_and_homework_1.pdf",
+        "starter_url": null
       },
+      "psets": [
+        {
+          "id": "hw1",
+          "title": "Homework 1",
+          "problems_url": "https://stat110.hsites.harvard.edu/strategic-practice-problems",
+          "pdf": "https://stat110.hsites.harvard.edu/sites/g/files/omnuum10111/files/stat110/files/strategic_practice_and_homework_1.pdf",
+          "cache": "stat110-hw1.pdf",
+          "problem_pages": {
+            "start_marker": "Stat 110 Homework 1, Fall 2011",
+            "end_marker": "Stat 110 Homework 1 Solutions"
+          },
+          "starter_url": null,
+          "note": "The official PDF bundles strategic practice, its solutions, the homework, and homework solutions. Only the homework pages go on the tablet.",
+          "readings": null
+        }
+      ],
       "problems": [
         {
-          "problem_id": "hw1-p1",
-          "item_id": "stat110:2026-W46:hw1-p1",
+          "problem_id": "lec1",
+          "item_id": "stat110:2026-W46:lec1",
+          "part": "lectures",
           "source": {
-            "pset": "hw1",
-            "ref": "Homework 1, Problem 1"
+            "pset": "lectures",
+            "ref": "Lecture 1: Probability and Counting",
+            "url": "https://www.youtube.com/watch?v=KbB0FjPg0mw"
           },
           "pages": [
             1
           ],
           "max_score": 1,
-          "kind": "written",
-          "concepts": [
-            {
-              "id": "stat110:naive-definition",
-              "title": "Naive definition of probability"
-            },
-            {
-              "id": "stat110:equally-likely",
-              "title": "Equally likely outcomes"
-            }
-          ]
+          "kind": "notes",
+          "concepts": []
         },
         {
-          "problem_id": "hw1-p2",
-          "item_id": "stat110:2026-W46:hw1-p2",
+          "problem_id": "lec2",
+          "item_id": "stat110:2026-W46:lec2",
+          "part": "lectures",
           "source": {
-            "pset": "hw1",
-            "ref": "Homework 1, Problem 2"
+            "pset": "lectures",
+            "ref": "Lecture 2: Story Proofs, Axioms of Probability",
+            "url": "https://www.youtube.com/watch?v=FJd_1H3rZGg"
           },
           "pages": [
             2
           ],
           "max_score": 1,
+          "kind": "notes",
+          "concepts": []
+        },
+        {
+          "problem_id": "lec3",
+          "item_id": "stat110:2026-W46:lec3",
+          "part": "lectures",
+          "source": {
+            "pset": "lectures",
+            "ref": "Lecture 3: Birthday Problem, Properties of Probability",
+            "url": "https://www.youtube.com/watch?v=LZ5Wergp_PA"
+          },
+          "pages": [
+            3
+          ],
+          "max_score": 1,
+          "kind": "notes",
+          "concepts": []
+        },
+        {
+          "problem_id": "hw1-p1",
+          "item_id": "stat110:2026-W46:hw1-p1",
+          "part": "pset",
+          "source": {
+            "pset": "hw1",
+            "ref": "Homework 1, Problem 1"
+          },
+          "pages": [
+            4
+          ],
+          "max_score": 1,
           "kind": "written",
-          "concepts": [
-            {
-              "id": "stat110:counting-partitions",
-              "title": "Counting partitions into labeled team sizes"
-            }
-          ]
+          "concepts": []
+        },
+        {
+          "problem_id": "hw1-p2",
+          "item_id": "stat110:2026-W46:hw1-p2",
+          "part": "pset",
+          "source": {
+            "pset": "hw1",
+            "ref": "Homework 1, Problem 2"
+          },
+          "pages": [
+            5
+          ],
+          "max_score": 1,
+          "kind": "written",
+          "concepts": []
+        },
+        {
+          "problem_id": "hw1-p3",
+          "item_id": "stat110:2026-W46:hw1-p3",
+          "part": "pset",
+          "source": {
+            "pset": "hw1",
+            "ref": "Homework 1, Problem 3"
+          },
+          "pages": [
+            6
+          ],
+          "max_score": 1,
+          "kind": "written",
+          "concepts": []
+        },
+        {
+          "problem_id": "hw1-p4",
+          "item_id": "stat110:2026-W46:hw1-p4",
+          "part": "pset",
+          "source": {
+            "pset": "hw1",
+            "ref": "Homework 1, Problem 4"
+          },
+          "pages": [
+            7
+          ],
+          "max_score": 1,
+          "kind": "written",
+          "concepts": []
+        },
+        {
+          "problem_id": "hw1-p5",
+          "item_id": "stat110:2026-W46:hw1-p5",
+          "part": "pset",
+          "source": {
+            "pset": "hw1",
+            "ref": "Homework 1, Problem 5"
+          },
+          "pages": [
+            8
+          ],
+          "max_score": 1,
+          "kind": "written",
+          "concepts": []
+        },
+        {
+          "problem_id": "hw1-p6",
+          "item_id": "stat110:2026-W46:hw1-p6",
+          "part": "pset",
+          "source": {
+            "pset": "hw1",
+            "ref": "Homework 1, Problem 6"
+          },
+          "pages": [
+            9
+          ],
+          "max_score": 1,
+          "kind": "written",
+          "concepts": []
+        },
+        {
+          "problem_id": "hw1-p7",
+          "item_id": "stat110:2026-W46:hw1-p7",
+          "part": "pset",
+          "source": {
+            "pset": "hw1",
+            "ref": "Homework 1, Problem 7"
+          },
+          "pages": [
+            10
+          ],
+          "max_score": 1,
+          "kind": "written",
+          "concepts": []
         }
-      ]
+      ],
+      "withdrawn_items": []
     },
     {
       "course_id": "mit-1801sc",
@@ -68,32 +210,242 @@
       "title": "18.01SC \u00b7 2026-W46",
       "visible_name": "18.01SC \u00b7 2026-W46",
       "rm_folder": "/\u270d\ufe0f Notebooks/School/18.01SC",
+      "course_week": 1,
+      "course_weeks": 13,
+      "unit_id": "w1",
+      "class_night": "2026-11-10",
+      "lectures_title": "Lectures 1-4",
+      "lectures_due": "2026-11-10T23:59:00-05:00",
+      "pset_title": "Problem Set 1",
+      "pset_due": "2026-11-17T21:00:00-05:00",
+      "due_note": null,
+      "unit_note": null,
+      "unit_page": "https://ocw.mit.edu/courses/18-01sc-single-variable-calculus-fall-2010/pages/1.-differentiation/part-a-definition-and-basic-rules/",
+      "unit_page_title": "Definition and Basic Rules: Sessions 1-12 (clips, recitations, worked examples)",
       "source": {
-        "pset": "ex02",
-        "title": "Session 2: The Derivative of |x|",
-        "problems_url": "https://ocw.mit.edu/courses/18-01sc-single-variable-calculus-fall-2010/resources/mit18_01scf10_ex02prb/",
-        "solutions_url": "https://ocw.mit.edu/courses/18-01sc-single-variable-calculus-fall-2010/resources/mit18_01scf10_ex02sol/"
+        "pset": "ps1",
+        "title": "Problem Set 1",
+        "problems_url": "https://ocw.mit.edu/courses/18-01sc-single-variable-calculus-fall-2010/pages/1.-differentiation/part-a-definition-and-basic-rules/problem-set-1/",
+        "solutions_url": "https://ocw.mit.edu/courses/18-01sc-single-variable-calculus-fall-2010/resources/mit18_01sc_pset1sol/",
+        "pdf": "https://ocw.mit.edu/courses/18-01sc-single-variable-calculus-fall-2010/mit18_01sc_pset1prb_v2.pdf",
+        "starter_url": null
       },
+      "psets": [
+        {
+          "id": "ps1",
+          "title": "Problem Set 1",
+          "problems_url": "https://ocw.mit.edu/courses/18-01sc-single-variable-calculus-fall-2010/pages/1.-differentiation/part-a-definition-and-basic-rules/problem-set-1/",
+          "pdf": "https://ocw.mit.edu/courses/18-01sc-single-variable-calculus-fall-2010/mit18_01sc_pset1prb_v2.pdf",
+          "cache": "mit-1801sc-pset1.pdf",
+          "problem_pages": null,
+          "starter_url": null,
+          "note": "The PDF is the Unit 1 exercise book (problems only). Do only the exercises listed on the problem set page.",
+          "readings": null
+        }
+      ],
       "problems": [
         {
-          "problem_id": "ex02-p1",
-          "item_id": "mit-1801sc:2026-W46:ex02-p1",
+          "problem_id": "lec1",
+          "item_id": "mit-1801sc:2026-W46:lec1",
+          "part": "lectures",
           "source": {
-            "pset": "ex02",
-            "ref": "Session 2, The Derivative of |x|"
+            "pset": "lectures",
+            "ref": "18.01 Lecture 1: Derivatives, slope, velocity, rate of change",
+            "url": "https://www.youtube.com/watch?v=7K1sB05pE0A"
           },
           "pages": [
             1
           ],
           "max_score": 1,
+          "kind": "notes",
+          "concepts": []
+        },
+        {
+          "problem_id": "lec2",
+          "item_id": "mit-1801sc:2026-W46:lec2",
+          "part": "lectures",
+          "source": {
+            "pset": "lectures",
+            "ref": "18.01 Lecture 2: Limits, continuity; trigonometric limits",
+            "url": "https://www.youtube.com/watch?v=ryLdyDrBfvI"
+          },
+          "pages": [
+            2
+          ],
+          "max_score": 1,
+          "kind": "notes",
+          "concepts": []
+        },
+        {
+          "problem_id": "lec3",
+          "item_id": "mit-1801sc:2026-W46:lec3",
+          "part": "lectures",
+          "source": {
+            "pset": "lectures",
+            "ref": "18.01 Lecture 3: Derivatives of products, quotients, sine, and cosine",
+            "url": "https://www.youtube.com/watch?v=kCPVBl953eY"
+          },
+          "pages": [
+            3
+          ],
+          "max_score": 1,
+          "kind": "notes",
+          "concepts": []
+        },
+        {
+          "problem_id": "lec4",
+          "item_id": "mit-1801sc:2026-W46:lec4",
+          "part": "lectures",
+          "source": {
+            "pset": "lectures",
+            "ref": "18.01 Lecture 4: Chain rule; higher derivatives",
+            "url": "https://www.youtube.com/watch?v=4sTKcvYMNxk"
+          },
+          "pages": [
+            4
+          ],
+          "max_score": 1,
+          "kind": "notes",
+          "concepts": []
+        },
+        {
+          "problem_id": "ps1-1a",
+          "item_id": "mit-1801sc:2026-W46:ps1-1a",
+          "part": "pset",
+          "source": {
+            "pset": "ps1",
+            "ref": "1A Graphing: 1b, 2b, 3a, 3b, 3e, 6b, 7b"
+          },
+          "pages": [
+            5
+          ],
+          "max_score": 1,
           "kind": "written",
-          "concepts": [
-            {
-              "id": "mit-1801sc:abs-derivative",
-              "title": "Differentiability of |x| at zero"
-            }
-          ]
+          "concepts": []
+        },
+        {
+          "problem_id": "ps1-1b",
+          "item_id": "mit-1801sc:2026-W46:ps1-1b",
+          "part": "pset",
+          "source": {
+            "pset": "ps1",
+            "ref": "1B Velocity and rates of change: 1a, 1b, 1c"
+          },
+          "pages": [
+            6
+          ],
+          "max_score": 1,
+          "kind": "written",
+          "concepts": []
+        },
+        {
+          "problem_id": "ps1-1c",
+          "item_id": "mit-1801sc:2026-W46:ps1-1c",
+          "part": "pset",
+          "source": {
+            "pset": "ps1",
+            "ref": "1C Slope and derivative: 1a, 3a, 3b, 3e, 4a, 4b, 5, 6, 2"
+          },
+          "pages": [
+            7
+          ],
+          "max_score": 1,
+          "kind": "written",
+          "concepts": []
+        },
+        {
+          "problem_id": "ps1-1d",
+          "item_id": "mit-1801sc:2026-W46:ps1-1d",
+          "part": "pset",
+          "source": {
+            "pset": "ps1",
+            "ref": "1D Limits and continuity: 1a, 1c, 1d, 1f, 1g, 3a, 3c, 3d, 3e, 6a, 8a"
+          },
+          "pages": [
+            8
+          ],
+          "max_score": 1,
+          "kind": "written",
+          "concepts": []
+        },
+        {
+          "problem_id": "ps1-1e",
+          "item_id": "mit-1801sc:2026-W46:ps1-1e",
+          "part": "pset",
+          "source": {
+            "pset": "ps1",
+            "ref": "1E Differentiation formulas: 1a, 1c, 2b, 3, 4b, 5a, 5c"
+          },
+          "pages": [
+            9
+          ],
+          "max_score": 1,
+          "kind": "written",
+          "concepts": []
+        },
+        {
+          "problem_id": "ps1-1j-1",
+          "item_id": "mit-1801sc:2026-W46:ps1-1j-1",
+          "part": "pset",
+          "source": {
+            "pset": "ps1",
+            "ref": "1J Trigonometric functions: 1e, 2"
+          },
+          "pages": [
+            10
+          ],
+          "max_score": 1,
+          "kind": "written",
+          "concepts": []
+        },
+        {
+          "problem_id": "ps1-1f",
+          "item_id": "mit-1801sc:2026-W46:ps1-1f",
+          "part": "pset",
+          "source": {
+            "pset": "ps1",
+            "ref": "1F Chain rule, implicit differentiation: 1a, 1b, 2, 6, 7b, 7c"
+          },
+          "pages": [
+            11
+          ],
+          "max_score": 1,
+          "kind": "written",
+          "concepts": []
+        },
+        {
+          "problem_id": "ps1-1j-2",
+          "item_id": "mit-1801sc:2026-W46:ps1-1j-2",
+          "part": "pset",
+          "source": {
+            "pset": "ps1",
+            "ref": "1J Trigonometric functions, continued: 1a, 1k, 1m"
+          },
+          "pages": [
+            12
+          ],
+          "max_score": 1,
+          "kind": "written",
+          "concepts": []
+        },
+        {
+          "problem_id": "ps1-1g",
+          "item_id": "mit-1801sc:2026-W46:ps1-1g",
+          "part": "pset",
+          "source": {
+            "pset": "ps1",
+            "ref": "1G Higher derivatives: 1b, 1c, 5a"
+          },
+          "pages": [
+            13
+          ],
+          "max_score": 1,
+          "kind": "written",
+          "concepts": []
         }
+      ],
+      "withdrawn_items": [
+        "mit-1801sc:2026-W46:ex02-p1"
       ]
     },
     {
@@ -102,36 +454,137 @@
       "title": "CS234 \u00b7 2026-W46",
       "visible_name": "CS234 \u00b7 2026-W46",
       "rm_folder": "/\u270d\ufe0f Notebooks/School/CS234",
+      "course_week": 1,
+      "course_weeks": 8,
+      "unit_id": "w1",
+      "class_night": "2026-11-11",
+      "lectures_title": "Lectures 1-2",
+      "lectures_due": "2026-11-11T23:59:00-05:00",
+      "pset_title": "Assignment 1",
+      "pset_due": "2026-11-18T21:00:00-05:00",
+      "due_note": null,
+      "unit_note": null,
+      "unit_page": null,
+      "unit_page_title": null,
       "source": {
-        "pset": "lec1",
-        "title": "Lecture 1 plus Assignment 1",
-        "problems_url": "https://web.stanford.edu/class/cs234/slides/lecture1post.pdf",
-        "solutions_url": null
+        "pset": "a1",
+        "title": "Assignment 1",
+        "problems_url": "https://web.stanford.edu/class/cs234/assignments/a1/CS234_A1_Questions.pdf",
+        "solutions_url": null,
+        "pdf": "https://web.stanford.edu/class/cs234/assignments/a1/CS234_A1_Questions.pdf",
+        "starter_url": "https://web.stanford.edu/class/cs234/assignments/a1/code.zip"
       },
+      "psets": [
+        {
+          "id": "a1",
+          "title": "Assignment 1",
+          "problems_url": "https://web.stanford.edu/class/cs234/assignments/a1/CS234_A1_Questions.pdf",
+          "pdf": "https://web.stanford.edu/class/cs234/assignments/a1/CS234_A1_Questions.pdf",
+          "cache": "stanford-cs234-a1.pdf",
+          "problem_pages": null,
+          "starter_url": "https://web.stanford.edu/class/cs234/assignments/a1/code.zip",
+          "note": "Questions only; Stanford does not publish solutions. Q4 coding uses the starter code.",
+          "readings": null
+        }
+      ],
       "problems": [
         {
-          "problem_id": "lec1-a1",
-          "item_id": "stanford-cs234:2026-W46:lec1-a1",
+          "problem_id": "lec1",
+          "item_id": "stanford-cs234:2026-W46:lec1",
+          "part": "lectures",
           "source": {
-            "pset": "lec1",
-            "ref": "Lecture 1 plus Assignment 1"
+            "pset": "lectures",
+            "ref": "Lecture 1: Introduction to RL",
+            "url": "https://www.youtube.com/watch?v=WsvFL-LjA6U",
+            "slides": "https://web.stanford.edu/class/cs234/slides/lecture1post.pdf"
           },
           "pages": [
             1
           ],
           "max_score": 1,
           "kind": "notes",
-          "concepts": [
-            {
-              "id": "stanford-cs234:rl-intro",
-              "title": "Introduction to reinforcement learning"
-            },
-            {
-              "id": "stanford-cs234:mdp-foundations",
-              "title": "MDPs and the assignment 1 setup"
-            }
-          ]
+          "concepts": []
+        },
+        {
+          "problem_id": "lec2",
+          "item_id": "stanford-cs234:2026-W46:lec2",
+          "part": "lectures",
+          "source": {
+            "pset": "lectures",
+            "ref": "Lecture 2: Tabular MDP Planning",
+            "url": "https://www.youtube.com/watch?v=gHdsUUGcBC0",
+            "slides": "https://web.stanford.edu/class/cs234/slides/lecture2post.pdf"
+          },
+          "pages": [
+            2
+          ],
+          "max_score": 1,
+          "kind": "notes",
+          "concepts": []
+        },
+        {
+          "problem_id": "a1-q1",
+          "item_id": "stanford-cs234:2026-W46:a1-q1",
+          "part": "pset",
+          "source": {
+            "pset": "a1",
+            "ref": "Q1 Effect of Effective Horizon (a-d) [8 pts]"
+          },
+          "pages": [
+            3
+          ],
+          "max_score": 1,
+          "kind": "written",
+          "concepts": []
+        },
+        {
+          "problem_id": "a1-q2",
+          "item_id": "stanford-cs234:2026-W46:a1-q2",
+          "part": "pset",
+          "source": {
+            "pset": "a1",
+            "ref": "Q2 Reward Hacking (a-b) [5 pts]"
+          },
+          "pages": [
+            4
+          ],
+          "max_score": 1,
+          "kind": "written",
+          "concepts": []
+        },
+        {
+          "problem_id": "a1-q3",
+          "item_id": "stanford-cs234:2026-W46:a1-q3",
+          "part": "pset",
+          "source": {
+            "pset": "a1",
+            "ref": "Q3 Bellman Residuals and performance bounds (a-k) [30 pts]"
+          },
+          "pages": [
+            5
+          ],
+          "max_score": 1,
+          "kind": "written",
+          "concepts": []
+        },
+        {
+          "problem_id": "a1-q4",
+          "item_id": "stanford-cs234:2026-W46:a1-q4",
+          "part": "pset",
+          "source": {
+            "pset": "a1",
+            "ref": "Q4 RiverSwim MDP (a-d, coding + written) [25 pts]"
+          },
+          "pages": [
+            6
+          ],
+          "max_score": 1,
+          "kind": "written",
+          "concepts": []
         }
+      ],
+      "withdrawn_items": [
+        "stanford-cs234:2026-W46:lec1-a1"
       ]
     },
     {
@@ -140,36 +593,94 @@
       "title": "RLST 145 \u00b7 2026-W46",
       "visible_name": "RLST 145 \u00b7 2026-W46",
       "rm_folder": "/\u270d\ufe0f Notebooks/School/RLST 145",
+      "course_week": 1,
+      "course_weeks": 12,
+      "unit_id": "w1",
+      "class_night": "2026-11-12",
+      "lectures_title": "Lectures 1-2",
+      "lectures_due": "2026-11-12T23:59:00-05:00",
+      "pset_title": "Readings for Lectures 1-2",
+      "pset_due": "2026-11-19T21:00:00-05:00",
+      "due_note": null,
+      "unit_note": null,
+      "unit_page": null,
+      "unit_page_title": null,
       "source": {
-        "pset": "lec1",
-        "title": "Lecture 1 notes",
-        "problems_url": "https://oyc.yale.edu/religious-studies/rlst-145/lecture-1",
-        "solutions_url": null
+        "pset": "read1",
+        "title": "Readings for Lectures 1-2",
+        "problems_url": "https://oyc.yale.edu/religious-studies/rlst-145/lecture-2",
+        "solutions_url": null,
+        "pdf": null,
+        "starter_url": null
       },
+      "psets": [
+        {
+          "id": "read1",
+          "title": "Readings for Lectures 1-2",
+          "problems_url": "https://oyc.yale.edu/religious-studies/rlst-145/lecture-2",
+          "pdf": null,
+          "cache": null,
+          "problem_pages": null,
+          "starter_url": null,
+          "note": null,
+          "readings": [
+            "Bible: Introduction to Genesis (JSB pp. 8-11); Gen 1-4. Pritchard, James, ed. \"The Deluge,\" \"The Creation Epic,\" and \"The Epic of Gilgamesh.\" In The Ancient Near East, Volume 1. pp. 28-75. Kaufmann, Yehezkel. The Religion of Israel. New York: Schocken, 1972. pp. 21-121"
+          ]
+        }
+      ],
       "problems": [
         {
-          "problem_id": "lec1-notes",
-          "item_id": "yale-rlst145:2026-W46:lec1-notes",
+          "problem_id": "lec1",
+          "item_id": "yale-rlst145:2026-W46:lec1",
+          "part": "lectures",
           "source": {
-            "pset": "lec1",
-            "ref": "Lecture 1 \u2014 The Parts of the Whole, plus JSB Introduction to Genesis pp. 8\u201311 and Genesis 1\u20134"
+            "pset": "lectures",
+            "ref": "Lecture 1: The Parts of the Whole",
+            "url": "https://oyc.yale.edu/religious-studies/rlst-145/lecture-1",
+            "video": "https://www.youtube.com/watch?v=mo-YL-lv3RY"
           },
           "pages": [
             1
           ],
           "max_score": 1,
           "kind": "notes",
-          "concepts": [
-            {
-              "id": "yale-rlst145:bible-as-library",
-              "title": "The Hebrew Bible as a library of books"
-            },
-            {
-              "id": "yale-rlst145:genesis-1-4",
-              "title": "Genesis 1 through 4, first reading"
-            }
-          ]
+          "concepts": []
+        },
+        {
+          "problem_id": "lec2",
+          "item_id": "yale-rlst145:2026-W46:lec2",
+          "part": "lectures",
+          "source": {
+            "pset": "lectures",
+            "ref": "Lecture 2: The Hebrew Bible in Its Ancient Near Eastern Setting: Biblical Religion in Context",
+            "url": "https://oyc.yale.edu/religious-studies/rlst-145/lecture-2",
+            "video": "https://www.youtube.com/watch?v=wRPqtGywkCw"
+          },
+          "pages": [
+            2
+          ],
+          "max_score": 1,
+          "kind": "notes",
+          "concepts": []
+        },
+        {
+          "problem_id": "read1-r1",
+          "item_id": "yale-rlst145:2026-W46:read1-r1",
+          "part": "pset",
+          "source": {
+            "pset": "read1",
+            "ref": "Bible: Introduction to Genesis (JSB pp. 8-11); Gen 1-4. Pritchard, James, ed. \"The Deluge,\" \"The Creation Epic,\" and \"The Epic of Gilgamesh.\" In The Ancient Near East, Volume 1. pp. 28-75. Kaufmann, Yehezkel. The Religion of Israel. New York: Schocken, 1972. pp. 21-121"
+          },
+          "pages": [
+            3
+          ],
+          "max_score": 1,
+          "kind": "notes",
+          "concepts": []
         }
+      ],
+      "withdrawn_items": [
+        "yale-rlst145:2026-W46:lec1-notes"
       ]
     },
     {
@@ -178,33 +689,139 @@
       "title": "6.006 \u00b7 2026-W46",
       "visible_name": "6.006 \u00b7 2026-W46",
       "rm_folder": "/\u270d\ufe0f Notebooks/School/6.006",
+      "course_week": 1,
+      "course_weeks": 12,
+      "unit_id": "w1",
+      "class_night": "2026-11-13",
+      "lectures_title": "Lectures 1-2",
+      "lectures_due": "2026-11-13T23:59:00-05:00",
+      "pset_title": "Problem Set 1",
+      "pset_due": "2026-11-20T21:00:00-05:00",
+      "due_note": null,
+      "unit_note": null,
+      "unit_page": null,
+      "unit_page_title": null,
       "source": {
         "pset": "ps1",
-        "title": "Problem Set 1, Problem 1-1(a)",
-        "problems_url": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/pages/assignments/",
-        "solutions_url": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/resources/mit6_006s20_ps1-solutions/"
+        "title": "Problem Set 1",
+        "problems_url": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/resources/mit6_006s20_ps1-questions/",
+        "solutions_url": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/resources/mit6_006s20_ps1-solutions/",
+        "pdf": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/dc56bd1995baf20cfcdd3fbabdd2dbc9_MIT6_006S20_ps1-questions.pdf",
+        "starter_url": null
       },
+      "psets": [
+        {
+          "id": "ps1",
+          "title": "Problem Set 1",
+          "problems_url": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/resources/mit6_006s20_ps1-questions/",
+          "pdf": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/dc56bd1995baf20cfcdd3fbabdd2dbc9_MIT6_006S20_ps1-questions.pdf",
+          "cache": "mit-6006-ps1.pdf",
+          "problem_pages": null,
+          "starter_url": null,
+          "note": null,
+          "readings": null
+        }
+      ],
       "problems": [
         {
-          "problem_id": "ps1-1a",
-          "item_id": "mit-6006:2026-W46:ps1-1a",
+          "problem_id": "lec1",
+          "item_id": "mit-6006:2026-W46:lec1",
+          "part": "lectures",
           "source": {
-            "pset": "ps1",
-            "ref": "Problem Set 1, Problem 1-1(a)"
+            "pset": "lectures",
+            "ref": "Lecture 1: Algorithms and Computation",
+            "url": "https://www.youtube.com/watch?v=ZA-tUyM_y7s"
           },
           "pages": [
             1
           ],
           "max_score": 1,
+          "kind": "notes",
+          "concepts": []
+        },
+        {
+          "problem_id": "lec2",
+          "item_id": "mit-6006:2026-W46:lec2",
+          "part": "lectures",
+          "source": {
+            "pset": "lectures",
+            "ref": "Lecture 2: Data Structures and Dynamic Arrays",
+            "url": "https://www.youtube.com/watch?v=CHhwJjR0mZA"
+          },
+          "pages": [
+            2
+          ],
+          "max_score": 1,
+          "kind": "notes",
+          "concepts": []
+        },
+        {
+          "problem_id": "ps1-1",
+          "item_id": "mit-6006:2026-W46:ps1-1",
+          "part": "pset",
+          "source": {
+            "pset": "ps1",
+            "ref": "Problem 1-1"
+          },
+          "pages": [
+            3
+          ],
+          "max_score": 1,
           "kind": "written",
-          "concepts": [
-            {
-              "id": "mit-6006:big-o-order",
-              "title": "Ordering functions by asymptotic growth"
-            }
-          ]
+          "concepts": []
+        },
+        {
+          "problem_id": "ps1-2",
+          "item_id": "mit-6006:2026-W46:ps1-2",
+          "part": "pset",
+          "source": {
+            "pset": "ps1",
+            "ref": "Problem 1-2"
+          },
+          "pages": [
+            4
+          ],
+          "max_score": 1,
+          "kind": "written",
+          "concepts": []
+        },
+        {
+          "problem_id": "ps1-3",
+          "item_id": "mit-6006:2026-W46:ps1-3",
+          "part": "pset",
+          "source": {
+            "pset": "ps1",
+            "ref": "Problem 1-3"
+          },
+          "pages": [
+            5
+          ],
+          "max_score": 1,
+          "kind": "written",
+          "concepts": []
+        },
+        {
+          "problem_id": "ps1-4",
+          "item_id": "mit-6006:2026-W46:ps1-4",
+          "part": "pset",
+          "source": {
+            "pset": "ps1",
+            "ref": "Problem 1-4"
+          },
+          "pages": [
+            6
+          ],
+          "max_score": 1,
+          "kind": "written",
+          "concepts": []
         }
+      ],
+      "withdrawn_items": [
+        "mit-6006:2026-W46:ps1-1a"
       ]
     }
-  ]
+  ],
+  "revision": 2,
+  "reissued_on": "2026-11-10",
+  "reissue_reason": "Class model changed on Nov 9: each class night is the real lectures, and the full problem set is due at the start of the next class night."
 }

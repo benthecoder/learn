@@ -12,14 +12,312 @@ blurb: Hebrew Bible, Christine Hayes.
 rm_folder: /✍️ Notebooks/School/RLST 145
 instructor: Christine Hayes
 units:
-- id: lectures-1-6
-  title: The parts of the whole, and Genesis in context
+- id: w1
+  week: 1
+  title: Lectures 1-2
   lectures:
-  - https://oyc.yale.edu/religious-studies/rlst-145/lecture-1
+  - n: 1
+    title: 'Lecture 1: The Parts of the Whole'
+    url: https://oyc.yale.edu/religious-studies/rlst-145/lecture-1
+    video: https://www.youtube.com/watch?v=mo-YL-lv3RY
+  - n: 2
+    title: 'Lecture 2: The Hebrew Bible in Its Ancient Near Eastern Setting: Biblical Religion in Context'
+    url: https://oyc.yale.edu/religious-studies/rlst-145/lecture-2
+    video: https://www.youtube.com/watch?v=wRPqtGywkCw
   problem_sets:
-  - id: lec1
-    title: Lecture 1 — The Parts of the Whole
-    problems_url: https://oyc.yale.edu/religious-studies/rlst-145/lecture-1
+  - id: read1
+    title: Readings for Lectures 1-2
+    kind: reading
+    problems_url: https://oyc.yale.edu/religious-studies/rlst-145/lecture-2
     solutions_url: null
-    note: 'Official assignment on the lecture page: Jewish Study Bible, Introduction
-      to Genesis, pp. 8-11; Genesis 1-4. Notes, not a problem set.'
+    readings:
+    - 'Bible: Introduction to Genesis (JSB pp. 8-11); Gen 1-4. Pritchard, James, ed. "The Deluge," "The
+      Creation Epic," and "The Epic of Gilgamesh." In The Ancient Near East, Volume 1. pp. 28-75. Kaufmann,
+      Yehezkel. The Religion of Israel. New York: Schocken, 1972. pp. 21-121'
+- id: w2
+  week: 2
+  title: Lectures 3-4
+  lectures:
+  - n: 3
+    title: 'Lecture 3: The Hebrew Bible in Its Ancient Near Eastern Setting: Genesis 1-4 in Context'
+    url: https://oyc.yale.edu/religious-studies/rlst-145/lecture-3
+    video: https://www.youtube.com/watch?v=ANUD8IK12ms
+  - n: 4
+    title: 'Lecture 4: Doublets and Contradictions, Seams and Sources: Genesis 5-11 and the Historical-Critical
+      Method'
+    url: https://oyc.yale.edu/religious-studies/rlst-145/lecture-4
+    video: https://www.youtube.com/watch?v=GK2PBAG3064
+  problem_sets:
+  - id: read2
+    title: Readings for Lectures 3-4
+    kind: reading
+    problems_url: https://oyc.yale.edu/religious-studies/rlst-145/lecture-4
+    solutions_url: null
+    readings:
+    - 'Bible: Introduction to the Torah, (JSB pp. 1-7); Gen 5-11. Habel, Norman. Literary Criticism of
+      the Old Testament. Philadelphia: Fortress Press, 1971. pp. 1-42 For Section Discussion: (1) Gen
+      1-3 (2) Boyarin, Daniel. "Behold Israel According to the Flesh" and "Different Eves." In Carnal
+      Israel. Berkeley: University of California Press, 1993. pp. 31-46, 77-106 (3) Pagels, Elaine. Adam,
+      Eve and the Serpent. New York: Random House, 1988. pp. 57-77 (4) Trible, Phyllis. "Depatriarchalizing
+      in Biblical Interpretation." In JAAR 41. pp. 30-48'
+- id: w3
+  week: 3
+  title: Lectures 5-6
+  lectures:
+  - n: 5
+    title: 'Lecture 5: Critical Approaches to the Bible: Introduction to Genesis 12-50'
+    url: https://oyc.yale.edu/religious-studies/rlst-145/lecture-5
+    video: https://www.youtube.com/watch?v=KBSOn0MSrk8
+  - n: 6
+    title: 'Lecture 6: Biblical Narrative: The Stories of the Patriarchs (Genesis 12-36)'
+    url: https://oyc.yale.edu/religious-studies/rlst-145/lecture-6
+    video: https://www.youtube.com/watch?v=O89-OaWMkP0
+  problem_sets:
+  - id: read3
+    title: Readings for Lectures 5-6
+    kind: reading
+    problems_url: https://oyc.yale.edu/religious-studies/rlst-145/lecture-6
+    solutions_url: null
+    readings:
+    - 'Bible: (1) Gen 12-Ex 4; Introduction to Exodus (JSB pp. 102-107) (2) "Historical and Geographical
+      Background to the Bible" (JSB pp. 2048-2052) (3) "Inner-Biblical Interpretation" (JSB pp. 1829-1835)
+      Optional: Goldstein, Rebecca. "Looking Back at Lot''s Wife." In Out of the Garden: Women Writers
+      on the Bible, eds., Christina Buchmann and Celina Spiegel. New York: Fawcett Columbine, 1994. pp.
+      3-12 For Section Discussion: (1) Gen 22 (2) Auerbach, Eric. "Odysseus'' Scar," In Mimesis. pp. 1-26
+      (3) Alter, Robert. The Art of Biblical Narrative, New York: Basic Books, 1981. pp. 3-22, 47-62,
+      178-189 (4) Greenstein, Edward L. and Alex Preminger, eds. "The Binding of Isaac." In The Hebrew
+      Bible in Literary Criticism. New York: Unger, 1986. pp. 261-270'
+- id: w4
+  week: 4
+  title: Lectures 7-8
+  lectures:
+  - n: 7
+    title: 'Lecture 7: Israel in Egypt: Moses and the Beginning of Yahwism (Genesis 37- Exodus 4)'
+    url: https://oyc.yale.edu/religious-studies/rlst-145/lecture-7
+    video: https://www.youtube.com/watch?v=h_UmuEBmS5k
+  - n: 8
+    title: 'Lecture 8: Exodus: From Egypt to Sinai (Exodus 5-24, 32; Numbers)'
+    url: https://oyc.yale.edu/religious-studies/rlst-145/lecture-8
+    video: https://www.youtube.com/watch?v=kS17dLuTPd0
+  problem_sets:
+  - id: read4
+    title: Readings for Lectures 7-8
+    kind: reading
+    problems_url: https://oyc.yale.edu/religious-studies/rlst-145/lecture-8
+    solutions_url: null
+    readings:
+    - 'Bible: (1) Ex 5-24, 32; Skim Ex 25-40 (construction of the sanctuary) (2) Introduction to Leviticus
+      (JSB pp. 203-206). Skim Lev 1-8 (sacrificial system), 11-17 (dietary laws and impurity system) (3)
+      Introduction to Numbers (JSB pp. 281-284); Num 11-14, 16, 19-20, 25'
+- id: w5
+  week: 5
+  title: Lectures 9-10
+  lectures:
+  - n: 9
+    title: 'Lecture 9: The Priestly Legacy: Cult and Sacrifice, Purity and Holiness in Leviticus and Numbers'
+    url: https://oyc.yale.edu/religious-studies/rlst-145/lecture-9
+    video: https://www.youtube.com/watch?v=URMs-17otFE
+  - n: 10
+    title: 'Lecture 10: Biblical Law: The Three Legal Corpora of JE (Exodus), P (Leviticus and Numbers)
+      and D (Deuteronomy)'
+    url: https://oyc.yale.edu/religious-studies/rlst-145/lecture-10
+    video: https://www.youtube.com/watch?v=iJ5qYM24vUA
+  problem_sets:
+  - id: read5
+    title: Readings for Lectures 9-10
+    kind: reading
+    problems_url: https://oyc.yale.edu/religious-studies/rlst-145/lecture-10
+    solutions_url: null
+    readings:
+    - 'Bible: "Concepts of Purity in the Bible" (JSB pp. 2041-2047) Milgrom, Jacob. "Israel''s Sanctuary:
+      The Priestly Picture of Dorian Gray." Reprint of Revue Biblique, 82:74-84'
+    - 'Bible: (1) Legal texts: Lev 18-20, 24:10-23, 25, Num 35, Deut 15, 17, 19, 22, 25 (2) Narrative
+      texts: Deut 1-14, 27-34 (3) Introduction to Deuteronomy (JSB pp. 356-363) (4) "The Modern Study
+      of the Bible" (JSB pp. 2084-96) Consult the following works: Pritchard, James, ed. "The Laws of
+      Eshnunna," and "The Code of Hammurabi." In The Ancient Near East, Volume 1. pp. 133-166. Pritchard,
+      James, ed. "Collections of Laws from Mesopotamia." In Ancient Near Eastern Texts Relating to the
+      Old Testament. Princeton: Princeton University Press, 1955. Sumerian Laws, Laws of Ur-Nammu, Laws
+      of Lipit-Ishtar, Middle Assyrian Laws, Hittite Laws.'
+- id: w6
+  week: 6
+  title: Lectures 11-12
+  lectures:
+  - n: 11
+    title: 'Lecture 11: On the Steps of Moab: Deuteronomy'
+    url: https://oyc.yale.edu/religious-studies/rlst-145/lecture-11
+    video: https://www.youtube.com/watch?v=e5y0_aBvEtI
+  - n: 12
+    title: 'Lecture 12: The Deuteronomistic History: Life in the Land (Joshua and Judges)'
+    url: https://oyc.yale.edu/religious-studies/rlst-145/lecture-12
+    video: https://www.youtube.com/watch?v=v07NFEstPjc
+  problem_sets:
+  - id: read6
+    title: Readings for Lectures 11-12
+    kind: reading
+    problems_url: https://oyc.yale.edu/religious-studies/rlst-145/lecture-12
+    solutions_url: null
+    readings:
+    - 'Bible: (1) Introduction to Joshua (JSB pp. 462-464), Joshua 1-13, 20, 23-24 (2) Introduction to
+      Judges (JSB pp. 508-510), Judges 1-8, 13-16, 19-21 (3) Introduction to the Prophets (JSB pp. 451-461)
+      (4) "Early Nonrabbinic Interpretation" (JSB pp. 1835-1844) (5) "Midrash and Midrashic Interpretation"
+      (JSB pp. 1863-1876) Selections from "Interpretation, History of" in The Anchor Bible Dictionary
+      (pp. 424-427, 434-436) Optional: Reis, Pamela Tamarkin. "Spoiled Child: A Fresh Look at Jephthah''s
+      Daughter." In Reading the Lines: A Fresh Look at the Hebrew Bible Peabody, Massachusetts: Hendrickson
+      Publishers, 2002.'
+- id: w7
+  week: 7
+  title: Lectures 13-14
+  lectures:
+  - n: 13
+    title: 'Lecture 13: The Deuteronomistic History: Prophets and Kings (1 and 2 Samuel)'
+    url: https://oyc.yale.edu/religious-studies/rlst-145/lecture-13
+    video: https://www.youtube.com/watch?v=9yETqNk0eMc
+  - n: 14
+    title: 'Lecture 14: The Deuteronomistic History: Response to Catastrophe (1 and 2 Kings)'
+    url: https://oyc.yale.edu/religious-studies/rlst-145/lecture-14
+    video: https://www.youtube.com/watch?v=AmNa2ILXlaI
+  problem_sets:
+  - id: read7
+    title: Readings for Lectures 13-14
+    kind: reading
+    problems_url: https://oyc.yale.edu/religious-studies/rlst-145/lecture-14
+    solutions_url: null
+    readings:
+    - 'Bible: (1) Introduction to Samuel (JSB pp. 558-61), 1 Sam, 2 Sam (2) Introduction to Kings (JSB
+      pp. 668-71), 1 Kgs 3, 11-12, 16:29-19:21, 21-22; 2 Kgs 8:25-10:36, 17-25 (3) "Historical and Geographical
+      Background to the Bible" (JSB pp. 2052-2055) Sternberg, Meir. The Poetics of Biblical Narrative.
+      Bloomington: Indiana University Press, 1985. pp. 186-222 Optional: Levinson, Deirdre. "The Psychopathology
+      of King Saul." In Out of the Garden: Women Writers on the Bible, eds., Christina Buchmann and Celina
+      Spiegel. New York: Fawcett Columbine, 1994. pp. 123-141. Ozick, Cynthia. "Hannah and Elkanah: Torah
+      as the Matrix for Feminism." In Out of the Garden: Women Writers on the Bible, eds., Christina Buchmann
+      and Celina Spiegel. New York: Fawcett Columbine, 1994. pp. 88-93'
+- id: w8
+  week: 8
+  title: Lectures 15-16
+  lectures:
+  - n: 15
+    title: 'Lecture 15: Hebrew Prophecy: The Non-Literary Prophets'
+    url: https://oyc.yale.edu/religious-studies/rlst-145/lecture-15
+    video: https://www.youtube.com/watch?v=zBXCuyF_laE
+  - n: 16
+    title: 'Lecture 16: Literary Prophecy: Amos'
+    url: https://oyc.yale.edu/religious-studies/rlst-145/lecture-16
+    video: https://www.youtube.com/watch?v=YJd0Swp7d9Y
+  problem_sets:
+  - id: read8
+    title: Readings for Lectures 15-16
+    kind: reading
+    problems_url: https://oyc.yale.edu/religious-studies/rlst-145/lecture-16
+    solutions_url: null
+    readings:
+    - 'Bible: (1) Introduction to The Twelve (JSB pp. 1139-42) (2) Introduction to Amos (JSB pp. 1176-7),
+      Amos 1-9. Wilson, Robert R. "Biblical Prophecy." In The Encyclopedia of Religion, 12:14-23'
+    - 'Bible: Introduction to Amos (JSB pp. 1176-7), Amos 1-9'
+- id: w9
+  week: 9
+  title: Lectures 17-18
+  lectures:
+  - n: 17
+    title: 'Lecture 17: Literary Prophecy: Hosea and Isaiah'
+    url: https://oyc.yale.edu/religious-studies/rlst-145/lecture-17
+    video: https://www.youtube.com/watch?v=fzjskzxXTqk
+  - n: 18
+    title: 'Lecture 18: Literary Prophecy: Micah, Zephaniah, Nahum and Habbakuk'
+    url: https://oyc.yale.edu/religious-studies/rlst-145/lecture-18
+    video: https://www.youtube.com/watch?v=AO0i-7DlnJU
+  problem_sets:
+  - id: read9
+    title: Readings for Lectures 17-18
+    kind: reading
+    problems_url: https://oyc.yale.edu/religious-studies/rlst-145/lecture-18
+    solutions_url: null
+    readings:
+    - 'Bible: (1) Introduction to Hosea (JSB pp. 1143-4), Hosea 1-14 (2) Introduction to Isaiah (JSB pp.
+      780-784), Isaiah 1-12, 28-33, 36-39'
+    - 'Bible: (1) Introduction to Micah (JSB pp. 1205-6), Micah 1-7 (2) Introduction to Nahum (JSB pp.
+      1219-20), Nahum 1-3 (3) Introduction to Habbakuk (JSB pp. 1226-7), Habbakuk 1-3 (4) Introduction
+      to Zephaniah (JSB pp. 1234-5), Zephaniah 1-3'
+- id: w10
+  week: 10
+  title: Lectures 19-20
+  lectures:
+  - n: 19
+    title: 'Lecture 19: Literary Prophecy: Perspectives on the Exile (Jeremiah, Ezekiel and 2nd Isaiah)'
+    url: https://oyc.yale.edu/religious-studies/rlst-145/lecture-19
+    video: https://www.youtube.com/watch?v=u85pHixyoOI
+  - n: 20
+    title: 'Lecture 20: Responses to Suffering and Evil: Lamentations and Wisdom Literature'
+    url: https://oyc.yale.edu/religious-studies/rlst-145/lecture-20
+    video: https://www.youtube.com/watch?v=RxENRH-v0Xk
+  problem_sets:
+  - id: read10
+    title: Readings for Lectures 19-20
+    kind: reading
+    problems_url: https://oyc.yale.edu/religious-studies/rlst-145/lecture-20
+    solutions_url: null
+    readings:
+    - 'Bible: (1) Introduction to Jeremiah (JSB pp 917-920), Jeremiah 1-8, 18-21, 23, 25-45, 52 (2) Introduction
+      to Ezekiel (JSB pp 1042-45), Ezekiel 1-5:4, 8-11, 16-18, 23, 28, 33, 36-37, 40, 47 (3) Isaiah 40-42,
+      49-55'
+    - 'Bible: (1) Introduction to Ketuvim (JSB pp. 1275-9) (2) Introduction to Lamentations, Proverbs,
+      Job and Ecclesiastes (JSB pp. 1447-9,1499-1505, 1587-1589, 1603-1606) (3) Lamentations 1-5; Proverbs
+      1-13, 32; Job 1-11, 21-31, 38-42; Ecclesiastes 1-12'
+- id: w11
+  week: 11
+  title: Lectures 21-22
+  lectures:
+  - n: 21
+    title: 'Lecture 21: Biblical Poetry: Psalms and Song of Songs'
+    url: https://oyc.yale.edu/religious-studies/rlst-145/lecture-21
+    video: https://www.youtube.com/watch?v=WdjRz2b8BZo
+  - n: 22
+    title: 'Lecture 22: The Restoration: 1 and 2 Chronicles, Ezra and Nehemiah'
+    url: https://oyc.yale.edu/religious-studies/rlst-145/lecture-22
+    video: https://www.youtube.com/watch?v=zDYJwHW1lsM
+  problem_sets:
+  - id: read11
+    title: Readings for Lectures 21-22
+    kind: reading
+    problems_url: https://oyc.yale.edu/religious-studies/rlst-145/lecture-22
+    solutions_url: null
+    readings:
+    - 'Bible: (1) Introduction to Psalms (JSB pp. 1280-4), Psalms 1, 2, 8, 19, 21-24, 32, 37, 44-46, 49,
+      52, 55, 72-74, 78-80, 90, 93, 96-99, 103-106, 109, 110, 112, 114, 115, 118, 119, 128, 131, 136,
+      137, 139, 150 (2) Introduction to The Song of Songs (JSB pp. 1564-1566), Song of Songs 1-8'
+    - 'Bible: (1) Introduction to Ezra and Introduction to Nehemiah (JSB pp. 1666-71 and 1688-9) (2) Ezra
+      1-10; Nehemiah 10, 13 (3) "Reading Biblical Poetry" (JSB pp. 2097-2104) (4) "Historical and Geographical
+      Background to the Bible" (JSB pp. 2055-2062)'
+- id: w12
+  week: 12
+  title: Lectures 23-24
+  lectures:
+  - n: 23
+    title: 'Lecture 23: Visions of the End: Daniel and Apocalyptic Literature'
+    url: https://oyc.yale.edu/religious-studies/rlst-145/lecture-23
+    video: https://www.youtube.com/watch?v=5J6q1J09oNw
+  - n: 24
+    title: 'Lecture 24: Alternative Visions: Esther, Ruth, and Jonah'
+    url: https://oyc.yale.edu/religious-studies/rlst-145/lecture-24
+    video: https://www.youtube.com/watch?v=TUN9e_m1izI
+  problem_sets:
+  - id: read12
+    title: Readings for Lectures 23-24
+    kind: reading
+    problems_url: https://oyc.yale.edu/religious-studies/rlst-145/lecture-24
+    solutions_url: null
+    readings:
+    - 'Bible: (1) Isaiah 56-66 (2) Introduction to Joel (JSB pp. 1166-7), Joel 1-4 (3) Introduction to
+      Daniel (JSB pp. 1640-42), Daniel 1-12'
+    - 'Bible: (1) Introduction to Esther (JSB pp. 1198-9), Esther 1-9 (2) Introduction to Ruth (JSB pp.
+      1578-9), Ruth 1-4 (3) Introduction to Jonah (JSB pp. 1623-5), Jonah 1-4 (4) "The Religion of the
+      Bible" (JSB pp. 2021-2040) "Apocalypses." In The Anchor Bible Dictionary (pp. 279-288)'
+pace:
+  unit: week
+  lectures_per_week: 2
+  weeks: 12
+  model: Two lectures on class night. The readings Hayes assigned for those lectures, with handwritten
+    reading notes, are due at the start of the next class night.
+  source: Open Yale Courses RLST 145 (Fall 2006), 24 lectures, taught twice a week. Readings are from
+    each lecture page.
+  mapping_note: There are no problem sets in this course (midterm, paper, final). Secondary readings (Kaufmann,
+    Pritchard, Habel, ...) are books, not free online.

@@ -155,10 +155,13 @@ def build_export(
         ev.get("item_id")
         for ev in latest.values()
         if ev["type"] == "item_shown" and ev.get("item_id")
+        and not (ev.get("body") or {}).get("withdrawn")
     }
     assigned_by_course: dict[str, set[str]] = defaultdict(set)
     for ev in latest.values():
         if ev["type"] != "item_shown" or not ev.get("item_id"):
+            continue
+        if (ev.get("body") or {}).get("withdrawn"):
             continue
         if is_future(parse_date(ev["date"]), now):
             continue

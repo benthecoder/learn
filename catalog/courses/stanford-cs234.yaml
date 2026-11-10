@@ -13,21 +13,145 @@ rm_folder: /✍️ Notebooks/School/CS234
 instructor: Emma Brunskill
 track: major
 units:
-- id: lecture-1
-  title: Introduction to Reinforcement Learning
+- id: w1
+  week: 1
+  title: Lectures 1-2
   lectures:
-  - title: Lecture 1 slides
-    url: https://web.stanford.edu/class/cs234/slides/lecture1post.pdf
+  - n: 1
+    title: 'Lecture 1: Introduction to RL'
+    url: https://www.youtube.com/watch?v=WsvFL-LjA6U
+    slides: https://web.stanford.edu/class/cs234/slides/lecture1post.pdf
+  - n: 2
+    title: 'Lecture 2: Tabular MDP Planning'
+    url: https://www.youtube.com/watch?v=gHdsUUGcBC0
+    slides: https://web.stanford.edu/class/cs234/slides/lecture2post.pdf
   problem_sets:
-  - id: lec1
-    title: Lecture 1
-    problems_url: https://web.stanford.edu/class/cs234/slides/lecture1post.pdf
-    solutions_url: null
-    note: Winter 2026 Lecture 1, Introduction to Reinforcement Learning.
   - id: a1
     title: Assignment 1
     problems_url: https://web.stanford.edu/class/cs234/assignments/a1/CS234_A1_Questions.pdf
     pdf: https://web.stanford.edu/class/cs234/assignments/a1/CS234_A1_Questions.pdf
     starter_url: https://web.stanford.edu/class/cs234/assignments/a1/code.zip
     solutions_url: null
-    note: Start Assignment 1 from the public Winter 2026 handout and starter code.
+    cache: stanford-cs234-a1.pdf
+    problems:
+    - id: q1
+      ref: Q1 Effect of Effective Horizon (a-d) [8 pts]
+    - id: q2
+      ref: Q2 Reward Hacking (a-b) [5 pts]
+    - id: q3
+      ref: Q3 Bellman Residuals and performance bounds (a-k) [30 pts]
+    - id: q4
+      ref: Q4 RiverSwim MDP (a-d, coding + written) [25 pts]
+    note: Questions only; Stanford does not publish solutions. Q4 coding uses the starter code.
+- id: w2
+  week: 2
+  title: Lectures 3-4
+  lectures:
+  - n: 3
+    title: 'Lecture 3: Policy Evaluation'
+    url: https://www.youtube.com/watch?v=jjq51TRNVvk
+    slides: https://web.stanford.edu/class/cs234/slides/lecture3post.pdf
+  - n: 4
+    title: 'Lecture 4: Q-learning and Function Approximation'
+    url: https://www.youtube.com/watch?v=b_wvosA70f8
+    slides: https://web.stanford.edu/class/cs234/slides/lecture4post.pdf
+  problem_sets:
+  - id: a2
+    title: Assignment 2
+    problems_url: https://web.stanford.edu/class/cs234/assignments/a2/CS234_A2_Questions.pdf
+    pdf: https://web.stanford.edu/class/cs234/assignments/a2/CS234_A2_Questions.pdf
+    starter_url: https://web.stanford.edu/class/cs234/assignments/a2/assignment2_starter_code.zip
+    solutions_url: null
+    cache: stanford-cs234-a2.pdf
+- id: w3
+  week: 3
+  title: Lectures 5-6
+  lectures:
+  - n: 5
+    title: 'Lecture 5: Policy Search'
+    url: https://www.youtube.com/watch?v=L6OVEmV3NcE
+    slides: https://web.stanford.edu/class/cs234/slides/lecture5post.pdf
+  - n: 6
+    title: 'Lecture 6: Policy Search'
+    url: https://www.youtube.com/watch?v=8PwvNQ5WS-o
+    slides: https://web.stanford.edu/class/cs234/slides/lecture6post.pdf
+  problem_sets: []
+- id: w4
+  week: 4
+  title: Lectures 7-8
+  lectures:
+  - n: 7
+    title: 'Lecture 7: Policy Search'
+    url: https://www.youtube.com/watch?v=4ngb0IZTg8I
+    slides: https://web.stanford.edu/class/cs234/slides/lecture7post.pdf
+  - n: 8
+    title: 'Lecture 8: Offline RL, Imitation Learning'
+    url: https://www.youtube.com/watch?v=IEbuJtjqtMU
+    slides: https://web.stanford.edu/class/cs234/slides/lecture8post.pdf
+  problem_sets: []
+- id: w5
+  week: 5
+  title: Lectures 9-10
+  lectures:
+  - n: 9
+    title: 'Lecture 9: Offline RL, RLHF'
+    slides: https://web.stanford.edu/class/cs234/slides/lecture9post.pdf
+    url: https://web.stanford.edu/class/cs234/slides/lecture9post.pdf
+  - n: 10
+    title: 'Lecture 10: Offline RL / Bandits'
+    url: https://www.youtube.com/watch?v=F6APGIAm5fw
+    slides: https://web.stanford.edu/class/cs234/slides/lecture10post.pdf
+  problem_sets:
+  - id: a3
+    title: Assignment 3
+    problems_url: https://web.stanford.edu/class/cs234/assignments/a3/hw3_questions.pdf
+    pdf: https://web.stanford.edu/class/cs234/assignments/a3/hw3_questions.pdf
+    solutions_url: null
+    cache: stanford-cs234-a3.pdf
+- id: w6
+  week: 6
+  title: Lectures 11-12
+  lectures:
+  - n: 11
+    title: 'Lecture 11: Exploration'
+    url: https://www.youtube.com/watch?v=sqYii3nd78w
+    slides: https://web.stanford.edu/class/cs234/slides/lecture11post.pdf
+  - n: 12
+    title: 'Lecture 12: Exploration'
+    url: https://www.youtube.com/watch?v=gFJNsfg_35E
+    slides: https://web.stanford.edu/class/cs234/slides/lecture12post.pdf
+  problem_sets: []
+- id: w7
+  week: 7
+  title: Lectures 13-14
+  lectures:
+  - n: 13
+    title: 'Lecture 13: Exploration'
+    url: https://www.youtube.com/watch?v=pc7oayCSZmQ
+    slides: https://web.stanford.edu/class/cs234/slides/lecture13post.pdf
+  - n: 14
+    title: 'Lecture 14: RL and MCTS'
+    url: https://www.youtube.com/watch?v=UgANzoWc0nc
+    slides: https://web.stanford.edu/class/cs234/slides/lecture14post.pdf
+  problem_sets: []
+- id: w8
+  week: 8
+  title: Lectures 15-16
+  lectures:
+  - n: 15
+    title: 'Lecture 15: Guest lecture'
+    url: https://www.youtube.com/watch?v=FOlPpjNbHjE
+  - n: 16
+    title: 'Lecture 16: Alignment, Impacts'
+    url: https://www.youtube.com/watch?v=eenJzay5aLo
+  problem_sets: []
+pace:
+  unit: week
+  lectures_per_week: 2
+  weeks: 8
+  model: Two lectures on class night. An assignment is issued the week Stanford released it and is due
+    at the start of the next class night.
+  source: Winter 2026 slides and assignments from web.stanford.edu/class/cs234; public lecture videos
+    are the Spring 2024 recordings (Winter 2026 videos are Canvas-only).
+  mapping_note: Assignment 1 is released in week 1 and due by the end of week 2, as at Stanford. Assignments
+    2 and 3 run faster here (one week instead of two). Spring 2024 Lecture 9 is not on YouTube.

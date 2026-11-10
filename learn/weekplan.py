@@ -3,91 +3,12 @@ from __future__ import annotations
 import datetime as dt
 from typing import Any
 
-from learn.catalog import load_course, load_courses, load_enrollment, pick_weekly_courses
+from learn.catalog import load_course, load_courses, load_enrollment, pick_weekly_courses, resolve_schedule
 from learn.timeutil import ET
 
-
-# Lighter cuts of real sets. References only; problem text is pulled at render time.
-WEEK1_CUTS: dict[str, dict[str, Any]] = {
-    "stat110": {
-        "pset": "hw1",
-        "title": "Homework 1",
-        "problems": [
-            {"problem_id": "hw1-p1", "ref": "Homework 1, Problem 1", "max_score": 1,
-             "concepts": [
-                 {"id": "stat110:naive-definition", "title": "Naive definition of probability"},
-                 {"id": "stat110:equally-likely", "title": "Equally likely outcomes"},
-             ]},
-            {"problem_id": "hw1-p2", "ref": "Homework 1, Problem 2", "max_score": 1,
-             "concepts": [
-                 {"id": "stat110:counting-partitions", "title": "Counting partitions into labeled team sizes"},
-             ]},
-        ],
-    },
-    "mit-1801sc": {
-        "pset": "ex02",
-        "title": "Session 2: The Derivative of |x|",
-        "problems": [
-            {"problem_id": "ex02-p1", "ref": "Session 2, The Derivative of |x|", "max_score": 1,
-             "concepts": [
-                 {"id": "mit-1801sc:abs-derivative", "title": "Differentiability of |x| at zero"},
-             ]},
-        ],
-    },
-    "mit-801sc": {
-        "pset": "pset1",
-        "title": "Problem Set 1, Problem 2",
-        "problems": [
-            {"problem_id": "pset1-p2", "ref": "Problem Set 1, Problem 2: Elevator Trip", "max_score": 1,
-             "concepts": [
-                 {"id": "mit-801sc:const-accel", "title": "Motion with piecewise constant acceleration"},
-                 {"id": "mit-801sc:v-t-graph", "title": "Velocity as a function of time"},
-             ]},
-        ],
-    },
-    "yale-rlst145": {
-        "pset": "lec1",
-        "title": "Lecture 1 notes",
-        "problems": [
-            {
-                "problem_id": "lec1-notes",
-                "ref": "Lecture 1 — The Parts of the Whole, plus JSB Introduction to Genesis pp. 8–11 and Genesis 1–4",
-                "max_score": 1,
-                "kind": "notes",
-                "concepts": [
-                    {"id": "yale-rlst145:bible-as-library", "title": "The Hebrew Bible as a library of books"},
-                    {"id": "yale-rlst145:genesis-1-4", "title": "Genesis 1 through 4, first reading"},
-                ],
-            },
-        ],
-    },
-    "mit-6006": {
-        "pset": "ps1",
-        "title": "Problem Set 1, Problem 1-1(a)",
-        "problems": [
-            {"problem_id": "ps1-1a", "ref": "Problem Set 1, Problem 1-1(a)", "max_score": 1,
-             "concepts": [
-                 {"id": "mit-6006:big-o-order", "title": "Ordering functions by asymptotic growth"},
-             ]},
-        ],
-    },
-    "stanford-cs234": {
-        "pset": "lec1",
-        "title": "Lecture 1 plus Assignment 1",
-        "problems": [
-            {
-                "problem_id": "lec1-a1",
-                "ref": "Lecture 1 plus Assignment 1",
-                "max_score": 1,
-                "kind": "notes",
-                "concepts": [
-                    {"id": "stanford-cs234:rl-intro", "title": "Introduction to reinforcement learning"},
-                    {"id": "stanford-cs234:mdp-foundations", "title": "MDPs and the assignment 1 setup"},
-                ],
-            },
-        ],
-    },
-}
+WEEKDAYS = ("Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday")
+LECTURES_DUE = dt.time(23, 59)
+PSET_DUE = dt.time(21, 0)
 
 
 def monday_of_week(week: str) -> dt.date:
@@ -108,61 +29,189 @@ def current_iso_week(now: dt.datetime | None = None) -> str:
     return f"{iso.year}-W{iso.week:02d}"
 
 
+def week_offset(start_week: str, week: str) -> int:
+    """0 for the course's first week, 1 for the next, and so on."""
+    return (monday_of_week(week) - monday_of_week(start_week)).days // 7
+
+
+def _course_row(enrollment: dict[str, Any], course_id: str) -> dict[str, Any]:
+    for row in enrollment.get("courses") or []:
+        if isinstance(row, dict) and row.get("id") == course_id:
+            return row
+    return {}
+
+
+def course_unit(meta: dict[str, Any], start_week: str, week: str) -> dict[str, Any] | None:
+    """The catalog unit this ISO week covers, or None before the start or after the last week."""
+    units = [u for u in (meta.get("units") or []) if isinstance(u, dict)]
+    idx = week_offset(start_week, week)
+    if idx < 0 or idx >= len(units):
+        return None
+    return units[idx]
+
+
+def _pset_problems(pset: dict[str, Any]) -> list[dict[str, Any]]:
+    """Every problem of the official set. Never a cut."""
+    psid = pset["id"]
+    title = pset.get("title") or psid
+    if pset.get("kind") == "reading":
+        return [
+            {"problem_id": f"{psid}-r{i}", "ref": text, "kind": "notes"}
+            for i, text in enumerate(pset.get("readings") or [], 1)
+        ]
+    listed = pset.get("problems") or []
+    if listed:
+        out = []
+        for p in listed:
+            pid = str(p["id"])
+            out.append({
+                "problem_id": pid if pid.startswith(psid) else f"{psid}-{pid}",
+                "ref": p.get("ref") or f"{title}, {pid}",
+                "kind": p.get("kind") or "written",
+                "concepts": p.get("concepts") or [],
+            })
+        return out
+    count = pset.get("problem_count")
+    if count:
+        return [
+            {"problem_id": f"{psid}-p{k}", "ref": f"{title}, Problem {k}", "kind": "written"}
+            for k in range(1, int(count) + 1)
+        ]
+    return [{
+        "problem_id": f"{psid}-all",
+        "ref": f"{title}, every problem on the official page",
+        "kind": "written",
+        "needs_problem_list": True,
+    }]
+
+
+def _lecture_items(unit: dict[str, Any]) -> list[dict[str, Any]]:
+    items = []
+    for i, lec in enumerate(unit.get("lectures") or [], 1):
+        if isinstance(lec, str):
+            lec = {"title": unit.get("title") or "Lecture", "url": lec}
+        n = lec.get("n")
+        pid = f"lec{n}" if n is not None else f"{unit.get('id', 'w')}-watch{i}"
+        items.append({
+            "problem_id": pid,
+            "ref": lec.get("title") or f"Lecture {n}",
+            "kind": "notes",
+            "url": lec.get("url"),
+            "video": lec.get("video"),
+            "slides": lec.get("slides"),
+        })
+    return items
+
+
+def lecture_span(unit: dict[str, Any]) -> str:
+    nums = [lec.get("n") for lec in unit.get("lectures") or [] if isinstance(lec, dict) and lec.get("n") is not None]
+    if not nums:
+        return unit.get("title") or "Lectures"
+    if len(nums) == 1:
+        return f"Lecture {nums[0]}"
+    return f"Lectures {nums[0]}-{nums[-1]}"
+
+
 def build_assignment(root, week: str, issued_on: str | None = None) -> dict[str, Any]:
     enrollment = load_enrollment(root)
     courses_meta = load_courses(root)
     picked = pick_weekly_courses(enrollment, week)
     if issued_on is None:
         issued_on = sunday_before(week).isoformat()
+    schedule = resolve_schedule(enrollment, week, courses_meta)
+    day_of = {row.get("course_id"): row.get("day") for row in schedule if row.get("course_id")}
     packed = []
     for course_id in picked:
         meta = courses_meta.get(course_id) or load_course(root, course_id)
-        cut = WEEK1_CUTS.get(course_id)
-        if not cut:
-            # Later weeks: do not invent problems. Leave a pointer at the first listed pset.
-            units = meta.get("units") or []
-            psets = (units[0].get("problem_sets") if units else []) or []
-            first = psets[0] if psets else {}
-            cut = {
-                "pset": first.get("id") or "unspecified",
-                "title": first.get("title") or meta.get("short_title"),
-                "problems": [{
-                    "problem_id": "todo",
-                    "ref": f"See the official materials for {meta.get('title')}. No problems were invented.",
-                    "max_score": 1,
-                    "kind": "pointer",
-                }],
-            }
-        pset_meta = {}
-        for unit in meta.get("units") or []:
-            for ps in unit.get("problem_sets") or []:
-                if ps.get("id") == cut["pset"]:
-                    pset_meta = ps
-        visible = f"{meta.get('short_title') or course_id} · {week}"
+        row = _course_row(enrollment, course_id)
+        start_week = row.get("start_week") or week
+        unit = course_unit(meta, start_week, week)
+        short = meta.get("short_title") or course_id
+        visible = f"{short} · {week}"
+        day = day_of.get(course_id) or "Monday"
+        night = monday_of_week(week) + dt.timedelta(days=WEEKDAYS.index(day))
+        lectures_due = dt.datetime.combine(night, LECTURES_DUE, tzinfo=ET)
+        pset_due = dt.datetime.combine(night + dt.timedelta(days=7), PSET_DUE, tzinfo=ET)
+        override = ((row.get("due_overrides") or {}).get(week) or {})
+        if unit is None:
+            packed.append({
+                "course_id": course_id,
+                "assignment_id": f"{course_id}:{week}",
+                "title": visible,
+                "visible_name": visible,
+                "rm_folder": meta.get("rm_folder") or f"/✍️ Notebooks/School/{short}",
+                "status": "not_started" if week_offset(start_week, week) < 0 else "course_complete",
+                "problems": [],
+            })
+            continue
+        psets = [p for p in unit.get("problem_sets") or [] if isinstance(p, dict)]
         problems = []
-        for i, problem in enumerate(cut["problems"], 1):
-            problems.append({
+        for item in _lecture_items(unit):
+            problems.append({**item, "part": "lectures", "pset": "lectures"})
+        for pset in psets:
+            for item in _pset_problems(pset):
+                problems.append({**item, "part": "pset", "pset": pset["id"]})
+        packed_problems = []
+        for i, problem in enumerate(problems, 1):
+            source = {"pset": problem["pset"], "ref": problem["ref"]}
+            for key in ("url", "video", "slides"):
+                if problem.get(key):
+                    source[key] = problem[key]
+            entry = {
                 "problem_id": problem["problem_id"],
                 "item_id": f"{course_id}:{week}:{problem['problem_id']}",
-                "source": {"pset": cut["pset"], "ref": problem["ref"]},
+                "part": problem["part"],
+                "source": source,
                 "pages": [i],
-                "max_score": problem.get("max_score", 1),
-                "kind": problem.get("kind") or ("notes" if meta.get("kind") in ("humanities", "reading-list") else "written"),
+                "max_score": 1,
+                "kind": problem.get("kind") or "written",
                 "concepts": problem.get("concepts") or [],
-            })
+            }
+            if problem.get("needs_problem_list"):
+                entry["needs_problem_list"] = True
+            packed_problems.append(entry)
+        main = psets[0] if psets else {}
         packed.append({
             "course_id": course_id,
             "assignment_id": f"{course_id}:{week}",
-            "title": f"{meta.get('short_title') or course_id} · {week}",
+            "title": visible,
             "visible_name": visible,
-            "rm_folder": meta.get("rm_folder") or f"/✍️ Notebooks/School/{meta.get('short_title') or course_id}",
+            "rm_folder": meta.get("rm_folder") or f"/✍️ Notebooks/School/{short}",
+            "course_week": week_offset(start_week, week) + 1,
+            "course_weeks": len(meta.get("units") or []),
+            "unit_id": unit.get("id"),
+            "class_night": night.isoformat(),
+            "lectures_title": lecture_span(unit),
+            "lectures_due": override.get("lectures_due") or lectures_due.isoformat(),
+            "pset_title": " + ".join(p.get("title") or p["id"] for p in psets) or None,
+            "pset_due": pset_due.isoformat() if psets else None,
+            "due_note": override.get("note"),
+            "unit_note": unit.get("note"),
+            "unit_page": unit.get("page"),
+            "unit_page_title": unit.get("page_title"),
             "source": {
-                "pset": cut["pset"],
-                "title": cut["title"],
-                "problems_url": pset_meta.get("problems_url") or meta.get("url"),
-                "solutions_url": pset_meta.get("solutions_url"),
+                "pset": main.get("id") or "lectures",
+                "title": main.get("title") or lecture_span(unit),
+                "problems_url": main.get("problems_url") or meta.get("url"),
+                "solutions_url": main.get("solutions_url"),
+                "pdf": main.get("pdf"),
+                "starter_url": main.get("starter_url"),
             },
-            "problems": problems,
+            "psets": [
+                {
+                    "id": p["id"],
+                    "title": p.get("title"),
+                    "problems_url": p.get("problems_url"),
+                    "pdf": p.get("pdf"),
+                    "cache": p.get("cache"),
+                    "problem_pages": p.get("problem_pages"),
+                    "starter_url": p.get("starter_url"),
+                    "note": p.get("note"),
+                    "readings": p.get("readings"),
+                }
+                for p in psets
+            ],
+            "problems": packed_problems,
         })
     return {
         "schema_version": 1,

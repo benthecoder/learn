@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "as_of": "2026-11-08",
+  "as_of": "2026-11-09",
   "timezone": "America/New_York",
   "max_now": null,
   "weekly_mix": {
@@ -58,13 +58,21 @@
       "id": "stat110",
       "lane": "now",
       "role": "always",
-      "lane_changed_on": "2026-11-08"
+      "lane_changed_on": "2026-11-08",
+      "start_week": "2026-W46",
+      "due_overrides": {
+        "2026-W46": {
+          "lectures_due": "2026-11-16T21:00:00-05:00",
+          "note": "The class model changed on Nov 9 after class night, so Lectures 1-3 and Homework 1 are both due at the start of next Monday's class."
+        }
+      }
     },
     {
       "id": "mit-1801sc",
       "lane": "now",
       "role": "always",
-      "lane_changed_on": "2026-11-08"
+      "lane_changed_on": "2026-11-08",
+      "start_week": "2026-W46"
     },
     {
       "id": "mit-801sc",
@@ -88,7 +96,8 @@
       "id": "yale-rlst145",
       "lane": "now",
       "role": "humanities",
-      "lane_changed_on": "2026-11-08"
+      "lane_changed_on": "2026-11-08",
+      "start_week": "2026-W46"
     },
     {
       "id": "yale-phil176",
@@ -112,7 +121,8 @@
       "id": "mit-6006",
       "lane": "now",
       "role": "engineering_cs",
-      "lane_changed_on": "2026-11-08"
+      "lane_changed_on": "2026-11-08",
+      "start_week": "2026-W46"
     },
     {
       "id": "stanford-cs146s",
@@ -215,7 +225,12 @@
       "lane": "now",
       "role": "always",
       "lane_changed_on": "2026-11-09",
-      "track": "major"
+      "track": "major",
+      "start_week": "2026-W46"
     }
-  ]
+  ],
+  "class_model": {
+    "lectures": "Watch the week's lectures on class night; lecture notes are due 11:59pm ET that night.",
+    "pset": "The full problem set for that week is due at the start (9pm ET) of the next class night for that course."
+  }
 }

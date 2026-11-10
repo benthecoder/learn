@@ -1,11 +1,14 @@
 from __future__ import annotations
 
+import datetime as dt
+import re
 import shutil
 import subprocess
 import tempfile
 from pathlib import Path
 from typing import Any
 
+from pypdf import PdfReader, PdfWriter
 from reportlab.lib.pagesizes import letter
 from reportlab.lib.units import inch
 from reportlab.pdfgen import canvas
@@ -143,21 +146,44 @@ def _lines(c: canvas.Canvas, y: float, left: float, right: float, count: int = 1
     return y
 
 
-def render_assignment_pdf(
-    course: dict[str, Any],
-    *,
-    week: str,
-    cache: Path,
-    dest: Path,
-) -> Path:
-    dest.parent.mkdir(parents=True, exist_ok=True)
+def _fmt_due(raw: str | None) -> str:
+    if not raw:
+        return ""
+    when = dt.datetime.fromisoformat(raw)
+    hour = when.strftime("%I:%M%p").lstrip("0").lower()
+    return f"{when.strftime('%a %b')} {when.day}, {hour} ET"
+
+
+def _problem_pages(official: Path, markers: dict[str, str] | None) -> list[int]:
+    """0-based page indexes holding only the problems (never the solutions)."""
+    reader = PdfReader(str(official))
+    texts = [(page.extract_text() or "") for page in reader.pages]
+    if not markers:
+        bad = [i for i, t in enumerate(texts) if re.search(r"\bSolutions?\b", t)]
+        if bad:
+            raise RuntimeError(f"{official.name} mentions solutions; refusing to embed it whole")
+        return list(range(len(texts)))
+    start = markers["start_marker"]
+    end = markers["end_marker"]
+    first = next((i for i, t in enumerate(texts) if start in t), None)
+    if first is None:
+        raise RuntimeError(f"{start!r} not found in {official.name}")
+    stop = next((i for i in range(first, len(texts)) if end in texts[i]), len(texts))
+    pages = list(range(first, stop))
+    for i in pages:
+        if "Solution" in texts[i]:
+            raise RuntimeError(f"page {i + 1} of {official.name} contains solutions")
+    return pages
+
+
+def _cover_and_work(course: dict[str, Any], week: str, dest: Path) -> None:
     page_w, page_h = letter
     left, right = 0.75 * inch, page_w - 0.75 * inch
     width = right - left
     c = canvas.Canvas(str(dest), pagesize=letter)
-    source = course.get("source") or {}
+    title = course["title"]
 
-    def header(title: str, subtitle: str) -> float:
+    def header(subtitle: str) -> float:
         c.setFillColor(INK)
         c.setFont("Times-Bold", 16)
         c.drawString(left, page_h - 0.7 * inch, title)
@@ -168,52 +194,127 @@ def render_assignment_pdf(
         c.setLineWidth(1)
         c.line(left, page_h - 1.05 * inch, right, page_h - 1.05 * inch)
         c.setFillColor(black)
-        return page_h - 1.3 * inch
+        return page_h - 1.35 * inch
 
-    y = header(course["title"], f"{week}  ·  write by hand  ·  solutions stay off this page")
-    src_bits = []
-    if source.get("title"):
-        src_bits.append(source["title"])
-    if source.get("problems_url"):
-        src_bits.append(source["problems_url"])
-    y = _wrap(
-        c,
-        "Source: " + " — ".join(src_bits) + ". Cut from the official set. Do not open the published solutions before you write.",
-        left, y, width, leading=13, font="Times-Italic", size=9,
-    )
-    y -= 8
-
-    for problem in course.get("problems") or []:
-        if y < 180:
-            c.showPage()
-            y = header(course["title"], f"{week}  ·  continued")
-        ref = (problem.get("source") or {}).get("ref") or problem.get("problem_id")
+    def heading(y: float, text: str) -> float:
         c.setFillColor(INK)
         c.setFont("Times-Bold", 12)
-        c.drawString(left, y, ref)
-        y -= 16
+        c.drawString(left, y, text)
         c.setFillColor(black)
-        extracted = _extract_official(course["course_id"], problem["problem_id"], cache)
-        if extracted:
-            y = _wrap(c, extracted, left, y, width, leading=14, font="Times-Roman", size=11)
-        else:
-            y = _wrap(
-                c,
-                f"Work {ref} from the official source above. The official problem text was not cached on this machine, so it is not copied here. Do not invent a substitute problem.",
-                left, y, width, leading=14, font="Times-Italic", size=11,
-            )
-        y -= 6
-        c.setFont("Times-Italic", 9)
-        c.setFillColor(MUTED)
-        c.drawString(left, y, "Work space")
-        c.setFillColor(black)
-        y = _lines(c, y - 4, left, right, count=16 if problem.get("kind") == "notes" else 14)
-        y -= 16
+        return y - 16
 
-    c.setFont("Times-Italic", 8)
-    c.setFillColor(MUTED)
-    c.drawString(left, 0.5 * inch, "Private worksheet. Not for the public site. Solutions are not printed here.")
+    def footer() -> None:
+        c.setFont("Times-Italic", 8)
+        c.setFillColor(MUTED)
+        c.drawString(left, 0.5 * inch, "Private worksheet. Official problems only; solutions are never printed here.")
+        c.setFillColor(black)
+
+    lectures = [p for p in course.get("problems") or [] if p.get("part") == "lectures"]
+    pset_items = [p for p in course.get("problems") or [] if p.get("part") == "pset"]
+    psets = course.get("psets") or []
+    cw, total = course.get("course_week"), course.get("course_weeks")
+    sub = f"{week}  ·  course week {cw} of {total}  ·  write by hand" if cw else f"{week}  ·  write by hand"
+
+    # Cover page: what is due and when.
+    y = header(sub)
+    y = heading(y, f"Class night: {course.get('lectures_title') or 'Lectures'}  ·  due {_fmt_due(course.get('lectures_due'))}")
+    for item in lectures:
+        src = item.get("source") or {}
+        y = _wrap(c, f"• {src.get('ref')}", left, y, width, leading=13, size=10.5)
+        for key, label in (("url", "watch"), ("video", "video"), ("slides", "slides")):
+            if src.get(key):
+                y = _wrap(c, f"   {label}: {src[key]}", left, y, width, leading=12, font="Times-Italic", size=9)
+    if course.get("unit_page"):
+        y = _wrap(c, f"Course page: {course.get('unit_page_title') or ''} {course['unit_page']}", left, y, width, leading=12, font="Times-Italic", size=9)
+    y -= 8
+    if psets:
+        label = "Readings" if all(ps.get("readings") for ps in psets) else "Problem set"
+        y = heading(y, f"{label}: {course.get('pset_title')}  ·  due {_fmt_due(course.get('pset_due'))}")
+        for ps in psets:
+            n = len([p for p in pset_items if (p.get("source") or {}).get("pset") == ps["id"]])
+            if ps.get("readings"):
+                line = f"Every reading Hayes assigned for these lectures, with handwritten notes. Source: {ps.get('problems_url')}"
+            else:
+                line = f"{ps.get('title')}: all {n} problems. Source: {ps.get('problems_url')}"
+            y = _wrap(c, line, left, y, width, leading=13, size=10.5)
+            if ps.get("starter_url"):
+                y = _wrap(c, f"   starter code: {ps['starter_url']}", left, y, width, leading=12, font="Times-Italic", size=9)
+            if ps.get("note"):
+                y = _wrap(c, f"   {ps['note']}", left, y, width, leading=12, font="Times-Italic", size=9)
+        for item in pset_items:
+            ref = (item.get("source") or {}).get("ref")
+            y = _wrap(c, f"  [ ]  {ref}", left, y, width, leading=13, size=10)
+            if y < 160:
+                footer()
+                c.showPage()
+                y = header(f"{week}  ·  continued")
+    if course.get("due_note"):
+        y -= 6
+        y = _wrap(c, course["due_note"], left, y, width, leading=12, font="Times-Italic", size=9.5)
+    if course.get("unit_note"):
+        y -= 6
+        y = _wrap(c, course["unit_note"], left, y, width, leading=12, font="Times-Italic", size=9.5)
+    y -= 8
+    y = _wrap(
+        c,
+        "Lecture notes are due 11:59pm ET on class night. The problem set is due when the next class night starts. "
+        "Late work stays late; work still unfinished at the following deadline is missed and still has to be done.",
+        left, y, width, leading=12, font="Times-Italic", size=9,
+    )
+    footer()
+    c.showPage()
+
+    # One notes page per lecture.
+    for item in lectures:
+        y = header(f"{week}  ·  lecture notes")
+        y = heading(y, (item.get("source") or {}).get("ref") or "Lecture")
+        _lines(c, y, left, right, count=40, gap=16)
+        footer()
+        c.showPage()
+
+    # One work page per problem set item (readings get a notes page).
+    for item in pset_items:
+        y = header(f"{week}  ·  {course.get('pset_title')}")
+        ref = (item.get("source") or {}).get("ref") or item.get("problem_id")
+        c.setFillColor(INK)
+        y = _wrap(c, ref, left, y, width, leading=15, font="Times-Bold", size=12)
+        c.setFillColor(black)
+        _lines(c, y - 4, left, right, count=40, gap=16)
+        footer()
+        c.showPage()
     c.save()
+
+
+def render_assignment_pdf(
+    course: dict[str, Any],
+    *,
+    week: str,
+    cache: Path,
+    dest: Path,
+) -> Path:
+    """Cover page, lecture notes pages, the official problem pages, then work pages."""
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory() as tmp:
+        own = Path(tmp) / "own.pdf"
+        _cover_and_work(course, week, own)
+        own_reader = PdfReader(str(own))
+        n_lectures = len([p for p in course.get("problems") or [] if p.get("part") == "lectures"])
+        writer = PdfWriter()
+        for page in own_reader.pages[: 1 + n_lectures]:
+            writer.add_page(page)
+        for ps in course.get("psets") or []:
+            if not ps.get("cache"):
+                continue
+            official = cache / ps["cache"]
+            if not official.exists():
+                raise FileNotFoundError(f"official problems PDF missing from cache: {official}")
+            reader = PdfReader(str(official))
+            for i in _problem_pages(official, ps.get("problem_pages")):
+                writer.add_page(reader.pages[i])
+        for page in own_reader.pages[1 + n_lectures:]:
+            writer.add_page(page)
+        with dest.open("wb") as fh:
+            writer.write(fh)
     return dest
 
 

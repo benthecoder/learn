@@ -321,6 +321,9 @@ def ingest_assignment(path: Path, source: str = "assignment") -> list[dict[str, 
     if not week or not issued_on:
         raise ValidationError("assignment.json needs week and issued_on")
     events: list[dict[str, Any]] = []
+    revision = int(data.get("revision") or 1)
+    # A reissued week keeps its slots and wins on a higher source_seq.
+    rev = f":r{revision}" if revision > 1 else ""
     for course in courses:
         if not isinstance(course, dict):
             raise ValidationError("assignment course must be an object")
@@ -336,14 +339,14 @@ def ingest_assignment(path: Path, source: str = "assignment") -> list[dict[str, 
             "course_id": course_id,
             "problem_ids": problem_ids,
             "visible_name": course.get("visible_name") or course.get("title") or assignment_id,
-            "source_seq": f"assignment:{week}:{course_id}",
+            "source_seq": f"assignment:{week}:{course_id}{rev}",
         }
         events.append(_event("assignment_issued", issued_on, source, body, sheet=course_id))
         events.append(_event(
             "sheet_issued",
             issued_on,
             source,
-            {"uploaded": True, "sheet": course_id, "source_seq": f"assignment:{week}:{course_id}"},
+            {"uploaded": True, "sheet": course_id, "source_seq": f"assignment:{week}:{course_id}{rev}"},
             sheet=course_id,
         ))
         for problem in problems:
@@ -356,9 +359,19 @@ def ingest_assignment(path: Path, source: str = "assignment") -> list[dict[str, 
                 "problem_id": problem.get("problem_id"),
                 "assignment_id": assignment_id,
                 "ref": (problem.get("source") or {}).get("ref"),
-                "source_seq": f"assignment:{week}:{item_id}",
+                "source_seq": f"assignment:{week}:{item_id}{rev}",
             }
+            if problem.get("part"):
+                pbody["part"] = problem["part"]
             events.append(_event("item_shown", issued_on, source, pbody, sheet=course_id, item_id=item_id))
+        for item_id in course.get("withdrawn_items") or []:
+            # Items from an earlier issue of this week that the reissue replaced.
+            wbody = {
+                "assignment_id": assignment_id,
+                "withdrawn": True,
+                "source_seq": f"assignment:{week}:{item_id}{rev}",
+            }
+            events.append(_event("item_shown", issued_on, source, wbody, sheet=course_id, item_id=item_id))
     return events
 
 

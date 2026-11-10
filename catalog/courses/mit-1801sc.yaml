@@ -12,13 +12,290 @@ blurb: Single-variable calculus, with full solutions.
 rm_folder: /✍️ Notebooks/School/18.01SC
 instructor: David Jerison
 units:
-- id: part-a
-  title: Differentiation
+- id: w1
+  week: 1
+  title: 'Unit 1A: Definition and Basic Rules'
   lectures:
-  - https://ocw.mit.edu/courses/18-01sc-single-variable-calculus-fall-2010/
+  - n: 1
+    title: '18.01 Lecture 1: Derivatives, slope, velocity, rate of change'
+    url: https://www.youtube.com/watch?v=7K1sB05pE0A
+  - n: 2
+    title: '18.01 Lecture 2: Limits, continuity; trigonometric limits'
+    url: https://www.youtube.com/watch?v=ryLdyDrBfvI
+  - n: 3
+    title: '18.01 Lecture 3: Derivatives of products, quotients, sine, and cosine'
+    url: https://www.youtube.com/watch?v=kCPVBl953eY
+  - n: 4
+    title: '18.01 Lecture 4: Chain rule; higher derivatives'
+    url: https://www.youtube.com/watch?v=4sTKcvYMNxk
   problem_sets:
-  - id: ex02
-    title: 'Session 2: The Derivative of |x|'
-    problems_url: https://ocw.mit.edu/courses/18-01sc-single-variable-calculus-fall-2010/resources/mit18_01scf10_ex02prb/
-    solutions_url: https://ocw.mit.edu/courses/18-01sc-single-variable-calculus-fall-2010/resources/mit18_01scf10_ex02sol/
-    pdf: https://ocw.mit.edu/courses/18-01sc-single-variable-calculus-fall-2010/8f1965641704eb5b4e78246c67564a60_MIT18_01SCF10_ex02prb.pdf
+  - id: ps1
+    title: Problem Set 1
+    problems_url: https://ocw.mit.edu/courses/18-01sc-single-variable-calculus-fall-2010/pages/1.-differentiation/part-a-definition-and-basic-rules/problem-set-1/
+    solutions_url: https://ocw.mit.edu/courses/18-01sc-single-variable-calculus-fall-2010/resources/mit18_01sc_pset1sol/
+    pdf: https://ocw.mit.edu/courses/18-01sc-single-variable-calculus-fall-2010/mit18_01sc_pset1prb_v2.pdf
+    cache: mit-1801sc-pset1.pdf
+    problems:
+    - id: 1a
+      ref: '1A Graphing: 1b, 2b, 3a, 3b, 3e, 6b, 7b'
+    - id: 1b
+      ref: '1B Velocity and rates of change: 1a, 1b, 1c'
+    - id: 1c
+      ref: '1C Slope and derivative: 1a, 3a, 3b, 3e, 4a, 4b, 5, 6, 2'
+    - id: 1d
+      ref: '1D Limits and continuity: 1a, 1c, 1d, 1f, 1g, 3a, 3c, 3d, 3e, 6a, 8a'
+    - id: 1e
+      ref: '1E Differentiation formulas: 1a, 1c, 2b, 3, 4b, 5a, 5c'
+    - id: 1j-1
+      ref: '1J Trigonometric functions: 1e, 2'
+    - id: 1f
+      ref: '1F Chain rule, implicit differentiation: 1a, 1b, 2, 6, 7b, 7c'
+    - id: 1j-2
+      ref: '1J Trigonometric functions, continued: 1a, 1k, 1m'
+    - id: 1g
+      ref: '1G Higher derivatives: 1b, 1c, 5a'
+    exercise_count: 51
+    note: The PDF is the Unit 1 exercise book (problems only). Do only the exercises listed on the problem
+      set page.
+  page: https://ocw.mit.edu/courses/18-01sc-single-variable-calculus-fall-2010/pages/1.-differentiation/part-a-definition-and-basic-rules/
+  page_title: 'Definition and Basic Rules: Sessions 1-12 (clips, recitations, worked examples)'
+- id: w2
+  week: 2
+  title: 'Unit 1B: Implicit Differentiation and Inverse Functions'
+  lectures:
+  - n: 5
+    title: 18.01 Lecture 5
+    url: https://www.youtube.com/watch?v=5q_3FDOkVRQ
+  - n: 6
+    title: 18.01 Lecture 6
+    url: https://www.youtube.com/watch?v=9v25gg2qJYE
+  - n: 7
+    title: 18.01 Lecture 7 (exam review)
+    url: https://www.youtube.com/watch?v=eHJuAByQf5A
+  problem_sets:
+  - id: ps2
+    title: Problem Set 2
+    problems_url: https://ocw.mit.edu/courses/18-01sc-single-variable-calculus-fall-2010/pages/1.-differentiation/part-b-implicit-differentiation-and-inverse-functions/problem-set-2/
+    solutions_url: https://ocw.mit.edu/courses/18-01sc-single-variable-calculus-fall-2010/pages/1.-differentiation/part-b-implicit-differentiation-and-inverse-functions/problem-set-2/
+  page: https://ocw.mit.edu/courses/18-01sc-single-variable-calculus-fall-2010/pages/1.-differentiation/part-b-implicit-differentiation-and-inverse-functions/
+  page_title: 'Implicit Differentiation and Inverse Functions: Sessions 13-20 (clips, recitations, worked
+    examples)'
+- id: w3
+  week: 3
+  title: 'Unit 2A: Approximation and Curve Sketching'
+  lectures:
+  - n: 9
+    title: 18.01 Lecture 9
+    url: https://www.youtube.com/watch?v=BSAA0akmPEU
+  - n: 10
+    title: 18.01 Lecture 10
+    url: https://www.youtube.com/watch?v=eRCN3daFCmU
+  problem_sets:
+  - id: ps3
+    title: Problem Set 3
+    problems_url: https://ocw.mit.edu/courses/18-01sc-single-variable-calculus-fall-2010/pages/unit-2-applications-of-differentiation/part-a-approximation-and-curve-sketching/problem-set-3/
+    solutions_url: https://ocw.mit.edu/courses/18-01sc-single-variable-calculus-fall-2010/pages/unit-2-applications-of-differentiation/part-a-approximation-and-curve-sketching/problem-set-3/
+  page: https://ocw.mit.edu/courses/18-01sc-single-variable-calculus-fall-2010/pages/unit-2-applications-of-differentiation/part-a-approximation-and-curve-sketching/
+  page_title: 'Approximation and Curve Sketching: Sessions 23-28 (clips, recitations, worked examples)'
+- id: w4
+  week: 4
+  title: 'Unit 2B: Optimization, Related Rates and Newton''s Method'
+  lectures:
+  - n: 11
+    title: 18.01 Lecture 11
+    url: https://www.youtube.com/watch?v=twzGBqPeW0M
+  - n: 12
+    title: 18.01 Lecture 12
+    url: https://www.youtube.com/watch?v=YN7k_bXXggY
+  - n: 13
+    title: 18.01 Lecture 13
+    url: https://www.youtube.com/watch?v=sRIDVAcoG5A
+  problem_sets:
+  - id: ps4
+    title: Problem Set 4
+    problems_url: https://ocw.mit.edu/courses/18-01sc-single-variable-calculus-fall-2010/pages/unit-2-applications-of-differentiation/part-b-optimization-related-rates-and-newtons-method/problem-set-4/
+    solutions_url: https://ocw.mit.edu/courses/18-01sc-single-variable-calculus-fall-2010/pages/unit-2-applications-of-differentiation/part-b-optimization-related-rates-and-newtons-method/problem-set-4/
+  page: https://ocw.mit.edu/courses/18-01sc-single-variable-calculus-fall-2010/pages/unit-2-applications-of-differentiation/part-b-optimization-related-rates-and-newtons-method/
+  page_title: 'Optimization, Related Rates and Newton''s Method: Sessions 29-33 (clips, recitations, worked
+    examples)'
+- id: w5
+  week: 5
+  title: 'Unit 2C: Mean Value Theorem, Antiderivatives and Differential Equations'
+  lectures:
+  - n: 14
+    title: 18.01 Lecture 14
+    url: https://www.youtube.com/watch?v=4Q37iOyBq44
+  - n: 15
+    title: 18.01 Lecture 15
+    url: https://www.youtube.com/watch?v=-MI0b4h3rS0
+  - n: 16
+    title: 18.01 Lecture 16
+    url: https://www.youtube.com/watch?v=60VGKnYBpbg
+  problem_sets:
+  - id: ps5
+    title: Problem Set 5
+    problems_url: https://ocw.mit.edu/courses/18-01sc-single-variable-calculus-fall-2010/pages/unit-2-applications-of-differentiation/part-c-mean-value-theorem-antiderivatives-and-differential-equations/problem-set-5/
+    solutions_url: https://ocw.mit.edu/courses/18-01sc-single-variable-calculus-fall-2010/pages/unit-2-applications-of-differentiation/part-c-mean-value-theorem-antiderivatives-and-differential-equations/problem-set-5/
+  page: https://ocw.mit.edu/courses/18-01sc-single-variable-calculus-fall-2010/pages/unit-2-applications-of-differentiation/part-c-mean-value-theorem-antiderivatives-and-differential-equations/
+  page_title: 'Mean Value Theorem, Antiderivatives and Differential Equations: Sessions 34-40 (clips,
+    recitations, worked examples)'
+- id: w6
+  week: 6
+  title: 'Unit 3A: Definition of the Definite Integral and First Fundamental Theorem'
+  lectures:
+  - n: 18
+    title: 18.01 Lecture 18
+    url: https://www.youtube.com/watch?v=hjZhPczMkL4
+  - n: 19
+    title: 18.01 Lecture 19
+    url: https://www.youtube.com/watch?v=1RLctDS2hUQ
+  problem_sets:
+  - id: ps6
+    title: Problem Set 6
+    problems_url: https://ocw.mit.edu/courses/18-01sc-single-variable-calculus-fall-2010/pages/unit-3-the-definite-integral-and-its-applications/part-a-definition-of-the-definite-integral-and-first-fundamental-theorem/problem-set-6/
+    solutions_url: https://ocw.mit.edu/courses/18-01sc-single-variable-calculus-fall-2010/pages/unit-3-the-definite-integral-and-its-applications/part-a-definition-of-the-definite-integral-and-first-fundamental-theorem/problem-set-6/
+  page: https://ocw.mit.edu/courses/18-01sc-single-variable-calculus-fall-2010/pages/unit-3-the-definite-integral-and-its-applications/part-a-definition-of-the-definite-integral-and-first-fundamental-theorem/
+  page_title: 'Definition of the Definite Integral and First Fundamental Theorem: Sessions 43-50 (clips,
+    recitations, worked examples)'
+- id: w7
+  week: 7
+  title: 'Unit 3B: Second Fundamental Theorem, Areas, Volumes'
+  lectures:
+  - n: 20
+    title: 18.01 Lecture 20
+    url: https://www.youtube.com/watch?v=Pd2xP5zDsRw
+  - n: 21
+    title: 18.01 Lecture 21
+    url: https://www.youtube.com/watch?v=_JXPe2J069c
+  - n: 22
+    title: 18.01 Lecture 22
+    url: https://www.youtube.com/watch?v=ShGBRUx2ub8
+  problem_sets:
+  - id: ps7
+    title: Problem Set 7
+    problems_url: https://ocw.mit.edu/courses/18-01sc-single-variable-calculus-fall-2010/pages/unit-3-the-definite-integral-and-its-applications/part-b-second-fundamental-theorem-areas-volumes/problem-set-7/
+    solutions_url: https://ocw.mit.edu/courses/18-01sc-single-variable-calculus-fall-2010/pages/unit-3-the-definite-integral-and-its-applications/part-b-second-fundamental-theorem-areas-volumes/problem-set-7/
+  page: https://ocw.mit.edu/courses/18-01sc-single-variable-calculus-fall-2010/pages/unit-3-the-definite-integral-and-its-applications/part-b-second-fundamental-theorem-areas-volumes/
+  page_title: 'Second Fundamental Theorem, Areas, Volumes: Sessions 51-59 (clips, recitations, worked
+    examples)'
+- id: w8
+  week: 8
+  title: 'Unit 3C: Average Value, Probability and Numerical Integration'
+  lectures:
+  - n: 23
+    title: 18.01 Lecture 23
+    url: https://www.youtube.com/watch?v=R9a_NHXrBcg
+  - n: 24
+    title: 18.01 Lecture 24
+    url: https://www.youtube.com/watch?v=jBkXbAgMj6s
+  - n: 25
+    title: 18.01 Lecture 25 (exam review)
+    url: https://www.youtube.com/watch?v=zUEuKrxgHws
+  problem_sets:
+  - id: ps8
+    title: Problem Set 8
+    problems_url: https://ocw.mit.edu/courses/18-01sc-single-variable-calculus-fall-2010/pages/unit-3-the-definite-integral-and-its-applications/part-c-average-value-probability-and-numerical-integration/problem-set-8/
+    solutions_url: https://ocw.mit.edu/courses/18-01sc-single-variable-calculus-fall-2010/pages/unit-3-the-definite-integral-and-its-applications/part-c-average-value-probability-and-numerical-integration/problem-set-8/
+  page: https://ocw.mit.edu/courses/18-01sc-single-variable-calculus-fall-2010/pages/unit-3-the-definite-integral-and-its-applications/part-c-average-value-probability-and-numerical-integration/
+  page_title: 'Average Value, Probability and Numerical Integration: Sessions 60-65 (clips, recitations,
+    worked examples)'
+- id: w9
+  week: 9
+  title: 'Unit 4A: Trigonometric Powers, Trigonometric Substitution and Completing the Square'
+  lectures:
+  - n: 27
+    title: 18.01 Lecture 27
+    url: https://www.youtube.com/watch?v=Bv9kVDcj7yo
+  - n: 28
+    title: 18.01 Lecture 28
+    url: https://www.youtube.com/watch?v=CXKoCMVqM9s
+  problem_sets:
+  - id: ps9
+    title: Problem Set 9
+    problems_url: https://ocw.mit.edu/courses/18-01sc-single-variable-calculus-fall-2010/pages/unit-4-techniques-of-integration/part-a-trigonometric-powers-trigonometric-substitution-and-completing-the-square/problem-set-9/
+    solutions_url: https://ocw.mit.edu/courses/18-01sc-single-variable-calculus-fall-2010/pages/unit-4-techniques-of-integration/part-a-trigonometric-powers-trigonometric-substitution-and-completing-the-square/problem-set-9/
+  page: https://ocw.mit.edu/courses/18-01sc-single-variable-calculus-fall-2010/pages/unit-4-techniques-of-integration/part-a-trigonometric-powers-trigonometric-substitution-and-completing-the-square/
+  page_title: 'Trigonometric Powers, Trigonometric Substitution and Completing the Square: Sessions 68-73
+    (clips, recitations, worked examples)'
+- id: w10
+  week: 10
+  title: 'Unit 4B: Partial Fractions, Integration by Parts, Arc Length, and Surface Area'
+  lectures:
+  - n: 29
+    title: 18.01 Lecture 29
+    url: https://www.youtube.com/watch?v=HgEqXhsIq_g
+  - n: 30
+    title: 18.01 Lecture 30
+    url: https://www.youtube.com/watch?v=aeXp1zC6Hls
+  problem_sets:
+  - id: ps10
+    title: Problem Set 10
+    problems_url: https://ocw.mit.edu/courses/18-01sc-single-variable-calculus-fall-2010/pages/unit-4-techniques-of-integration/part-b-partial-fractions-integration-by-parts-arc-length-and-surface-area/problem-set-10/
+    solutions_url: https://ocw.mit.edu/courses/18-01sc-single-variable-calculus-fall-2010/pages/unit-4-techniques-of-integration/part-b-partial-fractions-integration-by-parts-arc-length-and-surface-area/problem-set-10/
+  page: https://ocw.mit.edu/courses/18-01sc-single-variable-calculus-fall-2010/pages/unit-4-techniques-of-integration/part-b-partial-fractions-integration-by-parts-arc-length-and-surface-area/
+  page_title: 'Partial Fractions, Integration by Parts, Arc Length, and Surface Area: Sessions 74-79 (clips,
+    recitations, worked examples)'
+- id: w11
+  week: 11
+  title: 'Unit 4C: Parametric Equations and Polar Coordinates'
+  lectures:
+  - n: 31
+    title: 18.01 Lecture 31
+    url: https://www.youtube.com/watch?v=TpWQlKHPyJ4
+  - n: 32
+    title: 18.01 Lecture 32
+    url: https://www.youtube.com/watch?v=XRkgBWbWvg4
+  - n: 33
+    title: 18.01 Lecture 33 (exam review)
+    url: https://www.youtube.com/watch?v=BGE3wb7H2PA
+  problem_sets:
+  - id: ps11
+    title: Problem Set 11
+    problems_url: https://ocw.mit.edu/courses/18-01sc-single-variable-calculus-fall-2010/pages/unit-4-techniques-of-integration/part-c-parametric-equations-and-polar-coordinates/problem-set-11/
+    solutions_url: https://ocw.mit.edu/courses/18-01sc-single-variable-calculus-fall-2010/pages/unit-4-techniques-of-integration/part-c-parametric-equations-and-polar-coordinates/problem-set-11/
+  page: https://ocw.mit.edu/courses/18-01sc-single-variable-calculus-fall-2010/pages/unit-4-techniques-of-integration/part-c-parametric-equations-and-polar-coordinates/
+  page_title: 'Parametric Equations and Polar Coordinates: Sessions 80-84 (clips, recitations, worked
+    examples)'
+- id: w12
+  week: 12
+  title: 'Unit 5A: L''Hospital''s Rule and Improper Integrals'
+  lectures:
+  - n: 35
+    title: 18.01 Lecture 35
+    url: https://www.youtube.com/watch?v=PNTnmH6jsRI
+  - n: 36
+    title: 18.01 Lecture 36
+    url: https://www.youtube.com/watch?v=KhwQKE_tld0
+  problem_sets: []
+  note: No official problem set for this part. Work the session problems on the part page.
+  page: https://ocw.mit.edu/courses/18-01sc-single-variable-calculus-fall-2010/pages/unit-5-exploring-the-infinite/part-a-lhospitals-rule-and-improper-integrals/
+  page_title: 'L''Hospital''s Rule and Improper Integrals: Sessions 87-93 (clips, recitations, worked
+    examples)'
+- id: w13
+  week: 13
+  title: 'Unit 5B: Taylor Series'
+  lectures:
+  - n: 37
+    title: 18.01 Lecture 37
+    url: https://www.youtube.com/watch?v=MK_0QHbUnIA
+  - n: 38
+    title: 18.01 Lecture 38
+    url: https://www.youtube.com/watch?v=wOHrNt9ScYs
+  - n: 39
+    title: 18.01 Lecture 39 (exam review)
+    url: https://www.youtube.com/watch?v=--lPz7VFnKI
+  problem_sets: []
+  note: No official problem set for this part. Work the session problems on the part page.
+  page: https://ocw.mit.edu/courses/18-01sc-single-variable-calculus-fall-2010/pages/unit-5-exploring-the-infinite/part-b-taylor-series/
+  page_title: 'Taylor Series: Sessions 94-101 (clips, recitations, worked examples)'
+pace:
+  unit: week
+  lectures_per_week: 2-4
+  weeks: 13
+  model: 'One 18.01SC part per week: watch its lectures on class night, then the part''s problem set is
+    due at the start of the next class night.'
+  source: 18.01SC parts and problem sets on MIT OCW; full-length lectures from MIT 18.01 Fall 2007 on
+    YouTube, which the 18.01SC sessions excerpt.
+  mapping_note: Week 1 (Part 1A = Lectures 1-4) is verified against the session list. Later lecture ranges
+    follow lecture order; recheck when a week is issued. Unit 5 has no official problem set.
+lecture_playlist: https://www.youtube.com/playlist?list=PL590CCC2BC5AF3BC1

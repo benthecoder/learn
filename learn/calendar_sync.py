@@ -20,10 +20,26 @@ def session_id(date: dt.date, course_id: str | None) -> str:
     return f"learn-{date.isoformat()}-{slug}"
 
 
+def _short_pset(title: str) -> str:
+    for long, abbr in (("Homework ", "HW"), ("Problem Set ", "PS"), ("Assignment ", "A")):
+        if title.startswith(long) and title[len(long):].isdigit():
+            return abbr + title[len(long):]
+    if title.startswith("Readings"):
+        return "readings"
+    return title
+
+
 def _title_for(course: dict[str, Any] | None, fallback: str) -> str:
     if not course:
         return fallback
     short = course.get("short_title") or course.get("title") or fallback
+    if course.get("lectures_title"):
+        # e.g. "Stat 110 · Lectures 1-3, HW1 due Mon"
+        detail = course["lectures_title"]
+        if course.get("pset_title") and course.get("pset_due"):
+            due = dt.datetime.fromisoformat(course["pset_due"]).strftime("%a")
+            detail += f", {_short_pset(course['pset_title'])} due {due}"
+        return f"{short} · {detail}"
     problems = course.get("problems") or []
     refs = []
     for problem in problems:

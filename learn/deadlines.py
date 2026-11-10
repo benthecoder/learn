@@ -26,21 +26,38 @@ DUE_TIME = dt.time(23, 59)
 NEXT_NIGHT_START = dt.time(21, 0)
 
 
+PARTS = ("lectures", "pset")
+
+
 @dataclass(frozen=True)
 class Session:
+    """One deadline on a class night.
+
+    part "lectures": the week's lectures, due 11:59pm ET on the class night,
+    missed at the start of the next class night.
+    part "pset": the week's full problem set, due at the start of the next
+    class night, missed at the start of the class night after that.
+    """
+
     course_id: str
     date: dt.date
     week: str
     title: str
+    part: str = "lectures"
 
     @property
     def due_at(self) -> dt.datetime:
+        if self.part == "pset":
+            return dt.datetime.combine(
+                self.date + dt.timedelta(days=7), NEXT_NIGHT_START, tzinfo=ET
+            )
         return dt.datetime.combine(self.date, DUE_TIME, tzinfo=ET)
 
     @property
     def missed_at(self) -> dt.datetime:
+        days = 14 if self.part == "pset" else 7
         return dt.datetime.combine(
-            self.date + dt.timedelta(days=7), NEXT_NIGHT_START, tzinfo=ET
+            self.date + dt.timedelta(days=days), NEXT_NIGHT_START, tzinfo=ET
         )
 
 
@@ -57,9 +74,13 @@ def date_for_week_day(week: str, day: str) -> dt.date:
     return monday + dt.timedelta(days=WEEKDAYS.index(day))
 
 
-def session_work_title(course: dict[str, Any] | None) -> str:
+def session_work_title(course: dict[str, Any] | None, part: str | None = None) -> str:
     if not course:
         return ""
+    if part == "lectures" and course.get("lectures_title"):
+        return str(course["lectures_title"])
+    if part == "pset" and course.get("pset_title"):
+        return f"{course['pset_title']} due"
     refs: list[str] = []
     for problem in course.get("problems") or []:
         ref = (problem.get("source") or {}).get("ref") or problem.get("ref")
@@ -123,15 +144,23 @@ def list_sessions(store: Store) -> list[Session]:
             if day not in CLASS_NIGHTS or not course_id:
                 continue
             date = date_for_week_day(week, day)
-            sessions.append(
-                Session(
-                    course_id=course_id,
-                    date=date,
-                    week=week,
-                    title=session_work_title(by_id.get(course_id)),
+            course = by_id.get(course_id)
+            parts = sorted({
+                str(problem.get("part"))
+                for problem in (course or {}).get("problems") or []
+                if isinstance(problem, dict) and problem.get("part") in PARTS
+            }, key=PARTS.index)
+            if not parts:
+                # Assignments issued before Nov 9, 2026 had one deadline per night.
+                sessions.append(
+                    Session(course_id, date, week, session_work_title(course))
                 )
-            )
-    sessions.sort(key=lambda item: (item.date, item.course_id))
+                continue
+            for part in parts:
+                sessions.append(
+                    Session(course_id, date, week, session_work_title(course, part), part)
+                )
+    sessions.sort(key=lambda item: (item.date, item.course_id, PARTS.index(item.part)))
     return sessions
 
 
@@ -168,6 +197,8 @@ def _event_week(event: dict[str, Any]) -> str | None:
 def session_done_at(
     session: Session, events: list[dict[str, Any]]
 ) -> dt.datetime | None:
+    if session.part == "pset":
+        return _pset_done_at(session, events)
     times: list[dt.datetime] = []
     session_day = session.date.isoformat()
     for event in events:
@@ -195,6 +226,28 @@ def session_done_at(
 
 def is_superseded(session: Session, events: list[dict[str, Any]]) -> bool:
     return _current_mark(events, session, "superseded") == "superseded"
+
+
+def _pset_done_at(
+    session: Session, events: list[dict[str, Any]]
+) -> dt.datetime | None:
+    times: list[dt.datetime] = []
+    for event in events:
+        body = event.get("body") or {}
+        course_id = body.get("course_id") or event.get("sheet") or ""
+        if course_id != session.course_id:
+            continue
+        if event["type"] not in ("submission_received", "assessment"):
+            continue
+        week = _event_week(event)
+        if event["type"] == "submission_received" and week not in (session.week, None):
+            continue
+        if event["type"] == "assessment":
+            item = str(event.get("item_id") or body.get("item_id") or "")
+            if week != session.week or ":lec" in item:
+                continue
+        times.append(_event_time(event))
+    return min(times) if times else None
 
 
 def classify_session(
@@ -253,11 +306,15 @@ def course_accountability(
         if session_done_at(session, events) is None
         and not is_superseded(session, events)
     ]
-    unfinished.sort(key=lambda session: session.date)
+    unfinished.sort(key=lambda session: session.due_at)
     next_due = None
     if unfinished:
         nxt = unfinished[0]
-        next_due = {"date": nxt.date.isoformat(), "title": nxt.title}
+        next_due = {
+            "date": nxt.due_at.date().isoformat(),
+            "title": nxt.title,
+            "due_at": nxt.due_at.isoformat(),
+        }
     return {
         "on_time": on_time,
         "late": late,
@@ -275,8 +332,8 @@ def overall_streak(
     concluded = []
     for session in sessions:
         status = classify_session(session, events, now)
-        if status != "upcoming":
-            concluded.append((session.date, status))
+        if status not in ("upcoming", "superseded"):
+            concluded.append((session.due_at, status))
     concluded.sort(reverse=True)
     streak = 0
     for _date, status in concluded:
@@ -287,17 +344,24 @@ def overall_streak(
 
 
 def _deadline_slot(session: Session, status: str) -> str:
+    # Lecture deadlines keep the original slot so earlier marks still apply.
+    item = status if session.part == "lectures" else f"{session.part}:{status}"
     return slot_id(
         event_type="session_deadline",
         date=session.date.isoformat(),
         sheet=session.course_id,
-        item_id=status,
+        item_id=item,
         source="mark-late",
     )
 
 
-def _source_seq(session: Session, status: str, seq: int) -> str:
+def _seq_base(session: Session, status: str) -> str:
     base = f"deadline:{status}:{session.course_id}:{session.date.isoformat()}"
+    return base if session.part == "lectures" else f"{base}:{session.part}"
+
+
+def _source_seq(session: Session, status: str, seq: int) -> str:
+    base = _seq_base(session, status)
     if seq <= 1:
         return base
     return f"{base}:{seq}"
@@ -305,7 +369,7 @@ def _source_seq(session: Session, status: str, seq: int) -> str:
 
 def _seq_of(event: dict[str, Any], session: Session, status: str) -> int:
     raw = str((event.get("body") or {}).get("source_seq") or "")
-    base = f"deadline:{status}:{session.course_id}:{session.date.isoformat()}"
+    base = _seq_base(session, status)
     if raw == base:
         return 1
     prefix = base + ":"
@@ -361,6 +425,7 @@ def _deadline_event(
         "week": session.week,
         "status": status,
         "due_at": session.due_at.isoformat(),
+        **({"part": session.part} if session.part != "lectures" else {}),
         "title": session.title,
         "source_seq": _source_seq(session, status, _next_seq(events or [], session, status)),
     }
@@ -379,7 +444,10 @@ def _deadline_event(
 
 
 def _retract_event(
-    session: Session, status: str, events: list[dict[str, Any]]
+    session: Session,
+    status: str,
+    events: list[dict[str, Any]],
+    reason: str = "recorded before due time",
 ) -> dict[str, Any]:
     prior = _latest_deadline(events, session, status)
     body = {
@@ -387,10 +455,11 @@ def _retract_event(
         "week": session.week,
         "status": "retracted",
         "due_at": session.due_at.isoformat(),
+        **({"part": session.part} if session.part != "lectures" else {}),
         "title": session.title,
         "source_seq": _source_seq(session, status, _next_seq(events, session, status)),
         "supersedes": (prior or {}).get("event_id") or "",
-        "reason": "recorded before due time",
+        "reason": reason,
     }
     sid = _deadline_slot(session, status)
     return {
@@ -418,7 +487,7 @@ def mark_late(store: Store, now: dt.datetime | None = None) -> dict[str, int]:
         if status == "superseded":
             for kind in ("late", "missed"):
                 if _current_mark(pending, session, kind):
-                    event = _retract_event(session, kind, pending)
+                    event = _retract_event(session, kind, pending, "session superseded")
                     fresh.append(event)
                     pending.append(event)
             continue
@@ -464,6 +533,7 @@ def supersede_session(
     date: dt.date,
     reason: str,
     replaced_by: str = "",
+    part: str = "lectures",
 ) -> dict[str, Any] | None:
     """Append-only: record that one class-night session was replaced by later work."""
     store.ensure()
@@ -474,6 +544,7 @@ def supersede_session(
         date=date,
         week=f"{iso[0]}-W{iso[1]:02d}",
         title="",
+        part=part,
     )
     if is_superseded(session, events):
         return None
