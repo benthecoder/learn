@@ -20,6 +20,14 @@ def session_id(date: dt.date, course_id: str | None) -> str:
     return f"learn-{date.isoformat()}-{slug}"
 
 
+def _fmt_due(raw: str | None) -> str:
+    if not raw:
+        return ""
+    when = dt.datetime.fromisoformat(raw)
+    hour = when.strftime("%I:%M%p").lstrip("0").lower()
+    return f"{when.strftime('%a %b')} {when.day}, {hour} ET"
+
+
 def _short_pset(title: str) -> str:
     for long, abbr in (("Homework ", "HW"), ("Problem Set ", "PS"), ("Assignment ", "A")):
         if title.startswith(long) and title[len(long):].isdigit():
@@ -113,7 +121,21 @@ def plan_sessions(
             source_url = meta.get("url")
         rm_folder = (course or {}).get("rm_folder") or (meta or {}).get("rm_folder") or "/✍️ Notebooks/School"
         sid = session_id(date, course_id)
+        lines = []
+        if course and course.get("lectures_title"):
+            lines.append(f"Class night: {course['lectures_title']}, notes due {_fmt_due(course.get('lectures_due'))}")
+            for problem in course.get("problems") or []:
+                if problem.get("part") == "lectures":
+                    src = problem.get("source") or {}
+                    lines.append(f"  {src.get('ref')}: {src.get('url') or src.get('video') or ''}")
+            if course.get("pset_title"):
+                lines.append(f"{course['pset_title']} due {_fmt_due(course.get('pset_due'))}")
+                for ps in course.get("psets") or []:
+                    lines.append(f"  {ps.get('problems_url')}")
+                    if ps.get("starter_url"):
+                        lines.append(f"  starter code: {ps['starter_url']}")
         description = (
+            "".join(line + "\n" for line in lines) +
             f"Source: {source_url or '(no public URL)'}\n"
             f"The sheet is on the reMarkable under Notebooks/School"
             f"{(' / ' + (meta or {}).get('short_title')) if meta and meta.get('short_title') else ''}.\n"

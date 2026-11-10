@@ -87,7 +87,11 @@ Be strict.
 
 ## Deadlines
 
-Each class night's sheet is due at 11:59pm ET that same night. If the work is not done by then, it is late. If it is still not done by 9:00pm ET at the start of the next class night for that course, it is missed. Missed work stays missed, and it still has to be done.
+Each class week works like the real course. On class night Benedict watches that week's lectures; the lecture notes are due 11:59pm ET that night. The week's full official problem set (every homework problem, never a cut) is due at 9:00pm ET when the next class night for that course starts. Pacing lives in each `catalog/courses/<id>.yaml` (`pace` plus one `units` entry per course week), counted from `start_week` in `catalog/enrollment.json`.
+
+Late and missed work the same way for both parts: past the due time it is late; still not done at the next deadline after that (the next class night for lectures, the class night after for the problem set) it is missed. Missed work stays missed, and it still has to be done.
+
+When a plan changes after a session was issued, do not rewrite history. Append a `superseded` deadline event (`learn.deadlines.supersede_session`) and reissue the week with a higher `revision` in `assignment.json`; items the reissue dropped go in `withdrawn_items`.
 
 The nightly check should run:
 
@@ -95,5 +99,4 @@ The nightly check should run:
 python3 -m learn mark-late
 ```
 
-That command is safe to run more than once. It will not mark a session late before 11:59pm ET on that class night, and if a late mark was recorded too early it appends a retraction. A later run after the due time records the late mark for real.
-
+That command is safe to run more than once. It will not mark a session late before its due time, it skips superseded sessions, and if a late mark was recorded too early it appends a retraction. A later run after the due time records the late mark for real.

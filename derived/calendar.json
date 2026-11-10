@@ -12,11 +12,11 @@
       "timezone": "America/New_York",
       "start_rfc3339": "2026-11-09T21:00:00-05:00",
       "end_rfc3339": "2026-11-09T22:00:00-05:00",
-      "title": "Stat 110 \u00b7 HW1 problems 1-2",
+      "title": "Stat 110 \u00b7 Lectures 1-3, HW1 due Mon",
       "course_id": "stat110",
       "source_url": "https://stat110.hsites.harvard.edu/strategic-practice-problems",
       "rm_folder": "/\u270d\ufe0f Notebooks/School/Stat 110",
-      "description": "Source: https://stat110.hsites.harvard.edu/strategic-practice-problems\nThe sheet is on the reMarkable under Notebooks/School / Stat 110.\nFolder: /\u270d\ufe0f Notebooks/School/Stat 110\nlearn-session-id: learn-2026-11-09-stat110\n"
+      "description": "Class night: Lectures 1-3, notes due Mon Nov 16, 9:00pm ET\n  Lecture 1: Probability and Counting: https://www.youtube.com/watch?v=KbB0FjPg0mw\n  Lecture 2: Story Proofs, Axioms of Probability: https://www.youtube.com/watch?v=FJd_1H3rZGg\n  Lecture 3: Birthday Problem, Properties of Probability: https://www.youtube.com/watch?v=LZ5Wergp_PA\nHomework 1 due Mon Nov 16, 9:00pm ET\n  https://stat110.hsites.harvard.edu/strategic-practice-problems\nSource: https://stat110.hsites.harvard.edu/strategic-practice-problems\nThe sheet is on the reMarkable under Notebooks/School / Stat 110.\nFolder: /\u270d\ufe0f Notebooks/School/Stat 110\nlearn-session-id: learn-2026-11-09-stat110\n"
     },
     {
       "id": "learn-2026-11-10-mit-1801sc",
@@ -27,11 +27,11 @@
       "timezone": "America/New_York",
       "start_rfc3339": "2026-11-10T21:00:00-05:00",
       "end_rfc3339": "2026-11-10T22:00:00-05:00",
-      "title": "18.01SC \u00b7 Session 2, The Derivative of |x|",
+      "title": "18.01SC \u00b7 Lectures 1-4, PS1 due Tue",
       "course_id": "mit-1801sc",
-      "source_url": "https://ocw.mit.edu/courses/18-01sc-single-variable-calculus-fall-2010/resources/mit18_01scf10_ex02prb/",
+      "source_url": "https://ocw.mit.edu/courses/18-01sc-single-variable-calculus-fall-2010/pages/1.-differentiation/part-a-definition-and-basic-rules/problem-set-1/",
       "rm_folder": "/\u270d\ufe0f Notebooks/School/18.01SC",
-      "description": "Source: https://ocw.mit.edu/courses/18-01sc-single-variable-calculus-fall-2010/resources/mit18_01scf10_ex02prb/\nThe sheet is on the reMarkable under Notebooks/School / 18.01SC.\nFolder: /\u270d\ufe0f Notebooks/School/18.01SC\nlearn-session-id: learn-2026-11-10-mit-1801sc\n"
+      "description": "Class night: Lectures 1-4, notes due Tue Nov 10, 11:59pm ET\n  18.01 Lecture 1: Derivatives, slope, velocity, rate of change: https://www.youtube.com/watch?v=7K1sB05pE0A\n  18.01 Lecture 2: Limits, continuity; trigonometric limits: https://www.youtube.com/watch?v=ryLdyDrBfvI\n  18.01 Lecture 3: Derivatives of products, quotients, sine, and cosine: https://www.youtube.com/watch?v=kCPVBl953eY\n  18.01 Lecture 4: Chain rule; higher derivatives: https://www.youtube.com/watch?v=4sTKcvYMNxk\nProblem Set 1 due Tue Nov 17, 9:00pm ET\n  https://ocw.mit.edu/courses/18-01sc-single-variable-calculus-fall-2010/pages/1.-differentiation/part-a-definition-and-basic-rules/problem-set-1/\nSource: https://ocw.mit.edu/courses/18-01sc-single-variable-calculus-fall-2010/pages/1.-differentiation/part-a-definition-and-basic-rules/problem-set-1/\nThe sheet is on the reMarkable under Notebooks/School / 18.01SC.\nFolder: /\u270d\ufe0f Notebooks/School/18.01SC\nlearn-session-id: learn-2026-11-10-mit-1801sc\n"
     },
     {
       "id": "learn-2026-11-11-stanford-cs234",
@@ -42,11 +42,11 @@
       "timezone": "America/New_York",
       "start_rfc3339": "2026-11-11T21:00:00-05:00",
       "end_rfc3339": "2026-11-11T22:00:00-05:00",
-      "title": "CS234 \u00b7 Lecture 1 plus Assignment 1",
+      "title": "CS234 \u00b7 Lectures 1-2, A1 due Wed",
       "course_id": "stanford-cs234",
-      "source_url": "https://web.stanford.edu/class/cs234/slides/lecture1post.pdf",
+      "source_url": "https://web.stanford.edu/class/cs234/assignments/a1/CS234_A1_Questions.pdf",
       "rm_folder": "/\u270d\ufe0f Notebooks/School/CS234",
-      "description": "Source: https://web.stanford.edu/class/cs234/slides/lecture1post.pdf\nThe sheet is on the reMarkable under Notebooks/School / CS234.\nFolder: /\u270d\ufe0f Notebooks/School/CS234\nlearn-session-id: learn-2026-11-11-stanford-cs234\n"
+      "description": "Class night: Lectures 1-2, notes due Wed Nov 11, 11:59pm ET\n  Lecture 1: Introduction to RL: https://www.youtube.com/watch?v=WsvFL-LjA6U\n  Lecture 2: Tabular MDP Planning: https://www.youtube.com/watch?v=gHdsUUGcBC0\nAssignment 1 due Wed Nov 18, 9:00pm ET\n  https://web.stanford.edu/class/cs234/assignments/a1/CS234_A1_Questions.pdf\n  starter code: https://web.stanford.edu/class/cs234/assignments/a1/code.zip\nSource: https://web.stanford.edu/class/cs234/assignments/a1/CS234_A1_Questions.pdf\nThe sheet is on the reMarkable under Notebooks/School / CS234.\nFolder: /\u270d\ufe0f Notebooks/School/CS234\nlearn-session-id: learn-2026-11-11-stanford-cs234\n"
     },
     {
       "id": "learn-2026-11-12-yale-rlst145",
@@ -57,11 +57,11 @@
       "timezone": "America/New_York",
       "start_rfc3339": "2026-11-12T21:00:00-05:00",
       "end_rfc3339": "2026-11-12T22:00:00-05:00",
-      "title": "RLST 145 \u00b7 Lecture 1",
+      "title": "RLST 145 \u00b7 Lectures 1-2, readings due Thu",
       "course_id": "yale-rlst145",
-      "source_url": "https://oyc.yale.edu/religious-studies/rlst-145/lecture-1",
+      "source_url": "https://oyc.yale.edu/religious-studies/rlst-145/lecture-2",
       "rm_folder": "/\u270d\ufe0f Notebooks/School/RLST 145",
-      "description": "Source: https://oyc.yale.edu/religious-studies/rlst-145/lecture-1\nThe sheet is on the reMarkable under Notebooks/School / RLST 145.\nFolder: /\u270d\ufe0f Notebooks/School/RLST 145\nlearn-session-id: learn-2026-11-12-yale-rlst145\n"
+      "description": "Class night: Lectures 1-2, notes due Thu Nov 12, 11:59pm ET\n  Lecture 1: The Parts of the Whole: https://oyc.yale.edu/religious-studies/rlst-145/lecture-1\n  Lecture 2: The Hebrew Bible in Its Ancient Near Eastern Setting: Biblical Religion in Context: https://oyc.yale.edu/religious-studies/rlst-145/lecture-2\nReadings for Lectures 1-2 due Thu Nov 19, 9:00pm ET\n  https://oyc.yale.edu/religious-studies/rlst-145/lecture-2\nSource: https://oyc.yale.edu/religious-studies/rlst-145/lecture-2\nThe sheet is on the reMarkable under Notebooks/School / RLST 145.\nFolder: /\u270d\ufe0f Notebooks/School/RLST 145\nlearn-session-id: learn-2026-11-12-yale-rlst145\n"
     },
     {
       "id": "learn-2026-11-13-mit-6006",
@@ -72,41 +72,11 @@
       "timezone": "America/New_York",
       "start_rfc3339": "2026-11-13T21:00:00-05:00",
       "end_rfc3339": "2026-11-13T22:00:00-05:00",
-      "title": "6.006 \u00b7 Problem Set 1, Problem 1-1(a)",
+      "title": "6.006 \u00b7 Lectures 1-2, PS1 due Fri",
       "course_id": "mit-6006",
-      "source_url": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/pages/assignments/",
+      "source_url": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/resources/mit6_006s20_ps1-questions/",
       "rm_folder": "/\u270d\ufe0f Notebooks/School/6.006",
-      "description": "Source: https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/pages/assignments/\nThe sheet is on the reMarkable under Notebooks/School / 6.006.\nFolder: /\u270d\ufe0f Notebooks/School/6.006\nlearn-session-id: learn-2026-11-13-mit-6006\n"
-    },
-    {
-      "id": "learn-2026-11-14-letters",
-      "date": "2026-11-14",
-      "weekday": "Saturday",
-      "start": "21:00",
-      "end": "22:00",
-      "timezone": "America/New_York",
-      "start_rfc3339": "2026-11-14T21:00:00-05:00",
-      "end_rfc3339": "2026-11-14T22:00:00-05:00",
-      "title": "Augustine, Lewis, and the ESV",
-      "course_id": "letters",
-      "source_url": "https://www.esv.org/",
-      "rm_folder": "/\u270d\ufe0f Notebooks/School/Letters",
-      "description": "Source: https://www.esv.org/\nThe sheet is on the reMarkable under Notebooks/School / Augustine, Lewis, and the ESV.\nFolder: /\u270d\ufe0f Notebooks/School/Letters\nlearn-session-id: learn-2026-11-14-letters\n"
-    },
-    {
-      "id": "learn-2026-11-15-sheets",
-      "date": "2026-11-15",
-      "weekday": "Sunday",
-      "start": "21:00",
-      "end": "22:00",
-      "timezone": "America/New_York",
-      "start_rfc3339": "2026-11-15T21:00:00-05:00",
-      "end_rfc3339": "2026-11-15T22:00:00-05:00",
-      "title": "Upload this week's sheets to the tablet",
-      "course_id": null,
-      "source_url": null,
-      "rm_folder": "/\u270d\ufe0f Notebooks/School",
-      "description": "Source: (no public URL)\nThe sheet is on the reMarkable under Notebooks/School.\nFolder: /\u270d\ufe0f Notebooks/School\nlearn-session-id: learn-2026-11-15-sheets\n"
+      "description": "Class night: Lectures 1-2, notes due Fri Nov 13, 11:59pm ET\n  Lecture 1: Algorithms and Computation: https://www.youtube.com/watch?v=ZA-tUyM_y7s\n  Lecture 2: Data Structures and Dynamic Arrays: https://www.youtube.com/watch?v=CHhwJjR0mZA\nProblem Set 1 due Fri Nov 20, 9:00pm ET\n  https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/resources/mit6_006s20_ps1-questions/\nSource: https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/resources/mit6_006s20_ps1-questions/\nThe sheet is on the reMarkable under Notebooks/School / 6.006.\nFolder: /\u270d\ufe0f Notebooks/School/6.006\nlearn-session-id: learn-2026-11-13-mit-6006\n"
     }
   ]
 }
