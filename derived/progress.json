@@ -717,7 +717,7 @@
       "institution": "Harvard",
       "kind": "problem-set",
       "lane": "now",
-      "late": 0,
+      "late": 1,
       "level": 0,
       "missed": 0,
       "next_due": {
@@ -1376,7 +1376,7 @@
   "totals": {
     "courses": 5,
     "hours": 0,
-    "late": 0,
+    "late": 1,
     "missed": 0,
     "sessions": 0,
     "streak": 0
