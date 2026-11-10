@@ -193,12 +193,18 @@ def session_done_at(
     return min(times)
 
 
+def is_superseded(session: Session, events: list[dict[str, Any]]) -> bool:
+    return _current_mark(events, session, "superseded") == "superseded"
+
+
 def classify_session(
     session: Session,
     events: list[dict[str, Any]],
     now: dt.datetime | None = None,
 ) -> str:
     clock = _as_et(now)
+    if is_superseded(session, events):
+        return "superseded"
     done = session_done_at(session, events)
     if done is not None and done <= session.due_at:
         return "on_time"
@@ -233,7 +239,7 @@ def course_accountability(
     concluded = [
         (session, status)
         for session, status in classified
-        if status != "upcoming"
+        if status not in ("upcoming", "superseded")
     ]
     concluded.sort(key=lambda item: item[0].date, reverse=True)
     streak = 0
@@ -242,7 +248,10 @@ def course_accountability(
             break
         streak += 1
     unfinished = [
-        session for session in mine if session_done_at(session, events) is None
+        session
+        for session in mine
+        if session_done_at(session, events) is None
+        and not is_superseded(session, events)
     ]
     unfinished.sort(key=lambda session: session.date)
     next_due = None
@@ -406,6 +415,13 @@ def mark_late(store: Store, now: dt.datetime | None = None) -> dict[str, int]:
     pending = list(events)
     for session in sessions:
         status = classify_session(session, events, clock)
+        if status == "superseded":
+            for kind in ("late", "missed"):
+                if _current_mark(pending, session, kind):
+                    event = _retract_event(session, kind, pending)
+                    fresh.append(event)
+                    pending.append(event)
+            continue
         # A session is late only after 11:59pm ET on its class night.
         if status in ("upcoming", "on_time"):
             for kind in ("late", "missed"):
@@ -440,3 +456,31 @@ def mark_late(store: Store, now: dt.datetime | None = None) -> dict[str, int]:
         else {"written": 0, "skipped": 0, "total": len(events)}
     )
     return {**stats, "considered": len(sessions)}
+
+
+def supersede_session(
+    store: Store,
+    course_id: str,
+    date: dt.date,
+    reason: str,
+    replaced_by: str = "",
+) -> dict[str, Any] | None:
+    """Append-only: record that one class-night session was replaced by later work."""
+    store.ensure()
+    events = store.load_events() if store.events_path.exists() else []
+    iso = date.isocalendar()
+    session = Session(
+        course_id=course_id,
+        date=date,
+        week=f"{iso[0]}-W{iso[1]:02d}",
+        title="",
+    )
+    if is_superseded(session, events):
+        return None
+    event = _deadline_event(session, "superseded", events)
+    event["body"]["reason"] = reason
+    event["body"]["replaced_by"] = replaced_by
+    event["source"] = "correction"
+    event["event_id"] = event_id(slot=event["slot_id"], body=event["body"])
+    store.append_events([event])
+    return event

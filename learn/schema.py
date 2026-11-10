@@ -60,7 +60,7 @@ def validate_event(event: dict[str, Any]) -> dict[str, Any]:
             raise ValidationError(f"invalid activity status: {status!r}")
     if event["type"] == "session_deadline":
         status = body.get("status")
-        if status not in ("late", "missed", "retracted"):
+        if status not in ("late", "missed", "retracted", "superseded"):
             raise ValidationError(f"invalid deadline status: {status!r}")
     if event["type"] == "assessment":
         if "correct" not in body or not isinstance(body["correct"], bool):
