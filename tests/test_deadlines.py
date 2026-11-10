@@ -113,7 +113,6 @@ class DeadlinesTest(unittest.TestCase):
         self.assertGreaterEqual(first["written"], 1)
         second = mark_late(self.store, now=now)
         self.assertEqual(second["written"], 0)
-        self.assertGreaterEqual(second["skipped"], first["written"])
         kinds = [row["type"] for row in self.store.load_events()]
         self.assertEqual(kinds.count("session_deadline"), first["written"])
         validate_event(self.store.load_events()[0])
@@ -130,6 +129,52 @@ class DeadlinesTest(unittest.TestCase):
         second = mark_late(self.store, now=now)
         self.assertEqual(second["written"], 0)
         self.assertGreater(first["written"], 0)
+
+    def test_mark_late_noop_before_due(self) -> None:
+        at_due = dt.datetime(2026, 11, 9, 23, 59, tzinfo=ET)
+        first = mark_late(self.store, now=at_due)
+        self.assertEqual(first["written"], 0)
+        kinds = [row["type"] for row in self.store.load_events()]
+        self.assertEqual(kinds.count("session_deadline"), 0)
+        during_class = dt.datetime(2026, 11, 9, 22, 17, tzinfo=ET)
+        second = mark_late(self.store, now=during_class)
+        self.assertEqual(second["written"], 0)
+
+    def test_mark_late_retracts_premature_late_then_records_after_due(self) -> None:
+        premature = dt.datetime(2026, 11, 10, 8, 0, tzinfo=ET)
+        seeded = mark_late(self.store, now=premature)
+        self.assertGreaterEqual(seeded["written"], 1)
+        session = Session("stat110", dt.date(2026, 11, 9), FIXTURE_WEEK, "HW1 problems 1–2")
+        during_class = dt.datetime(2026, 11, 9, 22, 17, tzinfo=ET)
+        retracted = mark_late(self.store, now=during_class)
+        self.assertGreaterEqual(retracted["written"], 1)
+        stat110 = [
+            event
+            for event in self.store.load_events()
+            if event["type"] == "session_deadline"
+            and event["sheet"] == "stat110"
+            and event["item_id"] == "late"
+        ]
+        self.assertEqual(stat110[-1]["body"]["status"], "retracted")
+        self.assertEqual(classify_session(session, [], during_class), "upcoming")
+        payload = build_export([], store=self.store, week=FIXTURE_WEEK, now=during_class)
+        stat = next(row for row in payload["curriculum"] if row["id"] == "stat110")
+        self.assertEqual(stat["late"], 0)
+
+        after_due = dt.datetime(2026, 11, 10, 0, 0, tzinfo=ET)
+        late = mark_late(self.store, now=after_due)
+        self.assertGreaterEqual(late["written"], 1)
+        stat110 = [
+            event
+            for event in self.store.load_events()
+            if event["type"] == "session_deadline"
+            and event["sheet"] == "stat110"
+            and event["item_id"] == "late"
+        ]
+        self.assertEqual(stat110[-1]["body"]["status"], "late")
+        self.assertNotEqual(stat110[-1]["event_id"], stat110[0]["event_id"])
+        again = mark_late(self.store, now=after_due)
+        self.assertEqual(again["written"], 0)
 
     def test_invalid_deadline_status_rejected(self) -> None:
         event = {

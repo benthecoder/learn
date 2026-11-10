@@ -95,5 +95,5 @@ The nightly check should run:
 python3 -m learn mark-late
 ```
 
-That command is safe to run more than once.
+That command is safe to run more than once. It will not mark a session late before 11:59pm ET on that class night, and if a late mark was recorded too early it appends a retraction. A later run after the due time records the late mark for real.
 

@@ -8,6 +8,7 @@ from typing import Any
 from learn import SCHEMA_VERSION
 from learn.catalog import load_courses, load_enrollment, resolve_schedule
 from learn.ids import event_id, slot_id
+from learn.schema import order_key
 from learn.store import Store
 from learn.timeutil import ET, parse_date
 
@@ -276,22 +277,113 @@ def overall_streak(
     return streak
 
 
-def _deadline_event(session: Session, status: str) -> dict[str, Any]:
-    body = {
-        "course_id": session.course_id,
-        "week": session.week,
-        "status": status,
-        "due_at": session.due_at.isoformat(),
-        "title": session.title,
-        "source_seq": f"deadline:{status}:{session.course_id}:{session.date.isoformat()}",
-    }
-    sid = slot_id(
+def _deadline_slot(session: Session, status: str) -> str:
+    return slot_id(
         event_type="session_deadline",
         date=session.date.isoformat(),
         sheet=session.course_id,
         item_id=status,
         source="mark-late",
     )
+
+
+def _source_seq(session: Session, status: str, seq: int) -> str:
+    base = f"deadline:{status}:{session.course_id}:{session.date.isoformat()}"
+    if seq <= 1:
+        return base
+    return f"{base}:{seq}"
+
+
+def _seq_of(event: dict[str, Any], session: Session, status: str) -> int:
+    raw = str((event.get("body") or {}).get("source_seq") or "")
+    base = f"deadline:{status}:{session.course_id}:{session.date.isoformat()}"
+    if raw == base:
+        return 1
+    prefix = base + ":"
+    if raw.startswith(prefix) and raw[len(prefix) :].isdigit():
+        return int(raw[len(prefix) :])
+    return 1
+
+
+def _events_for_slot(
+    events: list[dict[str, Any]], session: Session, status: str
+) -> list[dict[str, Any]]:
+    sid = _deadline_slot(session, status)
+    return [
+        event
+        for event in events
+        if event.get("type") == "session_deadline" and event.get("slot_id") == sid
+    ]
+
+
+def _latest_deadline(
+    events: list[dict[str, Any]], session: Session, status: str
+) -> dict[str, Any] | None:
+    found = _events_for_slot(events, session, status)
+    if not found:
+        return None
+    return max(found, key=order_key)
+
+
+def _current_mark(
+    events: list[dict[str, Any]], session: Session, status: str
+) -> str | None:
+    latest = _latest_deadline(events, session, status)
+    if not latest:
+        return None
+    standing = (latest.get("body") or {}).get("status")
+    if standing == "retracted":
+        return None
+    return standing if isinstance(standing, str) else None
+
+
+def _next_seq(events: list[dict[str, Any]], session: Session, status: str) -> int:
+    found = _events_for_slot(events, session, status)
+    if not found:
+        return 1
+    return max(_seq_of(event, session, status) for event in found) + 1
+
+
+def _deadline_event(
+    session: Session, status: str, events: list[dict[str, Any]] | None = None
+) -> dict[str, Any]:
+    body = {
+        "course_id": session.course_id,
+        "week": session.week,
+        "status": status,
+        "due_at": session.due_at.isoformat(),
+        "title": session.title,
+        "source_seq": _source_seq(session, status, _next_seq(events or [], session, status)),
+    }
+    sid = _deadline_slot(session, status)
+    return {
+        "schema_version": SCHEMA_VERSION,
+        "event_id": event_id(slot=sid, body=body),
+        "slot_id": sid,
+        "type": "session_deadline",
+        "date": session.date.isoformat(),
+        "sheet": session.course_id,
+        "item_id": status,
+        "source": "mark-late",
+        "body": body,
+    }
+
+
+def _retract_event(
+    session: Session, status: str, events: list[dict[str, Any]]
+) -> dict[str, Any]:
+    prior = _latest_deadline(events, session, status)
+    body = {
+        "course_id": session.course_id,
+        "week": session.week,
+        "status": "retracted",
+        "due_at": session.due_at.isoformat(),
+        "title": session.title,
+        "source_seq": _source_seq(session, status, _next_seq(events, session, status)),
+        "supersedes": (prior or {}).get("event_id") or "",
+        "reason": "recorded before due time",
+    }
+    sid = _deadline_slot(session, status)
     return {
         "schema_version": SCHEMA_VERSION,
         "event_id": event_id(slot=sid, body=body),
@@ -307,16 +399,41 @@ def _deadline_event(session: Session, status: str) -> dict[str, Any]:
 
 def mark_late(store: Store, now: dt.datetime | None = None) -> dict[str, int]:
     store.ensure()
+    clock = _as_et(now)
     events = store.load_events() if store.events_path.exists() else []
     sessions = list_sessions(store)
     fresh: list[dict[str, Any]] = []
+    pending = list(events)
     for session in sessions:
-        status = classify_session(session, events, now)
+        status = classify_session(session, events, clock)
+        # A session is late only after 11:59pm ET on its class night.
+        if status in ("upcoming", "on_time"):
+            for kind in ("late", "missed"):
+                if _current_mark(pending, session, kind):
+                    event = _retract_event(session, kind, pending)
+                    fresh.append(event)
+                    pending.append(event)
+            continue
         if status == "late":
-            fresh.append(_deadline_event(session, "late"))
+            if clock <= session.due_at:
+                continue
+            if not _current_mark(pending, session, "late"):
+                event = _deadline_event(session, "late", pending)
+                fresh.append(event)
+                pending.append(event)
+            if _current_mark(pending, session, "missed"):
+                event = _retract_event(session, "missed", pending)
+                fresh.append(event)
+                pending.append(event)
         elif status == "missed":
-            fresh.append(_deadline_event(session, "late"))
-            fresh.append(_deadline_event(session, "missed"))
+            if not _current_mark(pending, session, "late"):
+                event = _deadline_event(session, "late", pending)
+                fresh.append(event)
+                pending.append(event)
+            if not _current_mark(pending, session, "missed"):
+                event = _deadline_event(session, "missed", pending)
+                fresh.append(event)
+                pending.append(event)
     stats = (
         store.append_events(fresh)
         if fresh
