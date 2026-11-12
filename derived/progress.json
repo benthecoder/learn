@@ -463,9 +463,13 @@
     {
       "date": "2026-11-11",
       "level": 0
+    },
+    {
+      "date": "2026-11-12",
+      "level": 0
     }
   ],
-  "as_of": "2026-11-11",
+  "as_of": "2026-11-12",
   "calendar": {
     "events": [
       {
@@ -848,7 +852,7 @@
       "institution": "Stanford",
       "kind": "problem-set",
       "lane": "now",
-      "late": 0,
+      "late": 1,
       "level": 0,
       "missed": 0,
       "next_due": {
@@ -1673,7 +1677,7 @@
   "last_success_at": null,
   "notes": "Percents are certified work only: an agent, script, or human graded the problem against official solutions. Self-grades are recorded separately and do not raise the headline number. Issued sheets and ink are not grades. Stream links are public recordings of work nights.",
   "review": {
-    "as_of": "2026-11-11",
+    "as_of": "2026-11-12",
     "due": [],
     "weak": []
   },
@@ -1739,7 +1743,7 @@
   "totals": {
     "courses": 5,
     "hours": 0,
-    "late": 1,
+    "late": 2,
     "missed": 0,
     "sessions": 0,
     "streak": 0
