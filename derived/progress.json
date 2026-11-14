@@ -1,34 +1,6 @@
 {
   "activity": [
     {
-      "date": "2026-07-19",
-      "level": 0
-    },
-    {
-      "date": "2026-07-20",
-      "level": 0
-    },
-    {
-      "date": "2026-07-21",
-      "level": 0
-    },
-    {
-      "date": "2026-07-22",
-      "level": 0
-    },
-    {
-      "date": "2026-07-23",
-      "level": 0
-    },
-    {
-      "date": "2026-07-24",
-      "level": 0
-    },
-    {
-      "date": "2026-07-25",
-      "level": 0
-    },
-    {
       "date": "2026-07-26",
       "level": 0
     },
@@ -471,9 +443,13 @@
     {
       "date": "2026-11-13",
       "level": 0
+    },
+    {
+      "date": "2026-11-14",
+      "level": 0
     }
   ],
-  "as_of": "2026-11-13",
+  "as_of": "2026-11-14",
   "calendar": {
     "events": [
       {
@@ -779,7 +755,7 @@
       "institution": "MIT",
       "kind": "problem-set",
       "lane": "now",
-      "late": 0,
+      "late": 1,
       "level": 0,
       "missed": 0,
       "next_due": {
@@ -1681,7 +1657,7 @@
   "last_success_at": null,
   "notes": "Percents are certified work only: an agent, script, or human graded the problem against official solutions. Self-grades are recorded separately and do not raise the headline number. Issued sheets and ink are not grades. Stream links are public recordings of work nights.",
   "review": {
-    "as_of": "2026-11-13",
+    "as_of": "2026-11-14",
     "due": [],
     "weak": []
   },
@@ -1747,7 +1723,7 @@
   "totals": {
     "courses": 5,
     "hours": 0,
-    "late": 3,
+    "late": 4,
     "missed": 0,
     "sessions": 0,
     "streak": 0
