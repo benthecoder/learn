@@ -447,9 +447,13 @@
     {
       "date": "2026-11-14",
       "level": 0
+    },
+    {
+      "date": "2026-11-15",
+      "level": 0
     }
   ],
-  "as_of": "2026-11-14",
+  "as_of": "2026-11-15",
   "calendar": {
     "events": [
       {
@@ -1657,7 +1661,7 @@
   "last_success_at": null,
   "notes": "Percents are certified work only: an agent, script, or human graded the problem against official solutions. Self-grades are recorded separately and do not raise the headline number. Issued sheets and ink are not grades. Stream links are public recordings of work nights.",
   "review": {
-    "as_of": "2026-11-14",
+    "as_of": "2026-11-15",
     "due": [],
     "weak": []
   },
