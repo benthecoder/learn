@@ -1,0 +1,34 @@
+schema_version: 1
+term: 2026-fall
+label: Fall 2026
+starts: 2026-11-09
+weeks: 12
+add_drop_ends: 2026-11-23
+withdraw_ends: 2026-12-21
+late_days_budget: 2
+note: >-
+  Initial five-class weeknight trial paused on Nov 15 as over-scoped alongside
+  full-time work. Recorded honestly as withdrawn before switching to the
+  two-course semester model.
+courses:
+  - id: stat110
+    credits: 4
+    status: withdrawn
+    status_date: 2026-11-15
+    note: Paused from five-class weeknight trial; restarting in Spring 2027.
+  - id: mit-1801sc
+    credits: 4
+    status: withdrawn
+    status_date: 2026-11-15
+  - id: stanford-cs234
+    credits: 3
+    status: withdrawn
+    status_date: 2026-11-15
+  - id: yale-rlst145
+    credits: 3
+    status: withdrawn
+    status_date: 2026-11-15
+  - id: mit-6006
+    credits: 4
+    status: withdrawn
+    status_date: 2026-11-15

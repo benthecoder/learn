@@ -1,0 +1,21 @@
+schema_version: 1
+term: 2027-spring
+label: Spring 2027
+starts: 2027-01-11
+weeks: 12
+add_drop_ends: 2027-01-25
+withdraw_ends: 2027-02-22
+late_days_budget: 2
+note: >-
+  Provisional Standing (2-course cap). Weekly deliverables due Monday 4:00am ET.
+  To add, drop, or swap a course during Weeks 1-2, edit this file and push.
+  Other ready courses in catalog/: mit-1801sc, stanford-cs234, mit-6006, stanford-cs312.
+courses:
+  - id: stat110
+    credits: 4
+    status: enrolled
+    deliverable: Weekly lectures + official homework graded against Harvard solutions
+  - id: yale-rlst145
+    credits: 3
+    status: enrolled
+    deliverable: Weekly lectures + readings + short Feynman reflection note
