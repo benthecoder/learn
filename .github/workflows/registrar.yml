@@ -50,5 +50,10 @@ jobs:
           fi
 
       - name: Trigger bneo.xyz rebuild (optional)
-        if: steps.commit.outputs.changed == 'true' && secrets.VERCEL_DEPLOY_HOOK != ''
-        run: curl -fsS -X POST "${{ secrets.VERCEL_DEPLOY_HOOK }}"
+        if: steps.commit.outputs.changed == 'true'
+        env:
+          VERCEL_DEPLOY_HOOK: ${{ secrets.VERCEL_DEPLOY_HOOK }}
+        run: |
+          if [ -n "$VERCEL_DEPLOY_HOOK" ]; then
+            curl -fsS -X POST "$VERCEL_DEPLOY_HOOK"
+          fi
